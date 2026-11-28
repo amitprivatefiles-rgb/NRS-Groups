@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const routes = [
-  { title: "Investors", body: "Invest in Tarapith, Sundarban or any NRS project.", href: "/invest#invest", cta: "Investor enquiry" },
+  { title: "Investors", body: "Invest in Tarapith or any NRS project.", href: "/invest#invest", cta: "Investor enquiry" },
   { title: "Founders & creators", body: "Pitch a business idea to the NRS leadership.", href: "/invest#pitch", cta: "Pitch your idea" },
   { title: "Careers", body: "Hotel, F&B, construction and corporate roles.", href: "/careers", cta: "Join us" },
   { title: "Reservations", body: "Book a stay or a table at an NRS brand.", href: "#brands", cta: "Brand contacts" },

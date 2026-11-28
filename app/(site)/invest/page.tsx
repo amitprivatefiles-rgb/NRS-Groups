@@ -8,7 +8,7 @@ import { contact, investFaq, investReasons, investSteps, projects, structures } 
 
 export const metadata: Metadata = {
   title: "Invest with Us",
-  description: "Invest in NRS Group's upcoming hotels at Tarapith and the Sundarban, or pitch your business idea.",
+  description: "Invest in NRS Group's upcoming mahal hotel at Tarapith, or pitch your business idea.",
 };
 
 export default function InvestPage() {
@@ -18,7 +18,7 @@ export default function InvestPage() {
       <PageHero
         eyebrow="Invest with NRS Group"
         title="Partner with us on what we build next"
-        intro="We are inviting investors and partners for the Tarapith tower hotel and our upcoming projects. We also welcome business ideas from founders and creators."
+        intro="We are inviting investors and partners for the Tarapith mahal hotel and our upcoming projects. We also welcome business ideas from founders and creators."
         crumbs={[{ href: "/invest", label: "Invest" }]}
         image="/images/invest/hero.jpg"
         art="tower"

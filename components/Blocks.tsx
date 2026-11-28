@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ArtKind, Brand, Project } from "@/lib/content";
-import { companies, stats } from "@/lib/content";
+import { brandPlace, companies, stats } from "@/lib/content";
 import { Arrow, External } from "./Icons";
 import { Counter } from "./Motion";
 import Photo from "./Photo";
@@ -122,7 +122,7 @@ export function BrandCard({ brand }: { brand: Brand }) {
         <span className="brand-card__vertical">{brand.vertical}</span>
       </Link>
       <div className="brand-card__body">
-        <p className="brand-card__loc">{brand.location}</p>
+        <p className="brand-card__loc">{brandPlace(brand)}</p>
         <h3>
           <Link href={`/brands/${brand.slug}`}>{brand.name}</Link>
         </h3>
@@ -145,7 +145,7 @@ export function BrandShowcase({ brand, flip, index }: { brand: Brand; flip?: boo
       </div>
       <div className="showcase__body" data-reveal>
         <p className="eyebrow">
-          {brand.vertical} · {brand.location}
+          {brand.vertical} · {brandPlace(brand)}
         </p>
         <h3 className="showcase__title">{brand.name}</h3>
         <p className="lead">{brand.summary}</p>

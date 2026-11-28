@@ -7,7 +7,7 @@ import { approach, destinations, investReasons, projects } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Upcoming NRS Group projects: the Tarapith tower hotel, NRS Royal Classic in the Sundarban and more.",
+  description: "Upcoming NRS Group projects: the Tarapith mahal hotel and more.",
 };
 
 export default function ProjectsPage() {
@@ -123,7 +123,7 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      <CtaBand title="Invest in what we build next" body="Register your interest in Tarapith, Sundarban or any upcoming NRS project." />
+      <CtaBand title="Invest in what we build next" body="Register your interest in Tarapith or any upcoming NRS project." />
     </>
   );
 }

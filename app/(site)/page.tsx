@@ -2,7 +2,8 @@ import Link from "next/link";
 import { BrandShowcase, CtaBand, FactRow, Marquee, ProjectCard, QuoteBand, SectionHead, StatBand } from "@/components/Blocks";
 import { Arrow, VerticalIcon } from "@/components/Icons";
 import Photo, { BrandLogo } from "@/components/Photo";
-import { approach, destinations, founder, group, liveBrands, numberWord, projects, verticals } from "@/lib/content";
+import Slideshow from "@/components/Slideshow";
+import { approach, destinations, founder, group, introSlides, liveBrands, numberWord, projects, verticals } from "@/lib/content";
 
 export default function Home() {
   const brands = liveBrands();
@@ -38,7 +39,7 @@ export default function Home() {
           <div className="hero__highlight">
             <span className="pulse" aria-hidden="true" />
             <p>
-              <strong>Now building:</strong> a tower-style hotel on 20 bighas at Tarapith.{" "}
+              <strong>Now building:</strong> a Rajasthani-style mahal on 10 bighas at Tarapith.{" "}
               <Link href="/projects/tarapith">See the project</Link>
             </p>
           </div>
@@ -46,7 +47,7 @@ export default function Home() {
             <span>Home of</span>
             {brands.map((b) => (
               <Link key={b.slug} href={`/brands/${b.slug}`} aria-label={b.name}>
-                <BrandLogo slug={b.slug} name={b.name} />
+                <BrandLogo slug={b.slug} name={b.name} balanced />
               </Link>
             ))}
           </div>
@@ -60,8 +61,11 @@ export default function Home() {
       <section className="section">
         <div className="container intro">
           <div className="intro__media" data-reveal>
-            <Photo src="/images/home/about-1.jpg" alt="NRS Royal Palace, Puri" art="palace" className="intro__img intro__img--a" />
-            <Photo src="/images/home/about-2.jpg" alt="Dining at an NRS restaurant" art="glass" className="intro__img intro__img--b" />
+            <Slideshow className="intro__slides" captions={introSlides.map((s) => s.caption)}>
+              {introSlides.map((s, i) => (
+                <Photo key={s.src} src={s.src} alt={s.caption} art={s.art} priority={i === 0} />
+              ))}
+            </Slideshow>
             <div className="intro__badge">
               <strong>2014</strong>
               <span>Year founded</span>
@@ -156,7 +160,7 @@ export default function Home() {
 
       {/* ---------- Flagship project ---------- */}
       <section className="flagship">
-        <Photo src={`/images/projects/${tarapith.slug}/cover.jpg`} alt="Tarapith tower hotel" art="tower" className="flagship__bg" />
+        <Photo src={`/images/projects/${tarapith.slug}/cover.jpg`} alt="Tarapith mahal hotel" art="tower" className="flagship__bg" />
         <div className="container flagship__inner">
           <div className="flagship__card" data-reveal>
             <p className="eyebrow">Flagship project · {tarapith.status}</p>
