@@ -15,14 +15,15 @@ export type ArtKind = "palace" | "glass" | "lantern" | "tower" | "mangrove" | "s
 // "Who we are" slideshow on the home page, in display order. A slide whose
 // photo is missing shows a gold illustration until the JPG is added.
 export const introSlides: { src: string; caption: string; art: ArtKind }[] = [
-  { src: "/images/home/slides/shaila-tower.jpg", caption: "Shaila Tower, Salt Lake Sector V", art: "skyline" },
-  { src: "/images/brands/nrs-royal-palace/hero.jpg", caption: "NRS Royal Palace, Puri", art: "palace" },
-  { src: "/images/about/story-1.jpg", caption: "Lobby, NRS Royal Palace, Puri", art: "palace" },
-  { src: "/images/brands/nrs-royal-palace/gallery/5.jpg", caption: "Pool, NRS Royal Palace, Puri", art: "palace" },
+  // One real photo per outlet: head office first, then hotels, restaurants, entertainment.
+  { src: "/images/home/slides/shaila-tower.jpg", caption: "Head office · Shaila Tower, Sector V", art: "skyline" },
+  { src: "/images/brands/nrs-royal-palace/cover.jpg", caption: "NRS Royal Palace, Puri", art: "palace" },
   { src: "/images/brands/nrs-hillton/cover.jpg", caption: "NRS Hillton, Digha", art: "palace" },
-  { src: "/images/brands/bistro-y/cover.jpg", caption: "Bistro Y, Salt Lake Sector V", art: "glass" },
-  { src: "/images/brands/hakkaland/cover.jpg", caption: "HakkaLand, Kolkata", art: "lantern" },
-  { src: "/images/about/story-2.jpg", caption: "Team NRS", art: "compass" },
+  { src: "/images/brands/nrs-norling-retreat/cover.jpg", caption: "NRS Norling Retreat, Darjeeling", art: "skyline" },
+  { src: "/images/brands/nrs-kingston/cover.jpg", caption: "NRS Kingston, Gangtok", art: "skyline" },
+  { src: "/images/brands/bistro-y/cover.jpg", caption: "Bistro Y, Sector V", art: "glass" },
+  { src: "/images/brands/hakkaland/cover.jpg", caption: "HakkaLand, Madhyamgram", art: "lantern" },
+  { src: "/images/brands/sin-city/cover.jpg", caption: "Sin City, Sector V · Opening soon", art: "glass" },
 ];
 
 export const group = {
@@ -355,10 +356,10 @@ export const brands: Brand[] = [
     address: "J1/16, EP & GP Block, Sector V, Salt Lake, Kolkata",
     since: "2013",
     summary:
-      "A wood-panelled restro pub serving cocktails and Mughlai- and Bengali-inspired food, with live jazz, acoustic and DJ nights.",
+      "A neon-lit restro pub in Sector V serving cocktails and Mughlai- and Bengali-inspired food, with live jazz, acoustic and DJ nights.",
     description: [
       "Bistro Y is the group's first food brand. Bistro-Y Foods was founded in 2013, a year before NRS Business Centre.",
-      "In the middle of Sector V, its wood-panelled room serves the office crowd at lunch and turns into a live-music venue at night, with jazz, acoustic sets and DJs.",
+      "In the middle of Sector V, its neon-lit room serves the office crowd at lunch and turns into a live-music venue at night, with jazz, acoustic sets and DJs.",
     ],
     facts: [
       { value: "4.6★", label: "Guest rating" },
@@ -366,7 +367,7 @@ export const brands: Brand[] = [
       { value: "12", label: "Hours open daily" },
       { value: "Live", label: "Music nights" },
     ],
-    highlights: ["Craft cocktails", "Mughlai & Bengali-inspired food", "Live music", "Wood-panelled interiors"],
+    highlights: ["Craft cocktails", "Mughlai & Bengali-inspired food", "Live music", "Neon-lit lounge"],
     sections: [
       {
         title: "The experience",
@@ -379,8 +380,8 @@ export const brands: Brand[] = [
     ],
     hours: "12 PM – 12 AM, daily",
     url: "https://bistrobars.com",
-    gallery: ["The lounge", "The bar", "Bar seating", "The spirits shelf"],
-    photoNote: "Photographed at Bistro Y inside NRS Royal Palace, Puri.",
+    gallery: ["Cocktails at the bar", "The kitchen team", "Seekh kebabs", "Signature plates"],
+    photoNote: "Photographed at Bistro Y, Sector V.",
     confirmed: true,
   },
   {
@@ -516,6 +517,9 @@ export const brands: Brand[] = [
     confirmed: false,
   },
 ];
+
+// Home-page portfolio style: "cards" (compact, grouped) or "panels" (large, grouped). Client to choose.
+export const portfolioStyle: "cards" | "panels" = "cards";
 
 export const liveBrands = () => brands.filter((b) => b.confirmed);
 

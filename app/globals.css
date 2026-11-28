@@ -4280,3 +4280,68 @@ a.vertical-row .arrow {
   .slideshow__slide { transition: none; }
   .slideshow__slide.is-active .photo > img { animation: none; }
 }
+
+/* About: large Team NRS banner (team cut out on a navy background) */
+.team-banner {
+  aspect-ratio: 2400 / 1260;
+  margin: 8px 0 56px;
+  box-shadow: var(--shadow);
+}
+.team-split {
+  align-items: center;
+}
+@media (max-width: 600px) {
+  .team-banner {
+    margin-bottom: 32px;
+  }
+}
+
+/* Home portfolio, grouped by business */
+.portfolio__group + .portfolio__group {
+  margin-top: 64px;
+}
+.portfolio__head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 28px;
+}
+.portfolio__head .eyebrow {
+  margin: 0;
+}
+.portfolio__head h3 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+.portfolio__count {
+  font-size: 0.8rem;
+  color: var(--gold);
+  vertical-align: super;
+}
+.portfolio__cards {
+  grid-template-columns: repeat(var(--cols, 4), 1fr);
+}
+/* Cards: hotels on a full row; restaurants (2) and nightlife (1) share the next row. */
+.portfolio--cards {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  column-gap: 28px;
+}
+.portfolio--cards .portfolio__group:first-child {
+  grid-column: 1 / -1;
+}
+@media (max-width: 1100px) {
+  .portfolio--cards {
+    grid-template-columns: 1fr;
+  }
+  .portfolio__cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .portfolio__cards {
+    grid-template-columns: 1fr;
+  }
+}
