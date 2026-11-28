@@ -519,7 +519,7 @@ export const brands: Brand[] = [
 ];
 
 // Home-page portfolio style: "cards" (compact, grouped) or "panels" (large, grouped). Client to choose.
-export const portfolioStyle: "cards" | "panels" = "cards";
+export const portfolioStyle: "cards" | "panels" = "panels";
 
 export const liveBrands = () => brands.filter((b) => b.confirmed);
 
@@ -539,12 +539,15 @@ export type Project = {
   why?: { title: string; body: string }[];
   featured?: boolean;
   comingSoon?: boolean;
+  // Design renders shown as a "Design preview" gallery (captions for gallery/1.jpg, 2.jpg, ...).
+  renders?: string[];
 };
 
 export const projects: Project[] = [
   {
     slug: "tarapith",
     name: "Tarapith Mahal Hotel",
+    renders: ["Reception", "Deluxe room", "Premium room with balcony", "Swimming pool", "Multi-cuisine restaurant"],
     art: "tower",
     location: "Tarapith, Birbhum, West Bengal",
     status: "Under construction",

@@ -6,7 +6,8 @@ Add photos here (landscape, at least 2000 px wide, compressed under about 500 KB
 **Filled so far:** real photos from NRS's own sites (`nrs-royal-palace` and `hakkaland` repositories, hakkaland.vercel.app, bistrobars.com): Royal Palace exterior, rooms, dining, events, pool and team; the founder's portrait; HakkaLand food, interiors and storefront (`cover.jpg`); Bistro Y Sector V experience and gallery photos; brand logos (HakkaLand logo recoloured to the red of its sign).
 **From Google Maps listings (owner or visitor uploads, not NRS originals; check rights or replace before launch):** `home/slides/shaila-tower.jpg`; `brands/nrs-hillton/` hero + cover; `brands/nrs-norling-retreat/` hero + cover (portrait shot with the sign, centred on a blurred fill); `brands/nrs-kingston/` hero + cover ("Kingston By Yagi" listing, confirmed by the client as NRS Kingston); `brands/hakkaland/hero.jpg`; `brands/bistro-y/` hero + cover.
 **Placeholder (replace with real Sin City photos):** `verticals/leisure.jpg`, `brands/sin-city/hero.jpg`, `cover.jpg` use "Bob Beaman Nightclub - DJ Booth" by Arnold Jaeger Werner, CC BY 2.0, from Wikimedia Commons (blurred). The licence requires crediting the photographer while it is used.
-**Still illustrated:** Tarapith (not built yet), plus the construction, real estate, leisure and business-services verticals. Add real site photos or renders when available.
+**Tarapith:** `projects/tarapith/hero.jpg`, `cover.jpg` and `gallery/1–5.jpg` are the client's design renders (gate exterior, reception, deluxe room, premium room, pool, restaurant), with baked-in labels trimmed off.
+**Still illustrated:** the the construction, real estate, leisure and business-services verticals. Add real site photos or renders when available.
 
 Source material: the shared Google Drive folder **NRS ROYAL** (`PHOTOS`, `VIDEO`, `VIDEO 02`) and the **Drone** folder.
 
