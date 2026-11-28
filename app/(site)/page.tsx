@@ -244,7 +244,7 @@ export default function Home() {
       <section className="section">
         <div className="container founder-teaser">
           <div data-reveal>
-            <Photo src="/images/founder.jpg" alt={founder.name} art="compass" className="portrait" />
+            <Photo src="/images/founder.jpg" alt={`${founder.name} beside his life mantra, "Zindagi Mein Khush Raho"`} art="compass" className="founder-photo" />
           </div>
           <div data-reveal>
             <p className="eyebrow">Message from the founder</p>

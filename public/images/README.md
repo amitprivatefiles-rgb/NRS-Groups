@@ -40,7 +40,7 @@ Source material: the shared Google Drive folder **NRS ROYAL** (`PHOTOS`, `VIDEO`
 | `home/hero.jpg` | Home banner (behind the investor form) |
 | `home/slides/shaila-tower.jpg` | "Who we are" slideshow: first slide (Shaila Tower, the head office). `shaila-tower.jpg` is a crop of a visitor photo from the Google Maps listing "Shaila Towers" (contributor-owned, not NRS's own; replace it with an NRS photo before or soon after launch). Later slides reuse existing NRS photos (Royal Palace facade, lobby, pool; Bistro Y; HakkaLand; Team NRS). Order is set by `introSlides` in `lib/content.ts` |
 | `about/hero.jpg`, `about/story-1.jpg`, `about/story-2.jpg` | About page |
-| `founder.jpg` (portrait, 4:5), `founder-banner.jpg` | Founder |
+| `founder.jpg` (landscape 3:2, shown uncropped) | Founder: R. P. Verma beside "Zindagi Mein Khush Raho" (home and Founder page) |
 | `businesses/hero.jpg` | Businesses banner |
 | `verticals/hospitality.jpg`, `food.jpg`, `construction.jpg` (Construction & Real Estate), `leisure.jpg`, `business.jpg`, `manufacturing.jpg` | One per vertical (plus optional `-2.jpg` variants) |
 | `invest/hero.jpg`, `invest/creators.jpg` | Invest page |
