@@ -3,7 +3,9 @@
 Every image on the site is a **slot**. If a JPG exists at the path below, it is shown. If not, a gold line illustration fills the space.
 Add photos here (landscape, at least 2000 px wide, compressed under about 500 KB) and rebuild.
 
-**Filled so far:** real photos taken from NRS's own sites, the `nrs-royal-palace` and `hakkaland` repositories: Royal Palace exterior, rooms, dining, events, pool and team; the founder's portrait; HakkaLand food and interiors; brand logos. Bistro Y photos are from the Bistro Y outlet inside NRS Royal Palace, and the page says so.
+**Filled so far:** real photos taken from NRS's own sites, the `nrs-royal-palace` and `hakkaland` repositories: Royal Palace exterior, rooms, dining, events, pool and team; the founder's portrait; HakkaLand food and interiors; brand logos. Bistro Y `hero.jpg` and `cover.jpg` are from the Sector V outlet (Shaila Tower ground floor); its other photos are from the Bistro Y outlet inside NRS Royal Palace, and the gallery says so.
+**From Google Maps listings (owner or visitor uploads, not NRS originals; check rights or replace before launch):** `home/slides/shaila-tower.jpg`, `brands/nrs-hillton/hero.jpg` + `cover.jpg` (listing "NRS Hillton", Digha), `brands/bistro-y/hero.jpg` + `cover.jpg` (listing "Bistro Y, Restro Pub", Sector V).
+**Not found:** NRS Norling Retreat (only a small portrait shot with the sign) and NRS Kingston (the Gangtok "Kingston" on Maps is signed as another group's hotel).
 **Still illustrated:** Tarapith and Sundarban (not built yet), plus the construction, real estate, leisure and business-services verticals. Add real site photos or renders when available.
 
 Source material: the shared Google Drive folder **NRS ROYAL** (`PHOTOS`, `VIDEO`, `VIDEO 02`) and the **Drone** folder.

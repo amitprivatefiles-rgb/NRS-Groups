@@ -20,7 +20,8 @@ export const introSlides: { src: string; caption: string; art: ArtKind }[] = [
   { src: "/images/brands/nrs-royal-palace/hero.jpg", caption: "NRS Royal Palace, Puri", art: "palace" },
   { src: "/images/about/story-1.jpg", caption: "Lobby, NRS Royal Palace, Puri", art: "palace" },
   { src: "/images/brands/nrs-royal-palace/gallery/5.jpg", caption: "Pool, NRS Royal Palace, Puri", art: "palace" },
-  { src: "/images/brands/bistro-y/cover.jpg", caption: "Bistro Y, Kolkata", art: "glass" },
+  { src: "/images/brands/nrs-hillton/cover.jpg", caption: "NRS Hillton, Digha", art: "palace" },
+  { src: "/images/brands/bistro-y/cover.jpg", caption: "Bistro Y, Salt Lake Sector V", art: "glass" },
   { src: "/images/brands/hakkaland/cover.jpg", caption: "HakkaLand, Kolkata", art: "lantern" },
   { src: "/images/about/story-2.jpg", caption: "Team NRS", art: "compass" },
 ];
