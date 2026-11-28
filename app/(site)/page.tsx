@@ -138,7 +138,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Portfolio: what NRS runs today, grouped by business ---------- */}
-      <section className="section">
+      <section className="section section--alt">
         <div className="container">
           <div className="section-head-row">
             <SectionHead
@@ -155,7 +155,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Footprint ---------- */}
-      <section className="section section--alt">
+      <section className="section">
         <div className="container footprint">
           <div data-reveal>
             <p className="eyebrow">Where we are</p>

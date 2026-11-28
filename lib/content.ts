@@ -519,7 +519,7 @@ export const brands: Brand[] = [
 ];
 
 // Home-page portfolio style: "cards" (compact, grouped) or "panels" (large, grouped). Client to choose.
-export const portfolioStyle: "cards" | "panels" = "cards";
+export const portfolioStyle: "cards" | "panels" = "panels";
 
 export const liveBrands = () => brands.filter((b) => b.confirmed);
 
