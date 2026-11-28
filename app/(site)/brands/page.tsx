@@ -7,7 +7,7 @@ import { group, liveBrands, projects } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Our Brands",
-  description: "NRS Royal Palace, NRS Hillton, Norling Retreat, Kingston, Bistro Y, HakkaLand and Sin City: the hotels, restaurants and night club of NRS Group.",
+  description: "NRS Royal Palace, NRS Hillton, Norling Retreat, Kingston, Royal Grand, Bistro Y, HakkaLand and Sin City: the hotels, restaurants and night club of NRS Group.",
 };
 
 export default function BrandsPage() {
@@ -46,7 +46,7 @@ export default function BrandsPage() {
           <SectionHead
             eyebrow="Hospitality"
             title="Hotels by the sea and in the hills"
-            intro="Puri, Digha, Darjeeling and Gangtok: destinations people already love, with rooms, restaurants and event spaces under one roof."
+            intro="Puri, New Digha, Darjeeling, Gangtok and Noida: destinations people already love, with rooms, restaurants and event spaces under one roof."
           />
           <div className="showcases">
             {hospitality.map((b, i) => (

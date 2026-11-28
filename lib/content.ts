@@ -18,9 +18,10 @@ export const introSlides: { src: string; caption: string; art: ArtKind }[] = [
   // One real photo per outlet: head office first, then hotels, restaurants, entertainment.
   { src: "/images/home/slides/shaila-tower.jpg", caption: "Head office · Shaila Tower, Sector V", art: "skyline" },
   { src: "/images/brands/nrs-royal-palace/cover.jpg", caption: "NRS Royal Palace, Puri", art: "palace" },
-  { src: "/images/brands/nrs-hillton/cover.jpg", caption: "NRS Hillton, Digha", art: "palace" },
+  { src: "/images/brands/nrs-hillton/cover.jpg", caption: "NRS Hillton, New Digha", art: "palace" },
   { src: "/images/brands/nrs-norling-retreat/cover.jpg", caption: "NRS Norling Retreat, Darjeeling", art: "skyline" },
   { src: "/images/brands/nrs-kingston/cover.jpg", caption: "NRS Kingston, Gangtok", art: "skyline" },
+  { src: "/images/brands/nrs-royal-grand/cover.jpg", caption: "NRS Royal Grand, Noida", art: "skyline" },
   { src: "/images/brands/bistro-y/cover.jpg", caption: "Bistro Y, Sector V", art: "glass" },
   { src: "/images/brands/hakkaland/cover.jpg", caption: "HakkaLand, Madhyamgram", art: "lantern" },
   { src: "/images/brands/sin-city/cover.jpg", caption: "Sin City, Sector V · Opening soon", art: "glass" },
@@ -31,7 +32,7 @@ export const group = {
   legalLine: "NRS Hospitality Pvt. Ltd. · GSTIN 21AAHCN2872F1ZQ",
   tagline: "Hospitality · Food & Dining · Real Estate · Entertainment · Manufacturing",
   intro:
-    "A Kolkata-based group founded by Mr. Ravinandan Prasad Verma, with 500+ people across hotels, restaurants, business centres, construction, real estate and entertainment in five cities.",
+    "A Kolkata-based group founded by Mr. Ravinandan Prasad Verma, with 500+ people across hotels, restaurants, business centres, construction, real estate and entertainment in six cities.",
   description:
     "A highly reputed corporate group that has made a strong footprint in various sectors.",
   vision:
@@ -50,7 +51,7 @@ export const group = {
   story: [
     "Gone are the days when one had to belong to a traditional business family to run a business. With passion, dedication and hard work, along with modern strategies, big things can be achieved in a short time.",
     "With this mindset, NRS Group was founded by Mr. Ravinandan Prasad Verma in 2014 with NRS Business Centre Pvt. Ltd. Within a few years it set its wings into business centres, hospitality, real estate, stock markets and entertainment, a diversified group headquartered in Kolkata.",
-    "With an extended family of more than 500 people, NRS Group is present in Puri, Gangtok, Digha, Darjeeling and Kolkata. Building trust is at the heart of every business, and the whole team strives to build enduring bonds with its people.",
+    "With an extended family of more than 500 people, NRS Group is present in Kolkata, Puri, New Digha, Darjeeling, Gangtok and Noida. Building trust is at the heart of every business, and the whole team strives to build enduring bonds with its people.",
   ],
   // Brochure: future plan.
   futurePlan:
@@ -73,7 +74,7 @@ export const group = {
       body: "We distribute food, medicine, books and stationery at an orphanage for children living with AIDS, because children are the building blocks of tomorrow's India.",
     },
   ],
-  cities: ["Kolkata", "Puri", "Darjeeling", "Gangtok", "Digha"],
+  cities: ["Kolkata", "Puri", "Darjeeling", "Gangtok", "Digha", "Noida"],
   values: [
     {
       title: "Quality first",
@@ -133,21 +134,21 @@ export const verticals: Vertical[] = [
     slug: "hospitality",
     title: "Hospitality",
     company: "NRS Hospitality Pvt. Ltd. · Verma Holiday Hotel & Resorts",
-    body: "Hotels in pilgrimage and leisure destinations: NRS Royal Palace in Puri, NRS Hillton in Digha, NRS Norling Retreat in Darjeeling and NRS Kingston in Gangtok.",
+    body: "Hotels in pilgrimage and leisure destinations: NRS Royal Palace in Puri, NRS Hillton in New Digha, NRS Norling Retreat in Darjeeling, NRS Kingston in Gangtok and NRS Royal Grand in Noida.",
     headline: "Hotels where the setting is memorable and the service more so",
     long: [
       "Hospitality is the heart of NRS Group. NRS Hospitality Pvt. Ltd. was set up in 2020 and opened the group's flagship, NRS Royal Palace, on Puri's New Marine Drive the same year.",
       "Xenia, the ancient Greek idea of hospitality, means guest-friendship rooted in generosity and reciprocity. Taking inspiration from it, NRS Hospitality strives to give guests heartfelt service and build trust that works for both sides.",
-      "Today the group runs hotels by the sea in Puri and Digha and in the hills of Darjeeling and Gangtok, places people already travel to, so every property starts with steady demand.",
+      "Today the group runs hotels by the sea in Puri and New Digha, in the hills of Darjeeling and Gangtok, and in Noida near Delhi, places people already travel to, so every property starts with steady demand.",
       "Next comes the group's largest project yet, NRS Royal Heritage, a Rajasthani-style mahal hotel at Tarapith.",
     ],
     points: [
-      { title: "Destination-led", body: "Hotels in Puri, Digha, Darjeeling and Gangtok, with Tarapith next." },
+      { title: "Destination-led", body: "Hotels in Puri, New Digha, Darjeeling, Gangtok and Noida, with Tarapith next." },
       { title: "Full-service", body: "Rooms, restaurants, banquets and lawns under one roof." },
       { title: "Events & weddings", body: "Halls and lawns for family functions, weddings and corporate meetings." },
       { title: "In-house delivery", body: "Built by our construction arm and run by our own hospitality team." },
     ],
-    brandSlugs: ["nrs-royal-palace", "nrs-hillton", "nrs-norling-retreat", "nrs-kingston"],
+    brandSlugs: ["nrs-royal-palace", "nrs-hillton", "nrs-norling-retreat", "nrs-kingston", "nrs-royal-grand"],
     art: "palace",
     image: "/images/verticals/hospitality.jpg",
   },
@@ -424,7 +425,7 @@ export const brands: Brand[] = [
     name: "NRS Hillton Hotel",
     vertical: "Hospitality",
     art: "palace",
-    location: "Digha, West Bengal",
+    location: "New Digha, West Bengal",
     status: "Temporarily closed",
     summary: "A sea-facing hotel in the heart of the beach town of Digha, beside the calm and serene waves of the Bay of Bengal.",
     description: [
@@ -508,13 +509,21 @@ export const brands: Brand[] = [
     vertical: "Hospitality",
     art: "skyline",
     location: "Noida, Uttar Pradesh",
-    summary: "A 4-star business hotel with 139 rooms, a banquet hall and a multi-cuisine restaurant.",
-    description: [],
-    facts: [],
-    highlights: [],
+    address: "Hazipur, Sector 104, Noida, Uttar Pradesh 201304",
+    summary: "A 4-star business hotel in Sector 104, Noida, with 139 rooms, a banquet hall and a multi-cuisine restaurant.",
+    description: [
+      "NRS Royal Grand takes the group beyond the east: a 4-star business hotel in Sector 104, Noida, close to the city's offices and the Delhi–Noida expressway.",
+      "Its 139 rooms, banquet hall and multi-cuisine restaurant serve business travellers, families and wedding parties, run to the same quality-first standard as every NRS hotel.",
+    ],
+    facts: [
+      { value: "4★", label: "Business hotel" },
+      { value: "139", label: "Rooms" },
+      { value: "Banquet", label: "Hall" },
+    ],
+    highlights: ["139 rooms", "Banquet hall", "Multi-cuisine restaurant", "Business travellers & weddings"],
     sections: [],
     url: "https://nrsroyalgrand.com",
-    confirmed: false,
+    confirmed: true,
   },
 ];
 
@@ -612,7 +621,7 @@ export const founder = {
   bio: [
     "One of the youngest and most energetic entrepreneurs, Mr. Ravinandan Prasad Verma brings immense industry knowledge. After completing his education in Ranchi, Jharkhand, he moved to Kolkata and started as an employee in a boutique organisation. His mission was always to go one step further.",
     "He ventured into business opportunities of his own, and in 2014 formed NRS Business Centre Pvt. Ltd. The beginning of NRS Group paved the way for his vision, and since then he has never looked back.",
-    "Construction and leisure followed in 2019, and in 2020 he opened the flagship NRS Royal Palace in Puri. Today NRS Group runs hotels in Puri, Digha, Darjeeling and Gangtok, restaurants and a night club in Kolkata, and is building its largest project yet, NRS Royal Heritage, a Rajasthani-style mahal hotel at Tarapith.",
+    "Construction and leisure followed in 2019, and in 2020 he opened the flagship NRS Royal Palace in Puri. Today NRS Group runs hotels in Puri, New Digha, Darjeeling, Gangtok and Noida, restaurants and a night club in Kolkata, and is building its largest project yet, NRS Royal Heritage, a Rajasthani-style mahal hotel at Tarapith.",
     "He believes in sharing smiles. His life mantra is \"Zindagi mein khush raho\".",
   ],
   principles: [
@@ -639,7 +648,7 @@ export function stats() {
     { value: `${years}+`, label: "Years of growth" },
     { value: "500+", label: "Team NRS" },
     { value: `${liveBrands().filter((b) => b.vertical === "Hospitality").length}`, label: "Hotels" },
-    { value: "5", label: "Cities" },
+    { value: `${group.cities.length}`, label: "Cities" },
   ];
 }
 
@@ -698,9 +707,10 @@ export const approach = [
 export const destinations = [
   { name: "Kolkata", region: "West Bengal", role: "Head office · Business Centre · Bistro Y · HakkaLand · Sin City", status: "Operating" },
   { name: "Puri", region: "Odisha", role: "NRS Royal Palace", status: "Operating" },
-  { name: "Digha", region: "West Bengal", role: "NRS Hillton Hotel", status: "Temporarily closed" },
+  { name: "New Digha", region: "West Bengal", role: "NRS Hillton Hotel", status: "Temporarily closed" },
   { name: "Darjeeling", region: "West Bengal", role: "NRS Norling Retreat", status: "Operating" },
   { name: "Gangtok", region: "Sikkim", role: "NRS Kingston Hotel", status: "Operating" },
+  { name: "Noida", region: "Uttar Pradesh", role: "NRS Royal Grand", status: "Operating" },
   { name: "Tarapith", region: "Birbhum, West Bengal", role: "NRS Royal Heritage · Rajasthani-style mahal on 10 bighas", status: "Under construction" },
 ];
 

@@ -161,7 +161,7 @@ export default function Home() {
             <p className="eyebrow">Where we are</p>
             <h2>Rooted in the east, growing with its destinations</h2>
             <p className="lead">
-              From our head office in Kolkata, NRS Group operates and builds across West Bengal and Odisha, in the cities, temple towns, beaches and forests travellers love.
+              From our head office in Kolkata, NRS Group operates and builds across West Bengal, Odisha, Sikkim and Uttar Pradesh, in the cities, temple towns, beaches and forests travellers love.
             </p>
             <Link href="/contact" className="text-link">
               Find us <Arrow />

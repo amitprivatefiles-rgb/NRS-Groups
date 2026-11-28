@@ -4415,8 +4415,10 @@ a.vertical-row .arrow {
 }
 
 /* ---------- Old Calcutta backdrops on white / cream sections ----------
-   A faint black-and-white photo on one side of each light section, alternating
-   left/right and fading out toward the content, so text and cards stay crisp. */
+   A faint black-and-white photo of Kolkata (Howrah Bridge, Victoria Memorial,
+   a tram, Indian Coffee House, Kumartuli, Chowringhee tram terminus c.1900) on
+   one side of each light section, alternating left/right and fading toward the
+   content, so text and cards stay crisp. */
 main > section.section:not(.section--dark) {
   isolation: isolate;
 }
@@ -4426,21 +4428,20 @@ main > section.section:not(.section--dark)::before {
   top: 0;
   bottom: 0;
   right: 0;
-  width: min(48%, 760px);
+  width: min(50%, 800px);
   z-index: -1;
   pointer-events: none;
   background: var(--kolkata) center / cover no-repeat;
-  filter: grayscale(1) contrast(1.05);
   mix-blend-mode: multiply;
-  opacity: 0.09;
-  -webkit-mask-image: linear-gradient(to left, #000 25%, transparent 100%);
-  mask-image: linear-gradient(to left, #000 25%, transparent 100%);
+  opacity: 0.1;
+  -webkit-mask-image: linear-gradient(to left, #000 20%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 20%, transparent 100%);
 }
 main > section.section:not(.section--dark):nth-of-type(even)::before {
   right: auto;
   left: 0;
-  -webkit-mask-image: linear-gradient(to right, #000 25%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 25%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 20%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 20%, transparent 100%);
 }
 main > section.section:nth-of-type(6n + 1) { --kolkata: url("/images/kolkata/1.jpg"); }
 main > section.section:nth-of-type(6n + 2) { --kolkata: url("/images/kolkata/2.jpg"); }
@@ -4449,14 +4450,12 @@ main > section.section:nth-of-type(6n + 4) { --kolkata: url("/images/kolkata/4.j
 main > section.section:nth-of-type(6n + 5) { --kolkata: url("/images/kolkata/5.jpg"); }
 main > section.section:nth-of-type(6n + 6) { --kolkata: url("/images/kolkata/6.jpg"); }
 @media (max-width: 760px) {
-  /* Phones: the photo would sit under the text, so make it fainter and fade it from the top. */
+  /* Phones: the photo would sit under the text, so keep it fainter and to the bottom. */
   main > section.section:not(.section--dark)::before,
   main > section.section:not(.section--dark):nth-of-type(even)::before {
     width: 100%;
-    height: 45%;
-    bottom: auto;
-    opacity: 0.06;
-    -webkit-mask-image: linear-gradient(to bottom, #000 10%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 10%, transparent 100%);
+    opacity: 0.07;
+    -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 55%);
+    mask-image: linear-gradient(to top, #000 10%, transparent 55%);
   }
 }
