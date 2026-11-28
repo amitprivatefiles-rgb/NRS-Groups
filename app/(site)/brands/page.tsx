@@ -98,7 +98,7 @@ export default function BrandsPage() {
             <p className="eyebrow">Coming to the portfolio</p>
             <h2>New destinations are on the way</h2>
             <p className="lead">
-              The Tarapith tower hotel is under construction, and NRS Royal Classic is planned for the Sundarban.
+              The Tarapith mahal hotel is under construction, and NRS Royal Classic is planned for the Sundarban.
             </p>
           </div>
           <ul className="coming__list">

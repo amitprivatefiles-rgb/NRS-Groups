@@ -1,4 +1,5 @@
-import { existsSync } from "fs";
+import { existsSync, readFileSync } from "fs";
+import type { CSSProperties } from "react";
 import path from "path";
 import type { ArtKind } from "@/lib/content";
 import Art from "./Art";
@@ -34,9 +35,36 @@ export default function Photo({
 }
 
 // Brand logo (light artwork, for dark backgrounds). Renders nothing if absent.
-export function BrandLogo({ slug, name, className = "" }: { slug: string; name: string; className?: string }) {
+export function BrandLogo({
+  slug,
+  name,
+  className = "",
+  balanced,
+}: {
+  slug: string;
+  name: string;
+  className?: string;
+  balanced?: boolean;
+}) {
   const src = `/images/brands/${slug}/logo.png`;
-  if (!existsSync(path.join(process.cwd(), "public", src))) return null;
+  const file = path.join(process.cwd(), "public", src);
+  if (!existsSync(file)) return null;
+  // `balanced`: give every logo the same visual area, so a wide wordmark and a
+  // round badge look equally sized side by side.
+  let style: CSSProperties | undefined;
+  if (balanced) {
+    const buf = readFileSync(file);
+    const ratio = buf.readUInt32BE(16) / buf.readUInt32BE(20); // PNG width / height
+    style = { "--logo-h": (1 / Math.sqrt(ratio)).toFixed(3) } as CSSProperties;
+  }
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt={`${name} logo`} className={`brand-logo ${className}`} loading="lazy" />;
+  return (
+    <img
+      src={src}
+      alt={`${name} logo`}
+      className={`brand-logo ${balanced ? "brand-logo--balanced " : ""}${className}`}
+      style={style}
+      loading="lazy"
+    />
+  );
 }

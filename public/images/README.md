@@ -37,7 +37,7 @@ Source material: the shared Google Drive folder **NRS ROYAL** (`PHOTOS`, `VIDEO`
 | Path | What to use |
 |---|---|
 | `home/hero.jpg` | Home banner (behind the investor form) |
-| `home/about-1.jpg`, `home/about-2.jpg` | "Who we are" collage |
+| `home/slides/business-tower.jpg`, `home/slides/shaila-tower.jpg` | "Who we are" slideshow: first two slides (Business Tower, Shaila Tower). Order is set by `introSlides` in `lib/content.ts` |
 | `about/hero.jpg`, `about/story-1.jpg`, `about/story-2.jpg` | About page |
 | `founder.jpg` (portrait, 4:5), `founder-banner.jpg` | Founder |
 | `businesses/hero.jpg` | Businesses banner |

@@ -7,7 +7,7 @@ import { approach, destinations, investReasons, projects } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Upcoming NRS Group projects: the Tarapith tower hotel, NRS Royal Classic in the Sundarban and more.",
+  description: "Upcoming NRS Group projects: the Tarapith mahal hotel, NRS Royal Classic in the Sundarban and more.",
 };
 
 export default function ProjectsPage() {

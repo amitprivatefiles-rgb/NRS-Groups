@@ -18,7 +18,7 @@ export default function InvestPage() {
       <PageHero
         eyebrow="Invest with NRS Group"
         title="Partner with us on what we build next"
-        intro="We are inviting investors and partners for the Tarapith tower hotel and our upcoming projects. We also welcome business ideas from founders and creators."
+        intro="We are inviting investors and partners for the Tarapith mahal hotel and our upcoming projects. We also welcome business ideas from founders and creators."
         crumbs={[{ href: "/invest", label: "Invest" }]}
         image="/images/invest/hero.jpg"
         art="tower"
