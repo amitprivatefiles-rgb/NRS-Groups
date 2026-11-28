@@ -4383,3 +4383,79 @@ a.vertical-row .arrow {
 .founder-story h2 {
   margin-bottom: 18px;
 }
+
+/* NRS micro-lettering (same as the home banner) behind every navy section.
+   z-index -1 inside an isolated parent: above the navy fill, below all content
+   (banner photos, where present, still cover it). */
+.page-hero,
+.section--dark,
+.quote-band,
+.stats--dark,
+.cta-split__panel--dark,
+.site-footer {
+  position: relative;
+  isolation: isolate;
+}
+.page-hero::before,
+.section--dark::before,
+.quote-band::before,
+.stats--dark::before,
+.cta-split__panel--dark::before,
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='9'%3E%3Ctext x='0' y='7' font-family='Georgia,serif' font-size='6.5' font-weight='700' letter-spacing='0.6' fill='%23c7ccd4'%3ENRS%C2%B7NRS%C2%B7%3C/text%3E%3C/svg%3E");
+  background-size: 44px 9px;
+  opacity: 0.12;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.35) 0%, #000 60%);
+  mask-image: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.35) 0%, #000 60%);
+}
+
+/* ---------- Old Calcutta backdrops on white / cream sections ----------
+   A faint black-and-white photo of Kolkata (Howrah Bridge, Victoria Memorial,
+   a tram, Indian Coffee House, Kumartuli, Chowringhee tram terminus c.1900) on
+   one side of each light section, alternating left/right and fading toward the
+   content, so text and cards stay crisp. */
+main > section.section:not(.section--dark) {
+  isolation: isolate;
+}
+main > section.section:not(.section--dark)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: min(50%, 800px);
+  z-index: -1;
+  pointer-events: none;
+  background: var(--kolkata) center / cover no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.22;
+  -webkit-mask-image: linear-gradient(to left, #000 20%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 20%, transparent 100%);
+}
+main > section.section:not(.section--dark):nth-of-type(even)::before {
+  right: auto;
+  left: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 20%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 20%, transparent 100%);
+}
+main > section.section:nth-of-type(6n + 1) { --kolkata: url("/images/kolkata/1.jpg"); }
+main > section.section:nth-of-type(6n + 2) { --kolkata: url("/images/kolkata/2.jpg"); }
+main > section.section:nth-of-type(6n + 3) { --kolkata: url("/images/kolkata/3.jpg"); }
+main > section.section:nth-of-type(6n + 4) { --kolkata: url("/images/kolkata/4.jpg"); }
+main > section.section:nth-of-type(6n + 5) { --kolkata: url("/images/kolkata/5.jpg"); }
+main > section.section:nth-of-type(6n + 6) { --kolkata: url("/images/kolkata/6.jpg"); }
+@media (max-width: 760px) {
+  /* Phones: the photo would sit under the text, so keep it fainter and to the bottom. */
+  main > section.section:not(.section--dark)::before,
+  main > section.section:not(.section--dark):nth-of-type(even)::before {
+    width: 100%;
+    opacity: 0.15;
+    -webkit-mask-image: linear-gradient(to top, #000 15%, transparent 70%);
+    mask-image: linear-gradient(to top, #000 15%, transparent 70%);
+  }
+}
