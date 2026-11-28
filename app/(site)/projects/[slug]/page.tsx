@@ -136,14 +136,14 @@ export default async function ProjectPage({ params }: { params: Params }) {
       <section className="section">
         <div className="container">
           <SectionHead
-            eyebrow={project.milestones ? "Construction glimpse" : "The setting"}
-            title={project.milestones ? "On site" : "The landscape"}
-            intro="Images are updated as the project progresses."
+            eyebrow={project.renders ? "Design preview" : project.milestones ? "Construction glimpse" : "The setting"}
+            title={project.renders ? "How it will look" : project.milestones ? "On site" : "The landscape"}
+            intro={project.renders ? "Design renders of the finished hotel. The final design may vary." : "Images are updated as the project progresses."}
           />
           <Gallery
             base={`${base}/gallery`}
             art={project.art}
-            labels={project.milestones ? ["Site overview", "Structure", "Aerial view", "Progress"] : ["Mangroves", "The river", "The setting", "At dusk"]}
+            labels={project.renders ?? (project.milestones ? ["Site overview", "Structure", "Aerial view", "Progress"] : ["Mangroves", "The river", "The setting", "At dusk"])}
           />
         </div>
       </section>
