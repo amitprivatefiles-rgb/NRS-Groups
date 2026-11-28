@@ -4383,3 +4383,33 @@ a.vertical-row .arrow {
 .founder-story h2 {
   margin-bottom: 18px;
 }
+
+/* NRS micro-lettering (same as the home banner) behind every navy section.
+   z-index -1 inside an isolated parent: above the navy fill, below all content
+   (banner photos, where present, still cover it). */
+.page-hero,
+.section--dark,
+.quote-band,
+.stats--dark,
+.cta-split__panel--dark,
+.site-footer {
+  position: relative;
+  isolation: isolate;
+}
+.page-hero::before,
+.section--dark::before,
+.quote-band::before,
+.stats--dark::before,
+.cta-split__panel--dark::before,
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='9'%3E%3Ctext x='0' y='7' font-family='Georgia,serif' font-size='6.5' font-weight='700' letter-spacing='0.6' fill='%23c7ccd4'%3ENRS%C2%B7NRS%C2%B7%3C/text%3E%3C/svg%3E");
+  background-size: 44px 9px;
+  opacity: 0.12;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.35) 0%, #000 60%);
+  mask-image: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.35) 0%, #000 60%);
+}
