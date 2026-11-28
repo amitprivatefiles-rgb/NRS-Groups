@@ -37,7 +37,7 @@ Source material: the shared Google Drive folder **NRS ROYAL** (`PHOTOS`, `VIDEO`
 | Path | What to use |
 |---|---|
 | `home/hero.jpg` | Home banner (behind the investor form) |
-| `home/slides/business-tower.jpg`, `home/slides/shaila-tower.jpg` | "Who we are" slideshow: first two slides (Business Tower, Shaila Tower). **Still needed**: no usable photo was found online, so they show line illustrations until real photos are added. Later slides reuse existing NRS photos (Royal Palace facade, lobby, pool; Bistro Y; HakkaLand; Team NRS). Order is set by `introSlides` in `lib/content.ts` |
+| `home/slides/business-tower.jpg`, `home/slides/shaila-tower.jpg` | "Who we are" slideshow: first two slides (Business Tower, Shaila Tower). `shaila-tower.jpg` is a crop of a visitor photo from the Google Maps listing "Shaila Towers" (contributor-owned, not NRS's own; replace it with an NRS photo before or soon after launch). `business-tower.jpg` is **still needed**: no photo or listing of a separate "Business Tower" at J1/16 was found, so it shows a line illustration. Later slides reuse existing NRS photos (Royal Palace facade, lobby, pool; Bistro Y; HakkaLand; Team NRS). Order is set by `introSlides` in `lib/content.ts` |
 | `about/hero.jpg`, `about/story-1.jpg`, `about/story-2.jpg` | About page |
 | `founder.jpg` (portrait, 4:5), `founder-banner.jpg` | Founder |
 | `businesses/hero.jpg` | Businesses banner |
