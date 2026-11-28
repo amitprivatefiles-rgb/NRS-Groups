@@ -10,10 +10,10 @@ Built with Next.js 15 (App Router) and plain CSS.
 | Home: hero with **Investor / Creator** form, stats, brands, verticals, Tarapith, vision, founder | `/` | `app/(site)/page.tsx` |
 | About: story, vision/mission/philosophy, values, verticals, group companies | `/about` | `app/(site)/about/page.tsx` |
 | Founder: R. P. Verma's bio, principles and journey timeline | `/founder` | `app/(site)/founder/page.tsx` |
-| Businesses: six verticals, plus a page per vertical | `/businesses`, `/businesses/[slug]` | `app/(site)/businesses/` |
+| Businesses: six verticals (Construction & Real Estate merged), plus a page per vertical | `/businesses`, `/businesses/[slug]` | `app/(site)/businesses/` |
 | Careers: career areas, why NRS, open applications | `/careers` | `app/(site)/careers/page.tsx` |
 | Our Brands, plus a detail page per brand (Royal Palace, Bistro Y, HakkaLand) | `/brands`, `/brands/[slug]` | `app/(site)/brands/` |
-| Projects, plus detail pages (Tarapith, Sundarban) and Coming Soon cards | `/projects`, `/projects/[slug]` | `app/(site)/projects/` |
+| Projects, plus a Tarapith detail page and Coming Soon cards | `/projects`, `/projects/[slug]` | `app/(site)/projects/` |
 | Invest: why invest, enquiry form, process, FAQ | `/invest` | `app/(site)/invest/page.tsx` |
 | Contact: head office, brand contacts, social | `/contact` | `app/(site)/contact/page.tsx` |
 | Blank "Upcoming plan by NRS Group" page | `/upcoming-plan` | `app/(site)/upcoming-plan/page.tsx` |

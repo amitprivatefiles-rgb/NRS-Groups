@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { contact, group, liveBrands, projects } from "@/lib/content";
+import { brands, contact, group, liveBrands, projects } from "@/lib/content";
 import { Logo } from "./SiteHeader";
 
 export default function SiteFooter() {
+  const bistro = brands.find((b) => b.slug === "bistro-y");
   return (
     <footer className="site-footer">
       <div className="container site-footer__grid">
@@ -66,11 +67,38 @@ export default function SiteFooter() {
             <br />
             <a href={`mailto:${contact.email}`}>{contact.email}</a>
           </p>
+          {bistro && (
+            <>
+              <h3 className="site-footer__sub">{bistro.name}</h3>
+              <address>
+                Ground Floor, Shaila Tower
+                <br />
+                {bistro.address}
+              </address>
+              <p>
+                {bistro.hours && (
+                  <>
+                    {bistro.hours}
+                    <br />
+                  </>
+                )}
+                <Link href={`/brands/${bistro.slug}`}>Visit Bistro Y</Link>
+              </p>
+            </>
+          )}
         </div>
       </div>
       <div className="container site-footer__base">
         <span>© {new Date().getFullYear()} NRS Group. All rights reserved.</span>
         <span>{group.legalLine}</span>
+        {/* Required by CC BY 2.0 while the placeholder Sin City photo is used. Remove with the photo. */}
+        <span>
+          Sin City placeholder photo:{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:Bob_Beaman_Nightclub_-_DJ_Booth.jpg" target="_blank" rel="noopener noreferrer">
+            Arnold Jaeger Werner
+          </a>
+          , CC BY 2.0
+        </span>
       </div>
     </footer>
   );

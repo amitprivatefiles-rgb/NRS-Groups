@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { brands, contact, group, projects, verticals } from "@/lib/content";
+import { brandPlace, brands, contact, group, projects, verticals } from "@/lib/content";
 
 type MenuItem = { href: string; label: string; note?: string };
 type Menu = { href: string; label: string; items?: MenuItem[]; intro?: string };
@@ -23,13 +23,19 @@ const menus: Menu[] = [
     href: "/businesses",
     label: "Businesses",
     intro: `${verticals.length} verticals, one standard.`,
-    items: verticals.map((v) => ({ href: `/businesses/${v.slug}`, label: v.title, note: v.company.split(" · ")[0] })),
+    items: verticals.map((v) => {
+      // Name the vertical's brands (e.g. every hotel under Hospitality); fall back to the company.
+      const names = v.brandSlugs
+        .map((s) => brands.find((b) => b.slug === s && b.confirmed)?.name)
+        .filter(Boolean);
+      return { href: `/businesses/${v.slug}`, label: v.title, note: names.length ? names.join(" · ") : v.company.split(" · ")[0] };
+    }),
   },
   {
     href: "/brands",
     label: "Our Brands",
     intro: "Hotels and restaurants guests come back to.",
-    items: brands.filter((b) => b.confirmed).map((b) => ({ href: `/brands/${b.slug}`, label: b.name, note: b.location })),
+    items: brands.filter((b) => b.confirmed).map((b) => ({ href: `/brands/${b.slug}`, label: b.name, note: brandPlace(b) })),
   },
   {
     href: "/projects",

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { BrandCard, CtaBand, FactRow, Gallery, PageHero, QuoteBand, SectionHead } from "@/components/Blocks";
 import { External } from "@/components/Icons";
 import Photo, { BrandLogo } from "@/components/Photo";
-import { founder, liveBrands } from "@/lib/content";
+import { brandPlace, founder, liveBrands } from "@/lib/content";
 
 type Params = Promise<{ slug: string }>;
 
@@ -31,7 +31,7 @@ export default async function BrandPage({ params }: { params: Params }) {
   return (
     <>
       <PageHero
-        eyebrow={`${brand.vertical} · ${brand.location}`}
+        eyebrow={`${brand.vertical} · ${brandPlace(brand)}`}
         title={brand.name}
         intro={brand.summary}
         crumbs={[

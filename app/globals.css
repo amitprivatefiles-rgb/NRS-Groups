@@ -3862,9 +3862,9 @@ a.vertical-row .arrow {
   color: rgba(255, 255, 255, 0.5);
 }
 
-/* Seven verticals: 4 + 3 on the home grid, 3 + 3 for "other businesses" */
+/* Six verticals: 3 + 3 on the home grid, 3 + 2 for "other businesses" */
 .vertical-grid {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
 }
 .vertical-grid--5 {
   grid-template-columns: repeat(3, 1fr);

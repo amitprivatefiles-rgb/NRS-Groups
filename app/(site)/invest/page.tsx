@@ -8,7 +8,7 @@ import { contact, investFaq, investReasons, investSteps, projects, structures } 
 
 export const metadata: Metadata = {
   title: "Invest with Us",
-  description: "Invest in NRS Group's upcoming hotels at Tarapith and the Sundarban, or pitch your business idea.",
+  description: "Invest in NRS Group's upcoming mahal hotel at Tarapith, or pitch your business idea.",
 };
 
 export default function InvestPage() {

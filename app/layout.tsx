@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     template: "%s | NRS Group",
   },
   description:
-    "NRS Group, Kolkata: hotels, restaurants, construction, real estate, manufacturing and leisure. Invest in our upcoming Tarapith and Sundarban projects or pitch your idea.",
+    "NRS Group, Kolkata: hotels, restaurants, construction, real estate, manufacturing and leisure. Invest in our upcoming Tarapith project or pitch your idea.",
   openGraph: {
     title: "NRS Group",
     description: "Hospitality, food & dining, real estate, manufacturing and leisure. Invest with NRS Group.",

@@ -15,7 +15,6 @@ export type ArtKind = "palace" | "glass" | "lantern" | "tower" | "mangrove" | "s
 // "Who we are" slideshow on the home page, in display order. A slide whose
 // photo is missing shows a gold illustration until the JPG is added.
 export const introSlides: { src: string; caption: string; art: ArtKind }[] = [
-  { src: "/images/home/slides/business-tower.jpg", caption: "Business Tower, Kolkata", art: "tower" },
   { src: "/images/home/slides/shaila-tower.jpg", caption: "Shaila Tower, Salt Lake Sector V", art: "skyline" },
   { src: "/images/brands/nrs-royal-palace/hero.jpg", caption: "NRS Royal Palace, Puri", art: "palace" },
   { src: "/images/about/story-1.jpg", caption: "Lobby, NRS Royal Palace, Puri", art: "palace" },
@@ -95,8 +94,8 @@ export const group = {
 };
 
 export const contact = {
-  // TODO(client): full street address and PIN code for Shaila Tower.
-  addressLines: ["Shaila Tower", "Salt Lake", "Kolkata, West Bengal"],
+  // From the NRS GROUP Google Maps listing.
+  addressLines: ["Shaila Tower, 6th Floor, Room 603", "J-1/16, EP & GP Block, Sector V", "Salt Lake, Kolkata 700091"],
   phone: "+91 70444 70888",
   phoneHref: "tel:+917044470888",
   email: "info@nrsgroups.in",
@@ -133,16 +132,16 @@ export const verticals: Vertical[] = [
     slug: "hospitality",
     title: "Hospitality",
     company: "NRS Hospitality Pvt. Ltd. · Verma Holiday Hotel & Resorts",
-    body: "Hotels and resorts in pilgrimage and leisure destinations, led by the flagship NRS Royal Palace in Puri.",
+    body: "Hotels in pilgrimage and leisure destinations: NRS Royal Palace in Puri, NRS Hillton in Digha, NRS Norling Retreat in Darjeeling and NRS Kingston in Gangtok.",
     headline: "Hotels where the setting is memorable and the service more so",
     long: [
       "Hospitality is the heart of NRS Group. NRS Hospitality Pvt. Ltd. was set up in 2020 and opened the group's flagship, NRS Royal Palace, on Puri's New Marine Drive the same year.",
       "Xenia, the ancient Greek idea of hospitality, means guest-friendship rooted in generosity and reciprocity. Taking inspiration from it, NRS Hospitality strives to give guests heartfelt service and build trust that works for both sides.",
       "Today the group runs hotels by the sea in Puri and Digha and in the hills of Darjeeling and Gangtok, places people already travel to, so every property starts with steady demand.",
-      "Next comes the group's largest project yet, a Rajasthani-style mahal hotel at Tarapith, followed by an eco-luxury resort in the Sundarban.",
+      "Next comes the group's largest project yet, a Rajasthani-style mahal hotel at Tarapith.",
     ],
     points: [
-      { title: "Destination-led", body: "Hotels in Puri, Digha, Darjeeling and Gangtok, with Tarapith and the Sundarban next." },
+      { title: "Destination-led", body: "Hotels in Puri, Digha, Darjeeling and Gangtok, with Tarapith next." },
       { title: "Full-service", body: "Rooms, restaurants, banquets and lawns under one roof." },
       { title: "Events & weddings", body: "Halls and lawns for family functions, weddings and corporate meetings." },
       { title: "In-house delivery", body: "Built by our construction arm and run by our own hospitality team." },
@@ -174,46 +173,26 @@ export const verticals: Vertical[] = [
   },
   {
     key: "construction",
-    slug: "construction",
-    title: "Construction",
-    company: "Realtiven Construction Pvt. Ltd. (NRS Construction)",
-    body: "Residential and commercial spaces, and the in-house builder of the group's mahal hotel at Tarapith.",
-    headline: "We build what we run",
+    slug: "construction-and-real-estate",
+    title: "Construction & Real Estate",
+    company: "Realtiven Construction Pvt. Ltd. (NRS Construction) · Shaila Realty Management",
+    body: "We hold the land and build on it: residential and commercial spaces, the group's property holdings, and the Tarapith mahal hotel.",
+    headline: "We hold the land, and we build what we run",
     long: [
+      "Shaila Realty Management, founded in 2012, is the oldest business in the group. It manages NRS Group's property and land holdings, the base for every new development. The Tarapith hotel, for example, is being built on 10 bighas the family has held for about ten years.",
       "NRS Construction (Realtiven Construction Pvt. Ltd.) strives to provide luxurious and wholesome living, with residential and commercial spaces that beautify the city's skyline, and the best of design, aesthetics, technology and architecture.",
       "We create homes that are part of a neighbourhood. Our Classic Homes help buyers find their dream lifestyle, using rich insight into customer preferences. Our aim is to be a leading real estate developer known for quality, technical competence and customer satisfaction.",
-      "Because construction is in-house, NRS controls quality, cost and timelines from the foundation to the finishing. Realtiven is now building the group's Rajasthani-style mahal hotel at Tarapith.",
+      "Because land and construction are in-house, NRS controls quality, cost and timelines from the land itself to the finishing. Realtiven is now building the group's Rajasthani-style mahal hotel at Tarapith.",
     ],
     points: [
+      { title: "Long-term land", body: "Land held for years before it is developed, so projects start without acquisition risk." },
       { title: "Quality control", body: "One team accountable from design to handover." },
       { title: "Cost discipline", body: "No external contractor margin on group projects." },
-      { title: "Speed", body: "Decisions made inside the group, not across companies." },
       { title: "Now building", body: "The Tarapith mahal hotel on 10 bighas." },
     ],
     brandSlugs: [],
     art: "tower",
     image: "/images/verticals/construction.jpg",
-  },
-  {
-    key: "realestate",
-    slug: "real-estate",
-    title: "Real Estate",
-    company: "Shaila Realty Management",
-    body: "Manages the group's property and land holdings, the base for every new development.",
-    headline: "The land beneath every project",
-    long: [
-      "Shaila Realty Management, founded in 2012, is the oldest business in the group. It manages NRS Group's property and land holdings.",
-      "Holding land for the long term is central to how NRS grows. The Tarapith hotel, for example, is being built on 10 bighas the family has held for about ten years.",
-    ],
-    points: [
-      { title: "Long-term holdings", body: "Land held for years before it is developed." },
-      { title: "Lower risk", body: "Projects start without land-acquisition uncertainty." },
-      { title: "Asset management", body: "Professional management of group property." },
-      { title: "Since 2012", body: "The group's first business." },
-    ],
-    brandSlugs: [],
-    art: "skyline",
-    image: "/images/verticals/real-estate.jpg",
   },
   {
     key: "manufacturing",
@@ -317,6 +296,8 @@ export type Brand = {
   url?: string;
   gallery?: string[];
   photoNote?: string;
+  // Shown next to the location, e.g. "Temporarily closed".
+  status?: string;
   confirmed: boolean;
 };
 
@@ -443,6 +424,7 @@ export const brands: Brand[] = [
     vertical: "Hospitality",
     art: "palace",
     location: "Digha, West Bengal",
+    status: "Temporarily closed",
     summary: "A sea-facing hotel in the heart of the beach town of Digha, beside the calm and serene waves of the Bay of Bengal.",
     description: [
       "Digha sits between the Himalayas and the Bay of Bengal. In the heart of this beach town, NRS Hillton stands beside calm and serene waves.",
@@ -537,6 +519,9 @@ export const brands: Brand[] = [
 
 export const liveBrands = () => brands.filter((b) => b.confirmed);
 
+// Location line with any status note appended.
+export const brandPlace = (b: Brand) => (b.status ? `${b.location} · ${b.status}` : b.location);
+
 export type Project = {
   slug: string;
   name: string;
@@ -586,31 +571,6 @@ export const projects: Project[] = [
       { title: "Temple-town experience", body: "NRS already runs NRS Royal Palace in Puri, home of the Jagannath Temple." },
     ],
     featured: true,
-  },
-  {
-    slug: "sundarban",
-    name: "NRS Royal Classic, Sundarban",
-    art: "mangrove",
-    location: "Near Gosaba, Sundarban, West Bengal",
-    status: "In planning",
-    summary:
-      "An eco-luxury resort of rooms and suites in a vast mangrove area of the Sundarban, a few kilometres from Gosaba.",
-    description: [
-      "NRS Royal Classic is planned as an eco-luxury retreat a few kilometres from Gosaba, in a vast mangrove area of the Sundarban, the world's largest mangrove forest.",
-      "The resort will offer rooms and suites designed around the landscape, for travellers who want comfort at the edge of the wild.",
-    ],
-    facts: [
-      { value: "Eco", label: "Luxury resort" },
-      { value: "Rooms", label: "& suites" },
-      { value: "Mangrove", label: "Setting" },
-      { value: "Gosaba", label: "Gateway" },
-    ],
-    why: [
-      { title: "A world-famous landscape", body: "The Sundarban is the world's largest mangrove forest and a UNESCO World Heritage Site." },
-      { title: "Growing eco-tourism", body: "More travellers want nature, wildlife and quiet, and they want to stay well while they do." },
-      { title: "Eco-luxury positioning", body: "Rooms and suites designed around the mangroves, for travellers who expect comfort." },
-      { title: "Close to Kolkata", body: "Gosaba is the gateway to the Sundarban, within reach of the city." },
-    ],
   },
   {
     slug: "coming-soon-1",
@@ -731,11 +691,10 @@ export const approach = [
 export const destinations = [
   { name: "Kolkata", region: "West Bengal", role: "Head office · Business Centre · Bistro Y · HakkaLand · Sin City", status: "Operating" },
   { name: "Puri", region: "Odisha", role: "NRS Royal Palace", status: "Operating" },
-  { name: "Digha", region: "West Bengal", role: "NRS Hillton Hotel", status: "Operating" },
+  { name: "Digha", region: "West Bengal", role: "NRS Hillton Hotel", status: "Temporarily closed" },
   { name: "Darjeeling", region: "West Bengal", role: "NRS Norling Retreat", status: "Operating" },
   { name: "Gangtok", region: "Sikkim", role: "NRS Kingston Hotel", status: "Operating" },
   { name: "Tarapith", region: "Birbhum, West Bengal", role: "Rajasthani-style mahal on 10 bighas", status: "Under construction" },
-  { name: "Sundarban", region: "West Bengal", role: "NRS Royal Classic eco-resort", status: "In planning" },
 ];
 
 export const structures = [
@@ -779,7 +738,7 @@ export const options = {
     "₹1 – 5 crore",
     "Above ₹5 crore",
   ],
-  preferredProject: ["Tarapith", "Sundarban", "Any project"],
+  preferredProject: ["Tarapith", "Any project"],
   sector: ["Hospitality", "Food & Dining", "Real Estate", "Manufacturing", "Leisure", "Other"],
   structure: ["Equity %", "Fixed return / interest", "Partnership", "Open to discuss"],
   timeline: ["Immediately", "Within 3 months", "3 – 6 months", "6 – 12 months", "Just exploring"],
