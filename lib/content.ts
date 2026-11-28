@@ -448,6 +448,7 @@ export const brands: Brand[] = [
     vertical: "Hospitality",
     art: "skyline",
     location: "Darjeeling, West Bengal",
+    status: "Temporarily closed",
     summary: "A hill retreat among tea gardens, overlooking the Kanchenjunga.",
     description: [
       "Set in the midst of the mountains, surrounded by tea gardens and overlooking the Kanchenjunga, NRS Norling Retreat has tastefully decorated rooms with modern amenities.",
@@ -468,6 +469,7 @@ export const brands: Brand[] = [
     vertical: "Hospitality",
     art: "skyline",
     location: "Gangtok, Sikkim",
+    status: "Temporarily closed",
     summary: "Traditional Sikkimese architecture in the hills of Gangtok, with views of Mount Kanchenjunga.",
     description: [
       "Wake up to the magnificent view of Mount Kanchenjunga. Set amidst the hills of Gangtok, NRS Kingston is designed in authentic Sikkimese architecture, with every modern amenity, from banquets to a bar and lounge.",
@@ -509,6 +511,7 @@ export const brands: Brand[] = [
     vertical: "Hospitality",
     art: "skyline",
     location: "Noida, Uttar Pradesh",
+    status: "Temporarily closed",
     address: "Hazipur, Sector 104, Noida, Uttar Pradesh 201304",
     summary: "A 4-star business hotel in Sector 104, Noida, with 139 rooms, a banquet hall and a multi-cuisine restaurant.",
     description: [
@@ -708,9 +711,9 @@ export const destinations = [
   { name: "Kolkata", region: "West Bengal", role: "Head office · Business Centre · Bistro Y · HakkaLand · Sin City", status: "Operating" },
   { name: "Puri", region: "Odisha", role: "NRS Royal Palace", status: "Operating" },
   { name: "New Digha", region: "West Bengal", role: "NRS Hillton Hotel", status: "Temporarily closed" },
-  { name: "Darjeeling", region: "West Bengal", role: "NRS Norling Retreat", status: "Operating" },
-  { name: "Gangtok", region: "Sikkim", role: "NRS Kingston Hotel", status: "Operating" },
-  { name: "Noida", region: "Uttar Pradesh", role: "NRS Royal Grand", status: "Operating" },
+  { name: "Darjeeling", region: "West Bengal", role: "NRS Norling Retreat", status: "Temporarily closed" },
+  { name: "Gangtok", region: "Sikkim", role: "NRS Kingston Hotel", status: "Temporarily closed" },
+  { name: "Noida", region: "Uttar Pradesh", role: "NRS Royal Grand", status: "Temporarily closed" },
   { name: "Tarapith", region: "Birbhum, West Bengal", role: "NRS Royal Heritage · Rajasthani-style mahal on 10 bighas", status: "Under construction" },
 ];
 
