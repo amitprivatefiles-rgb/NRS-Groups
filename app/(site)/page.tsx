@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { BrandShowcase, CtaBand, FactRow, Marquee, ProjectCard, QuoteBand, SectionHead, StatBand } from "@/components/Blocks";
+import { CtaBand, FactRow, Marquee, Portfolio, ProjectCard, QuoteBand, SectionHead, StatBand } from "@/components/Blocks";
 import { Arrow, VerticalIcon } from "@/components/Icons";
 import Photo, { BrandLogo } from "@/components/Photo";
 import Slideshow from "@/components/Slideshow";
-import { approach, destinations, founder, group, introSlides, liveBrands, numberWord, projects, verticals } from "@/lib/content";
+import { approach, destinations, founder, group, introSlides, liveBrands, numberWord, portfolioStyle, projects, verticals } from "@/lib/content";
 
 export default function Home() {
   const brands = liveBrands();
@@ -90,32 +90,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Brand showcase ---------- */}
+      {/* ---------- Verticals ---------- */}
       <section className="section section--alt">
         <div className="container">
-          <div className="section-head-row">
-            <SectionHead
-              eyebrow="Our portfolio"
-              title="Hotels and restaurants guests come back to"
-              intro="From a sea-facing palace hotel in Puri to Kolkata's favourite restro pub, every NRS brand is run to one standard."
-            />
-            <Link href="/brands" className="btn btn--outline">
-              All brands
-            </Link>
-          </div>
-          <div className="showcases">
-            {brands.map((b, i) => (
-              <BrandShowcase key={b.slug} brand={b} flip={i % 2 === 1} index={i} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- Verticals ---------- */}
-      <section className="section">
-        <div className="container">
           <SectionHead
-            eyebrow="Business verticals"
+            eyebrow="What we do"
             title={`${numberWord(verticals.length)} businesses, one group`}
             intro="Each NRS company supports the others: the construction arm builds what hospitality runs, and food & dining serves it."
             center
@@ -140,7 +119,7 @@ export default function Home() {
       <section className="section section--dark section--pattern">
         <div className="container">
           <SectionHead
-            eyebrow="The NRS model"
+            eyebrow="How it connects"
             title="We hold the land, build the hotel, and run it"
             intro="An integrated group means one team is accountable from the first brick to the guest's last night."
             light
@@ -155,6 +134,51 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* ---------- Portfolio: what NRS runs today, grouped by business ---------- */}
+      <section className="section">
+        <div className="container">
+          <div className="section-head-row">
+            <SectionHead
+              eyebrow="Our portfolio"
+              title="What NRS runs today"
+              intro="Hotels by the sea and in the hills, restaurants and bars in Kolkata, and a night club on the way."
+            />
+            <Link href="/brands" className="btn btn--outline">
+              All brands
+            </Link>
+          </div>
+          <Portfolio brands={brands} style={portfolioStyle} />
+        </div>
+      </section>
+
+      {/* ---------- Footprint ---------- */}
+      <section className="section section--alt">
+        <div className="container footprint">
+          <div data-reveal>
+            <p className="eyebrow">Where we are</p>
+            <h2>Rooted in the east, growing with its destinations</h2>
+            <p className="lead">
+              From our head office in Kolkata, NRS Group operates and builds across West Bengal and Odisha, in the cities, temple towns, beaches and forests travellers love.
+            </p>
+            <Link href="/contact" className="text-link">
+              Find us <Arrow />
+            </Link>
+          </div>
+          <ul className="destinations">
+            {destinations.map((d) => (
+              <li key={d.name} data-reveal>
+                <div>
+                  <h3>{d.name}</h3>
+                  <p className="muted">{d.region}</p>
+                </div>
+                <p>{d.role}</p>
+                <span className={`status status--${d.status === "Operating" ? "live" : "soon"}`}>{d.status}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -184,7 +208,7 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <div className="section-head-row">
-            <SectionHead eyebrow="Development pipeline" title="More destinations on the way" />
+            <SectionHead eyebrow="What’s next" title="More destinations on the way" />
             <Link href="/projects" className="btn btn--outline">
               All projects
             </Link>
@@ -197,36 +221,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Footprint ---------- */}
-      <section className="section section--alt">
-        <div className="container footprint">
-          <div data-reveal>
-            <p className="eyebrow">Our footprint</p>
-            <h2>Rooted in the east, growing with its destinations</h2>
-            <p className="lead">
-              From our head office in Kolkata, NRS Group operates and builds across West Bengal and Odisha, in the cities, temple towns, beaches and forests travellers love.
-            </p>
-            <Link href="/contact" className="text-link">
-              Find us <Arrow />
-            </Link>
-          </div>
-          <ul className="destinations">
-            {destinations.map((d) => (
-              <li key={d.name} data-reveal>
-                <div>
-                  <h3>{d.name}</h3>
-                  <p className="muted">{d.region}</p>
-                </div>
-                <p>{d.role}</p>
-                <span className={`status status--${d.status === "Operating" ? "live" : "soon"}`}>{d.status}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* ---------- Vision / mission ---------- */}
-      <section className="section">
+      <section className="section section--alt">
         <div className="container pillars pillars--boxed">
           <article data-reveal>
             <p className="eyebrow">Our vision</p>
@@ -245,7 +241,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Founder ---------- */}
-      <section className="section section--alt">
+      <section className="section">
         <div className="container founder-teaser">
           <div data-reveal>
             <Photo src="/images/founder.jpg" alt={founder.name} art="compass" className="portrait" />

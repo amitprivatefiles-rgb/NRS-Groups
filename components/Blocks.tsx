@@ -1,3 +1,4 @@
+import type React from "react";
 import Link from "next/link";
 import type { ArtKind, Brand, Project } from "@/lib/content";
 import { brandPlace, companies, stats } from "@/lib/content";
@@ -256,5 +257,49 @@ export function CtaBand({
         </span>
       </Link>
     </section>
+  );
+}
+
+// Portfolio grouped by business, in a fixed order: hotels, then restaurants, then nightlife.
+// "cards" = compact cards (one photo, name, place, one line); "panels" = large image/text panels.
+const PORTFOLIO_GROUPS = [
+  { vertical: "Hospitality", title: "Hotels" },
+  { vertical: "Food & Dining", title: "Restaurants & bars" },
+  { vertical: "Entertainment", title: "Nightlife" },
+] as const;
+
+export function Portfolio({ brands, style }: { brands: Brand[]; style: "cards" | "panels" }) {
+  let n = 0;
+  return (
+    <div className={`portfolio portfolio--${style}`}>
+      {PORTFOLIO_GROUPS.map((g) => {
+        const list = brands.filter((b) => b.vertical === g.vertical);
+        if (!list.length) return null;
+        return (
+          <div key={g.vertical} className="portfolio__group">
+            <div className="portfolio__head" data-reveal>
+              <p className="eyebrow">{g.vertical}</p>
+              <h3>
+                {g.title} <span className="portfolio__count">{list.length}</span>
+              </h3>
+            </div>
+            {style === "cards" ? (
+              <div className="brand-grid portfolio__cards" style={{ "--cols": Math.min(list.length, 4) } as React.CSSProperties}>
+                {list.map((b) => (
+                  <BrandCard key={b.slug} brand={b} />
+                ))}
+              </div>
+            ) : (
+              <div className="showcases">
+                {list.map((b) => {
+                  const i = n++;
+                  return <BrandShowcase key={b.slug} brand={b} flip={i % 2 === 1} index={i} />;
+                })}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
   );
 }
