@@ -139,7 +139,7 @@ export const verticals: Vertical[] = [
       "Hospitality is the heart of NRS Group. NRS Hospitality Pvt. Ltd. was set up in 2020 and opened the group's flagship, NRS Royal Palace, on Puri's New Marine Drive the same year.",
       "Xenia, the ancient Greek idea of hospitality, means guest-friendship rooted in generosity and reciprocity. Taking inspiration from it, NRS Hospitality strives to give guests heartfelt service and build trust that works for both sides.",
       "Today the group runs hotels by the sea in Puri and Digha and in the hills of Darjeeling and Gangtok, places people already travel to, so every property starts with steady demand.",
-      "Next comes the group's largest project yet, a Rajasthani-style mahal hotel at Tarapith.",
+      "Next comes the group's largest project yet, NRS Royal Heritage, a Rajasthani-style mahal hotel at Tarapith.",
     ],
     points: [
       { title: "Destination-led", body: "Hotels in Puri, Digha, Darjeeling and Gangtok, with Tarapith next." },
@@ -177,19 +177,19 @@ export const verticals: Vertical[] = [
     slug: "construction-and-real-estate",
     title: "Construction & Real Estate",
     company: "Realtiven Construction Pvt. Ltd. (NRS Construction) · Shaila Realty Management",
-    body: "We hold the land and build on it: residential and commercial spaces, the group's property holdings, and the Tarapith mahal hotel.",
+    body: "We hold the land and build on it: residential and commercial spaces, the group's property holdings, and NRS Royal Heritage at Tarapith.",
     headline: "We hold the land, and we build what we run",
     long: [
       "Shaila Realty Management, founded in 2012, is the oldest business in the group. It manages NRS Group's property and land holdings, the base for every new development. The Tarapith hotel, for example, is being built on 10 bighas the family has held for about ten years.",
       "NRS Construction (Realtiven Construction Pvt. Ltd.) strives to provide luxurious and wholesome living, with residential and commercial spaces that beautify the city's skyline, and the best of design, aesthetics, technology and architecture.",
       "We create homes that are part of a neighbourhood. Our Classic Homes help buyers find their dream lifestyle, using rich insight into customer preferences. Our aim is to be a leading real estate developer known for quality, technical competence and customer satisfaction.",
-      "Because land and construction are in-house, NRS controls quality, cost and timelines from the land itself to the finishing. Realtiven is now building the group's Rajasthani-style mahal hotel at Tarapith.",
+      "Because land and construction are in-house, NRS controls quality, cost and timelines from the land itself to the finishing. Realtiven is now building NRS Royal Heritage, the group's Rajasthani-style mahal hotel at Tarapith.",
     ],
     points: [
       { title: "Long-term land", body: "Land held for years before it is developed, so projects start without acquisition risk." },
       { title: "Quality control", body: "One team accountable from design to handover." },
       { title: "Cost discipline", body: "No external contractor margin on group projects." },
-      { title: "Now building", body: "The Tarapith mahal hotel on 10 bighas." },
+      { title: "Now building", body: "NRS Royal Heritage, Tarapith, on 10 bighas." },
     ],
     brandSlugs: [],
     art: "tower",
@@ -546,7 +546,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "tarapith",
-    name: "Tarapith Mahal Hotel",
+    name: "NRS Royal Heritage, Tarapith",
     renders: ["Reception", "Deluxe room", "Premium room with balcony", "Swimming pool", "Multi-cuisine restaurant"],
     art: "tower",
     location: "Tarapith, Birbhum, West Bengal",
@@ -554,7 +554,7 @@ export const projects: Project[] = [
     summary:
       "The group's largest project yet: a Rajasthani-style mahal hotel on 10 bighas of land, built for the pilgrims and travellers who come to Tarapith all year.",
     description: [
-      "Tarapith in Birbhum district is one of West Bengal's most visited temple towns, and pilgrims arrive there throughout the year. NRS Group is building a landmark Rajasthani-style mahal there, with palace architecture, courtyards and jharokhas, to give them the standard of stay they find in the country's best city hotels.",
+      "Tarapith in Birbhum district is one of West Bengal's most visited temple towns, and pilgrims arrive there throughout the year. NRS Group is building NRS Royal Heritage, a landmark Rajasthani-style mahal there, with palace architecture, courtyards and jharokhas, to give them the standard of stay they find in the country's best city hotels.",
       "The hotel stands on 10 bighas of land the family has held for about ten years. Construction is under way through the group's own construction arm, Realtiven Construction.",
       "NRS Group is inviting investors and partners to join this project. Room count, floors, opening date and investment terms will be shared with interested investors.",
     ],
@@ -612,7 +612,7 @@ export const founder = {
   bio: [
     "One of the youngest and most energetic entrepreneurs, Mr. Ravinandan Prasad Verma brings immense industry knowledge. After completing his education in Ranchi, Jharkhand, he moved to Kolkata and started as an employee in a boutique organisation. His mission was always to go one step further.",
     "He ventured into business opportunities of his own, and in 2014 formed NRS Business Centre Pvt. Ltd. The beginning of NRS Group paved the way for his vision, and since then he has never looked back.",
-    "Construction and leisure followed in 2019, and in 2020 he opened the flagship NRS Royal Palace in Puri. Today NRS Group runs hotels in Puri, Digha, Darjeeling and Gangtok, restaurants and a night club in Kolkata, and is building its largest project yet, a Rajasthani-style mahal hotel at Tarapith.",
+    "Construction and leisure followed in 2019, and in 2020 he opened the flagship NRS Royal Palace in Puri. Today NRS Group runs hotels in Puri, Digha, Darjeeling and Gangtok, restaurants and a night club in Kolkata, and is building its largest project yet, NRS Royal Heritage, a Rajasthani-style mahal hotel at Tarapith.",
     "He believes in sharing smiles. His life mantra is \"Zindagi mein khush raho\".",
   ],
   principles: [
@@ -628,7 +628,7 @@ export const founder = {
     { year: "2019", text: "Realtiven Construction and Eco Amusement Dam Park" },
     { year: "2020", text: "NRS Hospitality, Buono Gusto Foods and the flagship NRS Royal Palace, Puri" },
     { year: "2023", text: "Verma Holiday Hotel & Resorts, a new hospitality brand" },
-    { year: "Today", text: "Building the Tarapith mahal hotel on 10 bighas" },
+    { year: "Today", text: "Building NRS Royal Heritage at Tarapith on 10 bighas" },
   ],
 };
 
@@ -650,7 +650,7 @@ export const investReasons = [
   },
   {
     title: "Land already in hand",
-    body: "The Tarapith hotel stands on 10 bighas the family has held for about ten years, so there is no land-acquisition risk.",
+    body: "NRS Royal Heritage at Tarapith stands on 10 bighas the family has held for about ten years, so there is no land-acquisition risk.",
   },
   {
     title: "Built in-house",
@@ -701,7 +701,7 @@ export const destinations = [
   { name: "Digha", region: "West Bengal", role: "NRS Hillton Hotel", status: "Temporarily closed" },
   { name: "Darjeeling", region: "West Bengal", role: "NRS Norling Retreat", status: "Operating" },
   { name: "Gangtok", region: "Sikkim", role: "NRS Kingston Hotel", status: "Operating" },
-  { name: "Tarapith", region: "Birbhum, West Bengal", role: "Rajasthani-style mahal on 10 bighas", status: "Under construction" },
+  { name: "Tarapith", region: "Birbhum, West Bengal", role: "NRS Royal Heritage · Rajasthani-style mahal on 10 bighas", status: "Under construction" },
 ];
 
 export const structures = [
@@ -745,7 +745,7 @@ export const options = {
     "₹1 – 5 crore",
     "Above ₹5 crore",
   ],
-  preferredProject: ["Tarapith", "Any project"],
+  preferredProject: ["NRS Royal Heritage, Tarapith", "Any project"],
   sector: ["Hospitality", "Food & Dining", "Real Estate", "Manufacturing", "Leisure", "Other"],
   structure: ["Equity %", "Fixed return / interest", "Partnership", "Open to discuss"],
   timeline: ["Immediately", "Within 3 months", "3 – 6 months", "6 – 12 months", "Just exploring"],

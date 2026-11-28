@@ -39,7 +39,7 @@ export default function Home() {
           <div className="hero__highlight">
             <span className="pulse" aria-hidden="true" />
             <p>
-              <strong>Now building:</strong> a Rajasthani-style mahal on 10 bighas at Tarapith.{" "}
+              <strong>Now building:</strong> NRS Royal Heritage, a Rajasthani-style mahal on 10 bighas at Tarapith.{" "}
               <Link href="/projects/tarapith">See the project</Link>
             </p>
           </div>
@@ -184,7 +184,7 @@ export default function Home() {
 
       {/* ---------- Flagship project ---------- */}
       <section className="flagship">
-        <Photo src={`/images/projects/${tarapith.slug}/cover.jpg`} alt="Tarapith mahal hotel" art="tower" className="flagship__bg" />
+        <Photo src={`/images/projects/${tarapith.slug}/cover.jpg`} alt="NRS Royal Heritage, Tarapith" art="tower" className="flagship__bg" />
         <div className="container flagship__inner">
           <div className="flagship__card" data-reveal>
             <p className="eyebrow">Flagship project · {tarapith.status}</p>

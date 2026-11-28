@@ -32,7 +32,8 @@ export const investorFields: Record<string, FieldSpec> = {
   city: { label: "City", required: true, max: 80 },
   investorType: { label: "Investor type", required: true, oneOf: options.investorType },
   amountRange: { label: "Amount range", required: true, oneOf: options.amountRange },
-  preferredProject: { label: "Preferred project", required: true, oneOf: options.preferredProject },
+  // Older values still accepted so partner sites posting the previous project names keep working.
+  preferredProject: { label: "Preferred project", required: true, oneOf: [...options.preferredProject, "Tarapith", "Sundarban"] },
   sectors: { label: "Sector interest", oneOf: options.sector, multi: true },
   structure: { label: "Expected structure", oneOf: options.structure },
   timeline: { label: "Timeline", oneOf: options.timeline },
