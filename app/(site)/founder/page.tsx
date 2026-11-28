@@ -18,17 +18,19 @@ export default function FounderPage() {
         title={founder.name}
         intro={founder.title}
         crumbs={[{ href: "/founder", label: "Founder" }]}
-        image="/images/founder-banner.jpg"
         art="compass"
-        tall
       />
 
-      {/* Profile */}
+      {/* Profile: full photo with his words and key facts */}
       <section className="section">
-        <div className="container founder">
-          <div className="founder__aside" data-reveal>
-            <Photo src="/images/founder.jpg" alt={founder.name} art="compass" className="portrait portrait--lg" />
-            <p className="founder__caption">
+        <div className="container founder-intro">
+          <div data-reveal>
+            <Photo src="/images/founder.jpg" alt={`${founder.name} beside his life mantra, "Zindagi Mein Khush Raho"`} art="compass" className="founder-photo" priority />
+          </div>
+          <div data-reveal>
+            <p className="eyebrow">In his words</p>
+            <blockquote className="quote quote--lg">&ldquo;{founder.quote}&rdquo;</blockquote>
+            <p className="founder__caption founder__caption--left">
               <strong>{founder.short}</strong>
               <span>{founder.title}</span>
             </p>
@@ -47,16 +49,22 @@ export default function FounderPage() {
               </div>
             </dl>
           </div>
+        </div>
+      </section>
+
+      {/* Story and principles */}
+      <section className="section section--alt">
+        <div className="container founder-story">
           <div data-reveal>
-            <p className="eyebrow">In his words</p>
-            <blockquote className="quote quote--lg">&ldquo;{founder.quote}&rdquo;</blockquote>
             <h2 className="h3">From an ordinary employee to the head of a diversified group</h2>
             {founder.bio.map((p, i) => (
               <p key={i} className={i === 0 ? "lead" : "muted"}>
                 {p}
               </p>
             ))}
-            <h2 className="h3 founder__sub">Guiding principles</h2>
+          </div>
+          <div data-reveal>
+            <h2 className="h3">Guiding principles</h2>
             <ul className="principles">
               {founder.principles.map((p) => (
                 <li key={p}>{p}</li>
