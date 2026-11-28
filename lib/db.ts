@@ -73,7 +73,8 @@ class PgStore implements LeadStore {
 }
 
 class FileStore implements LeadStore {
-  private file = path.join(process.cwd(), "data", "leads.json");
+  // Serverless hosts (Vercel) only allow writing to /tmp, which is temporary.
+  private file = process.env.VERCEL ? path.join("/tmp", "leads.json") : path.join(process.cwd(), "data", "leads.json");
 
   private async read(): Promise<Lead[]> {
     try {
@@ -106,6 +107,11 @@ class FileStore implements LeadStore {
 }
 
 let store: LeadStore | undefined;
+
+// True when leads are kept somewhere that lasts (a database, or a local file outside serverless).
+export function storeIsDurable() {
+  return Boolean(process.env.DATABASE_URL) || !process.env.VERCEL;
+}
 
 export function leadStore(): LeadStore {
   if (!store) {
