@@ -63,7 +63,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Search
         ))}
         <span className="admin__sep" />
         <a href={filterHref({ kind: undefined })} className={!kind ? "active" : ""}>
-          Both
+          All
         </a>
         <a href={filterHref({ kind: "investor" })} className={kind === "investor" ? "active" : ""}>
           Investors
@@ -73,6 +73,12 @@ export default async function AdminPage({ searchParams }: { searchParams: Search
         </a>
         <a href={filterHref({ kind: "partner" })} className={kind === "partner" ? "active" : ""}>
           Partners
+        </a>
+        <a href={filterHref({ kind: "feedback" })} className={kind === "feedback" ? "active" : ""}>
+          Suggestions &amp; complaints
+        </a>
+        <a href={filterHref({ kind: "job" })} className={kind === "job" ? "active" : ""}>
+          Job applications
         </a>
       </nav>
 

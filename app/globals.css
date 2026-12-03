@@ -4520,3 +4520,9 @@ main > section.section[data-kolkata="7"] { --kolkata: url("/images/kolkata/7.jpg
     grid-column: span 1;
   }
 }
+
+/* Suggestion / job application forms on light sections */
+.lead-card--plain {
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+}

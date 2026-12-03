@@ -40,9 +40,9 @@ export async function sendLeadNotification(lead: Lead, attachment?: Attachment) 
     from: process.env.LEAD_NOTIFY_FROM ?? process.env.SMTP_USER,
     to,
     replyTo: lead.email || undefined,
-    subject: `New ${kind} enquiry from ${site}: ${lead.name}`,
+    subject: `${kindLabel(kind)} from ${site}: ${lead.name}`,
     text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
-    html: `<h2 style="font-family:sans-serif">New ${kind} enquiry from ${escapeHtml(site)}</h2>
+    html: `<h2 style="font-family:sans-serif">${escapeHtml(kindLabel(kind))} from ${escapeHtml(site)}</h2>
       <table style="font-family:sans-serif;border-collapse:collapse">${rows
         .map(
           ([k, v]) =>

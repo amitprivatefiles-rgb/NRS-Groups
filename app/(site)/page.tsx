@@ -3,6 +3,7 @@ import { CtaBand, FactRow, Marquee, Portfolio, ProjectCard, QuoteBand, SectionHe
 import { Arrow, VerticalIcon } from "@/components/Icons";
 import Photo, { BrandLogo } from "@/components/Photo";
 import Slideshow from "@/components/Slideshow";
+import { JsonLd, organizationLd } from "@/lib/site";
 import { approach, destinations, founder, group, introSlides, liveBrands, numberWord, portfolioStyle, projects, verticals } from "@/lib/content";
 
 export default function Home() {
@@ -13,6 +14,7 @@ export default function Home() {
 
   return (
     <>
+      <JsonLd data={organizationLd()} />
       {/* ---------- Hero: plain background with a silver NRS pattern ---------- */}
       <section className="hero hero--plain">
         {/* Currency-style micro-lettering: a fine repeating "NRS" field. */}

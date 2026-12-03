@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero, QuoteBand, SectionHead, StatBand } from "@/components/Blocks";
+import ContactForm from "@/components/ContactForms";
 import Photo from "@/components/Photo";
 import Video from "@/components/Video";
 import { existsSync } from "fs";
@@ -25,8 +26,8 @@ export default function CareersPage() {
         tall
       >
         <div className="btn-row">
-          <a href={mail} className="btn btn--gold">
-            Send your CV
+          <a href="#apply" className="btn btn--gold">
+            Apply with your CV
           </a>
         </div>
       </PageHero>
@@ -97,24 +98,20 @@ export default function CareersPage() {
 
       <QuoteBand quote={group.philosophy} by={group.philosophyBy} role={group.philosophyMeaning} />
 
-      <section className="section">
-        <div className="container apply" data-reveal>
-          <div>
-            <p className="eyebrow">Open applications</p>
-            <h2>Don&rsquo;t see a listing? Write to us anyway.</h2>
+      <section className="section" id="apply">
+        <div className="container split">
+          <div data-reveal>
+            <p className="eyebrow">Apply now</p>
+            <h2>Send us your application</h2>
             <p className="muted">
-              Send your CV with the role and location you are interested in. Our HR team reviews every application and will contact you when a suitable position opens.
+              Tell us the role and area you are interested in and attach your CV. Our HR team reviews every application and will contact you when a suitable position opens.
+            </p>
+            <p className="muted">
+              Prefer email? <a href={mail}>{contact.email}</a> · <a href={contact.phoneHref}>{contact.phone}</a>
             </p>
           </div>
-          <div className="apply__box">
-            <a href={mail} className="btn btn--gold btn--block">
-              Email your CV
-            </a>
-            <p>
-              <a href={`mailto:${contact.email}`}>{contact.email}</a>
-              <br />
-              <a href={contact.phoneHref}>{contact.phone}</a>
-            </p>
+          <div data-reveal>
+            <ContactForm kind="job" />
           </div>
         </div>
       </section>

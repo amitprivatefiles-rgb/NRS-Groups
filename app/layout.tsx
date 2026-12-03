@@ -1,20 +1,25 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "NRS Group | Hospitality, Food & Dining, Real Estate",
+    default: "NRS Group | Hotels, Restaurants & Real Estate in Kolkata",
     template: "%s | NRS Group",
   },
   description:
-    "NRS Group, Kolkata: hotels, restaurants, construction, real estate, manufacturing and leisure. Invest in our upcoming Tarapith project or pitch your idea.",
+    "NRS Group, Kolkata: NRS Royal Palace Puri, Bistro Y, HakkaLand and more hotels and restaurants, plus construction and real estate. Invest in NRS Royal Heritage, Tarapith and NRS Pavilion, New Town.",
   openGraph: {
     title: "NRS Group",
     description: "Hospitality, food & dining, real estate, manufacturing and leisure. Invest with NRS Group.",
     type: "website",
     locale: "en_IN",
-    images: [{ url: "/images/brand/nrs-emblem.png", width: 600, height: 292, alt: "NRS Group" }],
+    siteName: "NRS Group",
+    images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: "NRS Group" }],
   },
+  twitter: { card: "summary_large_image", images: ["/images/og.jpg"] },
+  keywords: ["NRS Group", "NRS Group Kolkata", "NRS Royal Palace Puri", "Bistro Y Sector V", "HakkaLand Madhyamgram", "NRS Royal Heritage Tarapith", "NRS Pavilion New Town", "hotels in Puri", "invest in hotels Kolkata"],
 };
 
 export const viewport: Viewport = {
