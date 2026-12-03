@@ -91,14 +91,6 @@ export default function SiteFooter() {
       <div className="container site-footer__base">
         <span>© {new Date().getFullYear()} NRS Group. All rights reserved.</span>
         <span>{group.legalLine}</span>
-        {/* Required by CC BY 2.0 while the placeholder Sin City photo is used. Remove with the photo. */}
-        <span>
-          Sin City placeholder photo:{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:Bob_Beaman_Nightclub_-_DJ_Booth.jpg" target="_blank" rel="noopener noreferrer">
-            Arnold Jaeger Werner
-          </a>
-          , CC BY 2.0
-        </span>
       </div>
     </footer>
   );

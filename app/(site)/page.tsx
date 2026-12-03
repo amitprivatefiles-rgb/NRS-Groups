@@ -8,7 +8,8 @@ import { approach, destinations, founder, group, introSlides, liveBrands, number
 export default function Home() {
   const brands = liveBrands();
   const tarapith = projects.find((p) => p.featured)!;
-  const pipeline = projects.filter((p) => !p.featured);
+  // Every real project (Tarapith, Pavilion, ...): the pipeline, not placeholder cards.
+  const pipeline = projects.filter((p) => !p.comingSoon);
 
   return (
     <>

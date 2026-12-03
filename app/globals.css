@@ -4415,12 +4415,15 @@ a.vertical-row .arrow {
 }
 
 /* ---------- Old Calcutta backdrops on white / cream sections ----------
-   A faint black-and-white photo of Kolkata (Howrah Bridge, Victoria Memorial,
-   a tram, Indian Coffee House, Kumartuli, Chowringhee tram terminus c.1900) on
-   one side of each light section, alternating left/right and fading toward the
-   content, so text and cards stay crisp. */
+   A black-and-white Kolkata photo on one side of each light section: Prinsep Ghat
+   with Vidyasagar Setu, Howrah Bridge, Chowringhee c.1900 (trams, rickshaw),
+   Victoria Memorial, Kumartuli idol-makers, Dakshineswar, a tram. It fades toward
+   the content so text stays crisp. KolkataBackdrops.tsx numbers the light
+   sections so the photos zigzag right / left and cycle through all seven;
+   the nth-of-type rules are only a no-JS fallback. */
 main > section.section:not(.section--dark) {
   isolation: isolate;
+  --kolkata: url("/images/kolkata/1.jpg");
 }
 main > section.section:not(.section--dark)::before {
   content: "";
@@ -4428,34 +4431,92 @@ main > section.section:not(.section--dark)::before {
   top: 0;
   bottom: 0;
   right: 0;
-  width: min(50%, 800px);
+  width: min(50%, 820px);
   z-index: -1;
   pointer-events: none;
   background: var(--kolkata) center / cover no-repeat;
   mix-blend-mode: multiply;
   opacity: 0.22;
-  -webkit-mask-image: linear-gradient(to left, #000 20%, transparent 100%);
-  mask-image: linear-gradient(to left, #000 20%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, #000 25%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 25%, transparent 100%);
 }
-main > section.section:not(.section--dark):nth-of-type(even)::before {
+main > section.section:not(.section--dark):nth-of-type(even)::before,
+main > section.section[data-side="left"]::before {
   right: auto;
   left: 0;
-  -webkit-mask-image: linear-gradient(to right, #000 20%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 20%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 25%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 25%, transparent 100%);
 }
-main > section.section:nth-of-type(6n + 1) { --kolkata: url("/images/kolkata/1.jpg"); }
-main > section.section:nth-of-type(6n + 2) { --kolkata: url("/images/kolkata/2.jpg"); }
-main > section.section:nth-of-type(6n + 3) { --kolkata: url("/images/kolkata/3.jpg"); }
-main > section.section:nth-of-type(6n + 4) { --kolkata: url("/images/kolkata/4.jpg"); }
-main > section.section:nth-of-type(6n + 5) { --kolkata: url("/images/kolkata/5.jpg"); }
-main > section.section:nth-of-type(6n + 6) { --kolkata: url("/images/kolkata/6.jpg"); }
+main > section.section[data-side="right"]::before {
+  left: auto;
+  right: 0;
+  -webkit-mask-image: linear-gradient(to left, #000 25%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 25%, transparent 100%);
+}
+main > section.section:nth-of-type(7n + 2) { --kolkata: url("/images/kolkata/2.jpg"); }
+main > section.section:nth-of-type(7n + 3) { --kolkata: url("/images/kolkata/3.jpg"); }
+main > section.section:nth-of-type(7n + 4) { --kolkata: url("/images/kolkata/4.jpg"); }
+main > section.section:nth-of-type(7n + 5) { --kolkata: url("/images/kolkata/5.jpg"); }
+main > section.section:nth-of-type(7n + 6) { --kolkata: url("/images/kolkata/6.jpg"); }
+main > section.section:nth-of-type(7n) { --kolkata: url("/images/kolkata/7.jpg"); }
+main > section.section[data-kolkata="1"] { --kolkata: url("/images/kolkata/1.jpg"); }
+main > section.section[data-kolkata="2"] { --kolkata: url("/images/kolkata/2.jpg"); }
+main > section.section[data-kolkata="3"] { --kolkata: url("/images/kolkata/3.jpg"); }
+main > section.section[data-kolkata="4"] { --kolkata: url("/images/kolkata/4.jpg"); }
+main > section.section[data-kolkata="5"] { --kolkata: url("/images/kolkata/5.jpg"); }
+main > section.section[data-kolkata="6"] { --kolkata: url("/images/kolkata/6.jpg"); }
+main > section.section[data-kolkata="7"] { --kolkata: url("/images/kolkata/7.jpg"); }
 @media (max-width: 760px) {
-  /* Phones: the photo would sit under the text, so keep it fainter and to the bottom. */
+  /* Phones: the photo sits in the lower part of the section, full width,
+     fading upward so headings at the top stay on plain background. */
   main > section.section:not(.section--dark)::before,
-  main > section.section:not(.section--dark):nth-of-type(even)::before {
+  main > section.section:not(.section--dark):nth-of-type(even)::before,
+  main > section.section[data-side]::before {
+    left: 0;
+    right: 0;
+    top: auto;
     width: 100%;
-    opacity: 0.15;
-    -webkit-mask-image: linear-gradient(to top, #000 15%, transparent 70%);
-    mask-image: linear-gradient(to top, #000 15%, transparent 70%);
+    height: min(70%, 560px);
+    opacity: 0.18;
+    background-position: center;
+    -webkit-mask-image: linear-gradient(to top, #000 35%, transparent 100%);
+    mask-image: linear-gradient(to top, #000 35%, transparent 100%);
+  }
+}
+
+/* Project sheet: shown whole, uncropped */
+.factsheet {
+  display: block;
+  position: relative;
+  box-shadow: var(--shadow);
+  background: var(--navy);
+}
+.factsheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.factsheet span {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+}
+
+/* Longer galleries (10 photos): the last two run wide so the final row is full. */
+.gallery__item--8,
+.gallery__item--9 {
+  grid-column: span 2;
+}
+@media (max-width: 760px) {
+  .gallery__item--8,
+  .gallery__item--9 {
+    grid-column: span 1;
   }
 }
