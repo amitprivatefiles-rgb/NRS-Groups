@@ -153,7 +153,8 @@ export default function Home() {
               All brands
             </Link>
           </div>
-          <Portfolio brands={brands} style={portfolioStyle} />
+          {/* The Terrace keeps its own page but is left out of the home portfolio. */}
+          <Portfolio brands={brands.filter((b) => b.slug !== "the-terrace")} style={portfolioStyle} />
         </div>
       </section>
 

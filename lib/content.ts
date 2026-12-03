@@ -158,7 +158,7 @@ export const verticals: Vertical[] = [
     slug: "food-and-dining",
     title: "Food & Dining",
     company: "Bistro Y Food Pvt. Ltd. · Buono Gusto Foods Pvt. Ltd.",
-    body: "Restaurants, bars and hotel dining: Bistro Y in Salt Lake, HakkaLand in Madhyamgram, and Shradha, Bistro Y and The Terrace at NRS Royal Palace, Puri.",
+    body: "Restaurants, bars and hotel dining: Bistro Y in Salt Lake, HakkaLand in Madhyamgram, and Shradha and Bistro Y at NRS Royal Palace, Puri.",
     headline: "Restaurants and bars Kolkata keeps coming back to",
     long: [
       "Food was the group's first business. Bistro-Y Foods started in 2013, and Buono Gusto Foods followed in 2020.",
@@ -795,7 +795,7 @@ export const approach = [
 
 export const destinations = [
   { name: "Kolkata", region: "West Bengal", role: "Head office · Business Centre · Bistro Y · HakkaLand · Sin City", status: "Operating" },
-  { name: "Puri", region: "Odisha", role: "NRS Royal Palace · Shradha · The Terrace", status: "Operating" },
+  { name: "Puri", region: "Odisha", role: "NRS Royal Palace · Shradha", status: "Operating" },
   { name: "New Digha", region: "West Bengal", role: "NRS Hillton Hotel", status: "Temporarily closed" },
   { name: "Darjeeling", region: "West Bengal", role: "NRS Norling Retreat", status: "Temporarily closed" },
   { name: "Gangtok", region: "Sikkim", role: "NRS Kingston Hotel", status: "Temporarily closed" },
