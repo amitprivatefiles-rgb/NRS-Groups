@@ -26,7 +26,7 @@ const menus: Menu[] = [
     items: verticals.map((v) => {
       // Name the vertical's brands (e.g. every hotel under Hospitality); fall back to the company.
       const names = v.brandSlugs
-        .map((s) => brands.find((b) => b.slug === s && b.confirmed)?.name)
+        .map((s) => brands.find((b) => b.slug === s && b.confirmed && !b.foodPagesOnly)?.name)
         .filter(Boolean);
       return { href: `/businesses/${v.slug}`, label: v.title, note: names.length ? names.join(" · ") : v.company.split(" · ")[0] };
     }),
@@ -35,7 +35,7 @@ const menus: Menu[] = [
     href: "/brands",
     label: "Our Brands",
     intro: "Hotels and restaurants guests come back to.",
-    items: brands.filter((b) => b.confirmed).map((b) => ({ href: `/brands/${b.slug}`, label: b.name, note: brandPlace(b) })),
+    items: brands.filter((b) => b.confirmed && !b.foodPagesOnly).map((b) => ({ href: `/brands/${b.slug}`, label: b.name, note: brandPlace(b) })),
   },
   {
     href: "/projects",

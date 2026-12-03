@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageHero, SectionHead } from "@/components/Blocks";
 import ContactForm from "@/components/ContactForms";
 import { Arrow, External } from "@/components/Icons";
-import { contact, liveBrands } from "@/lib/content";
+import { contact, listedBrands } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -19,7 +19,7 @@ const routes = [
 ];
 
 export default function ContactPage() {
-  const brandContacts = liveBrands().filter((b) => b.phone || b.url);
+  const brandContacts = listedBrands().filter((b) => b.phone || b.url);
   const q = encodeURIComponent(contact.addressLines.join(", "));
 
   return (

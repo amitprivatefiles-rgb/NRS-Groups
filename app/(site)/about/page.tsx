@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CtaBand, PageHero, QuoteBand, SectionHead, StatBand } from "@/components/Blocks";
 import { Arrow, VerticalIcon } from "@/components/Icons";
 import Photo from "@/components/Photo";
-import { approach, companies, founder, group, liveBrands, verticals } from "@/lib/content";
+import { approach, companies, founder, group, listedBrands, verticals } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About",
@@ -126,7 +126,7 @@ export default function AboutPage() {
             </div>
             <div className="org__branches">
               {verticals.map((v) => {
-                const brandNames = liveBrands()
+                const brandNames = listedBrands()
                   .filter((b) => v.brandSlugs.includes(b.slug))
                   .map((b) => b.name);
                 return (
