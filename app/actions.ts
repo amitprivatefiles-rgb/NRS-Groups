@@ -1,8 +1,8 @@
 "use server";
 
-import { leadStore } from "@/lib/db";
 import { validateLead } from "@/lib/leads";
-import { sendLeadNotification, type Attachment } from "@/lib/mail";
+import { deliverLead } from "@/lib/deliver";
+import type { Attachment } from "@/lib/mail";
 
 export type SubmitState = {
   status: "idle" | "success" | "error";
@@ -36,16 +36,8 @@ export async function submitLead(_prev: SubmitState, form: FormData): Promise<Su
     result.lead.attachmentName = attachment.filename;
   }
 
-  try {
-    const lead = await leadStore().create(result.lead);
-    try {
-      await sendLeadNotification(lead, attachment);
-    } catch (err) {
-      // The lead is already saved; a mail outage should not lose it or fail the visitor.
-      console.error("[lead] notification email failed", lead.id, err);
-    }
-  } catch (err) {
-    console.error("[lead] could not save lead", err);
+  const { ok } = await deliverLead(result.lead, attachment);
+  if (!ok) {
     return { status: "error", message: "Something went wrong. Please try again or call us on +91 70444 70888." };
   }
 

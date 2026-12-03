@@ -429,7 +429,7 @@ export const brands: Brand[] = [
     status: "Temporarily closed",
     summary: "A sea-facing hotel in the heart of the beach town of Digha, beside the calm and serene waves of the Bay of Bengal.",
     description: [
-      "Digha sits between the Himalayas and the Bay of Bengal. In the heart of this beach town, NRS Hillton stands beside calm and serene waves.",
+      "Digha sits on the Bay of Bengal, one of West Bengal's best-loved beach towns. In the heart of New Digha, NRS Hillton stands beside calm and serene waves.",
       "Whether guests come for work or a holiday, the hotel offers luxury, convenience and connectivity, with warm, personal service that makes every stay memorable.",
     ],
     facts: [

@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
-import { leadStore } from "@/lib/db";
 import { validateLead } from "@/lib/leads";
-import { sendLeadNotification } from "@/lib/mail";
+import { deliverLead } from "@/lib/deliver";
 
 // Public lead endpoint for other NRS websites (e.g. the R. P. Verma personal
 // site), so every form lands in the same lead list at /admin.
@@ -42,15 +41,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, message: "Please check the highlighted fields.", errors: result.errors }, { status: 422, headers });
   }
 
-  try {
-    const lead = await leadStore().create(result.lead);
-    try {
-      await sendLeadNotification(lead);
-    } catch (err) {
-      console.error("[api/leads] notification email failed", lead.id, err);
-    }
-  } catch (err) {
-    console.error("[api/leads] could not save lead", err);
+  const { ok } = await deliverLead(result.lead);
+  if (!ok) {
     return NextResponse.json({ ok: false, message: "Something went wrong. Please try again." }, { status: 500, headers });
   }
 
