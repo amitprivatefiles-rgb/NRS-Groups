@@ -5,7 +5,7 @@ import { BrandCard, CtaBand, FactRow, Gallery, PageHero, QuoteBand, SectionHead 
 import { External } from "@/components/Icons";
 import Photo, { BrandLogo } from "@/components/Photo";
 import { brandLd, JsonLd } from "@/lib/site";
-import { brandPlace, founder, liveBrands } from "@/lib/content";
+import { brandPlace, founder, listedBrands, liveBrands } from "@/lib/content";
 
 type Params = Promise<{ slug: string }>;
 
@@ -25,7 +25,7 @@ export default async function BrandPage({ params }: { params: Params }) {
   const { slug } = await params;
   const brand = liveBrands().find((b) => b.slug === slug);
   if (!brand) notFound();
-  const others = liveBrands().filter((b) => b.slug !== slug);
+  const others = listedBrands().filter((b) => b.slug !== slug);
   const base = `/images/brands/${brand.slug}`;
   const mapQuery = encodeURIComponent(`${brand.name}, ${brand.address ?? brand.location}`);
 

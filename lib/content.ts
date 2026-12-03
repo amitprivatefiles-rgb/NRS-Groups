@@ -301,6 +301,8 @@ export type Brand = {
   photoNote?: string;
   // Shown next to the location, e.g. "Temporarily closed".
   status?: string;
+  // Listed only on the Food & Dining page (and its own page), not in menus, footer or other lists.
+  foodPagesOnly?: boolean;
   confirmed: boolean;
 };
 
@@ -332,7 +334,6 @@ export const brands: Brand[] = [
         items: [
           { name: "Shradha", detail: "The hotel's all-day restaurant" },
           { name: "Bistro Y", detail: "The group's signature restro-bar concept" },
-          { name: "The Terrace", detail: "Rooftop dining overlooking the sea" },
         ],
       },
       {
@@ -346,7 +347,7 @@ export const brands: Brand[] = [
     ],
     phone: "+91 70444 70888",
     url: "https://nrsroyalpalace.com",
-    gallery: ["The palace by night", "Sea-facing rooms", "The Terrace", "Weddings on the lawn", "The pool"],
+    gallery: ["The palace by night", "Sea-facing rooms", "The rooftop", "Weddings on the lawn", "The pool"],
     confirmed: true,
   },
   {
@@ -446,6 +447,7 @@ export const brands: Brand[] = [
   },
   {
     slug: "the-terrace",
+    foodPagesOnly: true,
     name: "The Terrace",
     vertical: "Food & Dining",
     art: "palace",
@@ -580,6 +582,8 @@ export const brands: Brand[] = [
 export const portfolioStyle: "cards" | "panels" = "panels";
 
 export const liveBrands = () => brands.filter((b) => b.confirmed);
+// Brands shown in menus, footer, home, Brands page and cross-links.
+export const listedBrands = () => liveBrands().filter((b) => !b.foodPagesOnly);
 
 // Location line with any status note appended.
 export const brandPlace = (b: Brand) => (b.status ? `${b.location} · ${b.status}` : b.location);
@@ -855,7 +859,6 @@ export const options = {
     "NRS Group (general)",
     "NRS Royal Palace, Puri",
     "Shradha, Puri",
-    "The Terrace, Puri",
     "Bistro Y, Sector V",
     "Bistro Y, Puri",
     "HakkaLand, Madhyamgram",

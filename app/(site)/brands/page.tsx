@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BrandShowcase, CtaBand, PageHero, QuoteBand, SectionHead, StatBand } from "@/components/Blocks";
 import { Arrow } from "@/components/Icons";
 import { BrandLogo } from "@/components/Photo";
-import { group, liveBrands, projects } from "@/lib/content";
+import { group, listedBrands, projects } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Our Brands",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function BrandsPage() {
-  const brands = liveBrands();
+  const brands = listedBrands();
   const hospitality = brands.filter((b) => b.vertical === "Hospitality");
   const food = brands.filter((b) => b.vertical === "Food & Dining");
   const entertainment = brands.filter((b) => b.vertical === "Entertainment");
