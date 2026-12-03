@@ -24,6 +24,7 @@ export const introSlides: { src: string; caption: string; art: ArtKind }[] = [
   { src: "/images/brands/nrs-royal-grand/cover.jpg", caption: "NRS Royal Grand, Noida", art: "skyline" },
   { src: "/images/brands/bistro-y/cover.jpg", caption: "Bistro Y, Sector V", art: "glass" },
   { src: "/images/brands/hakkaland/cover.jpg", caption: "HakkaLand, Madhyamgram", art: "lantern" },
+  { src: "/images/brands/shradha/cover.jpg", caption: "Shradha, NRS Royal Palace, Puri", art: "glass" },
   { src: "/images/brands/sin-city/cover.jpg", caption: "Sin City, Sector V · Opening soon", art: "glass" },
 ];
 
@@ -157,11 +158,11 @@ export const verticals: Vertical[] = [
     slug: "food-and-dining",
     title: "Food & Dining",
     company: "Bistro Y Food Pvt. Ltd. · Buono Gusto Foods Pvt. Ltd.",
-    body: "Restaurants, bars and hotel dining: Bistro Y in Salt Lake, HakkaLand in Madhyamgram, and the restaurants at Royal Palace.",
+    body: "Restaurants, bars and hotel dining: Bistro Y in Salt Lake, HakkaLand in Madhyamgram, and Shradha, Bistro Y and The Terrace at NRS Royal Palace, Puri.",
     headline: "Restaurants and bars Kolkata keeps coming back to",
     long: [
       "Food was the group's first business. Bistro-Y Foods started in 2013, and Buono Gusto Foods followed in 2020.",
-      "Today the group runs Bistro Y, a live-music restro pub in Salt Lake Sector V, and HakkaLand, a Chinese, Thai and tandoori restaurant and bar in Madhyamgram. It also runs the restaurants inside NRS Royal Palace: Shradha, Bistro Y and the rooftop Terrace.",
+      "Today the group runs Bistro Y, a live-music restro pub in Salt Lake Sector V, and HakkaLand, a Chinese, Thai and tandoori restaurant and bar in Madhyamgram. In Puri it runs the restaurants of NRS Royal Palace: Shradha, the multi-cuisine family restaurant; a second Bistro Y; and The Terrace, open-air rooftop dining over the sea.",
     ],
     points: [
       { title: "Restro-bars", body: "Cocktails, live music and food designed for evenings out." },
@@ -169,7 +170,7 @@ export const verticals: Vertical[] = [
       { title: "Hotel F&B", body: "All-day dining, rooftop restaurants and banquet catering." },
       { title: "Loved by guests", body: "Bistro Y is rated 4.6 from over 2,751 reviews." },
     ],
-    brandSlugs: ["bistro-y", "hakkaland"],
+    brandSlugs: ["bistro-y", "hakkaland", "shradha", "the-terrace"],
     art: "glass",
     image: "/images/verticals/food.jpg",
   },
@@ -421,6 +422,52 @@ export const brands: Brand[] = [
     confirmed: true,
   },
   {
+    slug: "shradha",
+    name: "Shradha",
+    vertical: "Food & Dining",
+    art: "glass",
+    location: "NRS Royal Palace, Puri",
+    address: "NRS Royal Palace, New Marine Drive Road, Baliapanda, Puri, Odisha 752001",
+    summary: "The multi-cuisine family restaurant at NRS Royal Palace, with buffets for every meal and Odia, Bengali and pan-Indian plates.",
+    description: [
+      "Shradha is the all-day family restaurant at NRS Royal Palace, Puri, under a coffered ceiling with hand-painted panels.",
+      "It serves a buffet for breakfast, lunch and dinner alongside an à la carte menu of Odia classics, Bengali seafood and pan-Indian plates, for hotel guests and visitors alike.",
+    ],
+    facts: [
+      { value: "4.6★", label: "Google rating" },
+      { value: "Buffet", label: "Every meal" },
+      { value: "Multi", label: "Cuisine" },
+    ],
+    highlights: ["Breakfast, lunch & dinner buffets", "Odia classics", "Bengali seafood", "Pan-Indian plates"],
+    sections: [],
+    phone: "+91 70444 70888",
+    gallery: ["The dining hall", "The buffet", "Buffet service", "Family tables"],
+    confirmed: true,
+  },
+  {
+    slug: "the-terrace",
+    name: "The Terrace",
+    vertical: "Food & Dining",
+    art: "palace",
+    location: "NRS Royal Palace, Puri",
+    address: "Rooftop, NRS Royal Palace, New Marine Drive Road, Baliapanda, Puri, Odisha 752001",
+    summary: "Open-air rooftop dining under the palace arches, looking over New Marine Drive and the Bay of Bengal.",
+    description: [
+      "The Terrace is the open-air rooftop of NRS Royal Palace: seating under carved arches and gilded domes, with the Bay of Bengal in front.",
+      "Guests come up for evening sunsets, candle-lit dinners for two, and celebrations from birthdays to haldi ceremonies.",
+    ],
+    facts: [
+      { value: "Rooftop", label: "Open air" },
+      { value: "Sea", label: "View" },
+      { value: "Evening", label: "Hours" },
+    ],
+    highlights: ["Sea-view rooftop", "Sunset dinners", "Private celebrations", "Haldi & birthday events"],
+    sections: [],
+    phone: "+91 70444 70888",
+    gallery: ["Dinner for two", "The rooftop", "A toast at night", "Haldi on the terrace"],
+    confirmed: true,
+  },
+  {
     slug: "nrs-hillton",
     name: "NRS Hillton Hotel",
     vertical: "Hospitality",
@@ -551,6 +598,8 @@ export type Project = {
   why?: { title: string; body: string }[];
   featured?: boolean;
   comingSoon?: boolean;
+  // A one-page project sheet shown whole (not cropped), e.g. a floor-wise plan.
+  factSheet?: { src: string; caption: string };
   // Design renders shown as a "Design preview" gallery (captions for gallery/1.jpg, 2.jpg, ...).
   renders?: string[];
 };
@@ -567,21 +616,22 @@ export const projects: Project[] = [
       "The group's largest project yet: a Rajasthani-style mahal hotel on 10 bighas of land, built for the pilgrims and travellers who come to Tarapith all year.",
     description: [
       "Tarapith in Birbhum district is one of West Bengal's most visited temple towns, and pilgrims arrive there throughout the year. NRS Group is building NRS Royal Heritage, a landmark Rajasthani-style mahal there, with palace architecture, courtyards and jharokhas, to give them the standard of stay they find in the country's best city hotels.",
-      "The hotel stands on 10 bighas of land the family has held for about ten years. Construction is under way through the group's own construction arm, Realtiven Construction.",
-      "NRS Group is inviting investors and partners to join this project. Room count, floors, opening date and investment terms will be shared with interested investors.",
+      "It is planned as two towers, one semi-luxury and one luxury, with 70 rooms across several categories, two restaurants, two banquet halls, two swimming pools and a bar-cum-restaurant, all in a Rajasthani heritage look.",
+      "The hotel stands on 10 bighas of land the family has held for about ten years. Construction has started through the group's own construction arm, Realtiven Construction, and the hotel is set to launch in January–February 2028, with full operations from February 2028.",
+      "NRS Group is inviting investors and partners to join this project. Investment terms will be shared with interested investors.",
     ],
     facts: [
+      { value: "70", label: "Rooms" },
+      { value: "2", label: "Towers: luxury & semi-luxury" },
       { value: "10", label: "Bighas of land" },
-      { value: "≈10 yrs", label: "Land held by the family" },
-      { value: "Mahal", label: "Rajasthani-style" },
-      { value: "Now", label: "Under construction" },
+      { value: "2028", label: "Launch" },
     ],
     milestones: [
       { label: "Land held", state: "done" },
-      { label: "Construction begins", state: "done" },
+      { label: "Construction started", state: "done" },
       { label: "Structure in progress", state: "current" },
-      { label: "Interiors & fit-out", state: "next" },
-      { label: "Opening", state: "next" },
+      { label: "Launch · Jan–Feb 2028", state: "next" },
+      { label: "Operations · Feb 2028", state: "next" },
     ],
     why: [
       { title: "Year-round demand", body: "Tarapith is one of Bengal's most visited temple towns, and pilgrims arrive in every season." },
@@ -592,15 +642,52 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "coming-soon-1",
-    name: "Coming Soon",
-    art: "compass",
-    location: "To be announced",
-    status: "Coming soon",
-    summary: "A new NRS hospitality destination. Details will be announced shortly.",
-    description: [],
-    facts: [],
-    comingSoon: true,
+    slug: "nrs-pavilion",
+    name: "NRS Pavilion, New Town",
+    art: "tower",
+    location: "Hatisala, New Town, Kolkata",
+    status: "In planning",
+    summary:
+      "A 3-star business-class hotel at Hatisala, New Town, West Bengal's new IT hub: 60 rooms, a 30 ft luxury club, banquet, conference rooms and a rooftop pool.",
+    description: [
+      "NRS Pavilion is a business-class hotel planned at Hatisala, New Town, Kolkata, the new IT hub of West Bengal, beside the campuses of TCS, Infosys and the Adani Group.",
+      "It is designed for business travellers and companies: 60 high-tech rooms (36 Deluxe, 18 Executive and 6 Premium Suites), a luxury club with a 30 ft ceiling, a banquet hall for 80–120 guests, two conference rooms, a multi-cuisine restaurant, a rooftop pool and sky lounge, business offices, basement parking and a high-tech security setup.",
+      "The land has been purchased, and the paperwork for construction, the civil structure and government approvals (NOC) is in process. Construction is planned to start in March 2028, with the hotel opening in April 2029.",
+    ],
+    facts: [
+      { value: "60", label: "Rooms" },
+      { value: "3★", label: "Business class" },
+      { value: "30 ft", label: "Luxury club" },
+      { value: "2029", label: "Opening" },
+    ],
+    milestones: [
+      { label: "Land purchased", state: "done" },
+      { label: "Paperwork & government NOC", state: "current" },
+      { label: "Construction · Mar 2028", state: "next" },
+      { label: "Opening · Apr 2029", state: "next" },
+    ],
+    why: [
+      { title: "West Bengal's new IT hub", body: "Hatisala, New Town sits beside the campuses of TCS, Infosys and the Adani Group." },
+      { title: "Built for business", body: "Conference rooms, business offices, a banquet hall and high-tech rooms for corporate stays." },
+      { title: "A club in the city", body: "A double-height luxury club, multi-cuisine restaurant and rooftop pool & sky lounge." },
+      { title: "Land in hand", body: "The land is purchased; approvals are in process before construction starts." },
+    ],
+    renders: [
+      "NRS Pavilion: the building, with The Club, banquet hall and conference floors",
+      "Lobby and reception",
+      "The Club: 30 ft double-height luxury club",
+      "Banquet hall for 80–120 guests",
+      "Grand banquet setting",
+      "Conference room for 12–16 guests",
+      "Deluxe room",
+      "Executive room with city view",
+      "Rooftop swimming pool & sky lounge",
+      "Basement parking",
+    ],
+    factSheet: {
+      src: "/images/projects/nrs-pavilion/factsheet.jpg",
+      caption: "Project at a glance: site plan, floor-wise plan (basement, ground, banquet & conference, luxury club, six room floors, rooftop), room categories and construction summary. Conceptual plan; final drawings subject to approvals.",
+    },
   },
   {
     slug: "coming-soon-2",
@@ -709,12 +796,13 @@ export const approach = [
 
 export const destinations = [
   { name: "Kolkata", region: "West Bengal", role: "Head office · Business Centre · Bistro Y · HakkaLand · Sin City", status: "Operating" },
-  { name: "Puri", region: "Odisha", role: "NRS Royal Palace", status: "Operating" },
+  { name: "Puri", region: "Odisha", role: "NRS Royal Palace · Shradha · The Terrace", status: "Operating" },
   { name: "New Digha", region: "West Bengal", role: "NRS Hillton Hotel", status: "Temporarily closed" },
   { name: "Darjeeling", region: "West Bengal", role: "NRS Norling Retreat", status: "Temporarily closed" },
   { name: "Gangtok", region: "Sikkim", role: "NRS Kingston Hotel", status: "Temporarily closed" },
   { name: "Noida", region: "Uttar Pradesh", role: "NRS Royal Grand", status: "Temporarily closed" },
   { name: "Tarapith", region: "Birbhum, West Bengal", role: "NRS Royal Heritage · Rajasthani-style mahal on 10 bighas", status: "Under construction" },
+  { name: "New Town", region: "Kolkata, West Bengal", role: "NRS Pavilion · business-class hotel", status: "In planning" },
 ];
 
 export const structures = [
@@ -758,9 +846,27 @@ export const options = {
     "₹1 – 5 crore",
     "Above ₹5 crore",
   ],
-  preferredProject: ["NRS Royal Heritage, Tarapith", "Any project"],
+  preferredProject: ["NRS Royal Heritage, Tarapith", "NRS Pavilion, New Town", "Any project"],
   sector: ["Hospitality", "Food & Dining", "Real Estate", "Manufacturing", "Leisure", "Other"],
   structure: ["Equity %", "Fixed return / interest", "Partnership", "Open to discuss"],
   timeline: ["Immediately", "Within 3 months", "3 – 6 months", "6 – 12 months", "Just exploring"],
   stage: ["Idea", "Prototype", "Running business"],
+  feedbackType: ["Suggestion", "Complaint", "Compliment", "Other"],
+  feedbackAbout: [
+    "NRS Group (general)",
+    "NRS Royal Palace, Puri",
+    "Shradha, Puri",
+    "The Terrace, Puri",
+    "Bistro Y, Sector V",
+    "Bistro Y, Puri",
+    "HakkaLand, Madhyamgram",
+    "NRS Hillton, New Digha",
+    "NRS Norling Retreat, Darjeeling",
+    "NRS Kingston, Gangtok",
+    "NRS Royal Grand, Noida",
+    "Sin City",
+    "This website",
+  ],
+  jobArea: ["Hotel operations", "Food & beverage", "Construction & projects", "Corporate", "Other"],
+  experience: ["Fresher", "1 – 3 years", "3 – 5 years", "5 – 10 years", "10+ years"],
 } as const;

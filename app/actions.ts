@@ -23,14 +23,18 @@ export async function submitLead(_prev: SubmitState, form: FormData): Promise<Su
   }
 
   let attachment: Attachment | undefined;
-  const deck = form.get("deckFile");
+  const fileField = result.lead.kind === "job" ? "cvFile" : "deckFile";
+  const deck = form.get(fileField);
+  if (result.lead.kind === "job" && !(deck instanceof File && deck.size > 0)) {
+    return { status: "error", message: "Please check the highlighted fields.", errors: { cvFile: "Please attach your CV." } };
+  }
   if (deck instanceof File && deck.size > 0) {
     const ext = deck.name.slice(deck.name.lastIndexOf(".")).toLowerCase();
     if (!DECK_TYPES.includes(ext)) {
-      return { status: "error", message: "Please check the highlighted fields.", errors: { deckFile: "Upload a PDF, PPT, Keynote or Word file." } };
+      return { status: "error", message: "Please check the highlighted fields.", errors: { [fileField]: "Upload a PDF, PPT, Keynote or Word file." } };
     }
     if (deck.size > MAX_DECK_BYTES) {
-      return { status: "error", message: "Please check the highlighted fields.", errors: { deckFile: "Deck must be 5 MB or smaller." } };
+      return { status: "error", message: "Please check the highlighted fields.", errors: { [fileField]: "File must be 5 MB or smaller." } };
     }
     attachment = { filename: deck.name.replace(/[^\w.\- ]/g, "_"), content: Buffer.from(await deck.arrayBuffer()) };
     result.lead.attachmentName = attachment.filename;
@@ -43,9 +47,12 @@ export async function submitLead(_prev: SubmitState, form: FormData): Promise<Su
 
   return {
     status: "success",
-    message:
-      result.lead.kind === "investor"
-        ? "Thank you! Our investment team will contact you shortly."
-        : "Thank you for sharing your idea! Our team will review it and get back to you.",
+    message: {
+      investor: "Thank you! Our investment team will contact you shortly.",
+      creator: "Thank you for sharing your idea! Our team will review it and get back to you.",
+      partner: "Thank you! We will get back to you shortly.",
+      feedback: "Thank you for writing to us. The team has received your message and will look into it.",
+      job: "Thank you for applying! Our HR team will review your CV and contact you if there is a suitable role.",
+    }[result.lead.kind],
   };
 }

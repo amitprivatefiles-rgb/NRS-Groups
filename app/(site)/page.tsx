@@ -3,15 +3,18 @@ import { CtaBand, FactRow, Marquee, Portfolio, ProjectCard, QuoteBand, SectionHe
 import { Arrow, VerticalIcon } from "@/components/Icons";
 import Photo, { BrandLogo } from "@/components/Photo";
 import Slideshow from "@/components/Slideshow";
+import { JsonLd, organizationLd } from "@/lib/site";
 import { approach, destinations, founder, group, introSlides, liveBrands, numberWord, portfolioStyle, projects, verticals } from "@/lib/content";
 
 export default function Home() {
   const brands = liveBrands();
   const tarapith = projects.find((p) => p.featured)!;
-  const pipeline = projects.filter((p) => !p.featured);
+  // Every real project (Tarapith, Pavilion, ...): the pipeline, not placeholder cards.
+  const pipeline = projects.filter((p) => !p.comingSoon);
 
   return (
     <>
+      <JsonLd data={organizationLd()} />
       {/* ---------- Hero: plain background with a silver NRS pattern ---------- */}
       <section className="hero hero--plain">
         {/* Currency-style micro-lettering: a fine repeating "NRS" field. */}

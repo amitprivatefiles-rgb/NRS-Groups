@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { BrandCard, CtaBand, FactRow, Gallery, PageHero, QuoteBand, SectionHead } from "@/components/Blocks";
 import { External } from "@/components/Icons";
 import Photo, { BrandLogo } from "@/components/Photo";
+import { brandLd, JsonLd } from "@/lib/site";
 import { brandPlace, founder, liveBrands } from "@/lib/content";
 
 type Params = Promise<{ slug: string }>;
@@ -17,7 +18,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const brand = liveBrands().find((b) => b.slug === slug);
-  return brand ? { title: brand.name, description: brand.summary } : {};
+  return brand ? { title: `${brand.name}, ${brand.location}`, description: brand.summary, openGraph: { title: brand.name, description: brand.summary, images: [{ url: `/images/brands/${brand.slug}/cover.jpg` }] } } : {};
 }
 
 export default async function BrandPage({ params }: { params: Params }) {
@@ -30,6 +31,7 @@ export default async function BrandPage({ params }: { params: Params }) {
 
   return (
     <>
+      <JsonLd data={brandLd(brand)} />
       <PageHero
         eyebrow={`${brand.vertical} · ${brandPlace(brand)}`}
         title={brand.name}

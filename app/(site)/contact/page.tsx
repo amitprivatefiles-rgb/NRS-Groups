@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, SectionHead } from "@/components/Blocks";
+import ContactForm from "@/components/ContactForms";
 import { Arrow, External } from "@/components/Icons";
 import { contact, liveBrands } from "@/lib/content";
 
@@ -10,9 +11,10 @@ export const metadata: Metadata = {
 };
 
 const routes = [
-  { title: "Investors", body: "Invest in Tarapith or any NRS project.", href: "/invest#invest", cta: "Investor enquiry" },
+  { title: "Investors", body: "Invest in Tarapith, NRS Pavilion or any NRS project.", href: "/invest#invest", cta: "Investor enquiry" },
   { title: "Founders & creators", body: "Pitch a business idea to the NRS leadership.", href: "/invest#pitch", cta: "Pitch your idea" },
-  { title: "Careers", body: "Hotel, F&B, construction and corporate roles.", href: "/careers", cta: "Join us" },
+  { title: "Careers", body: "Hotel, F&B, construction and corporate roles. Apply with your CV.", href: "/careers#apply", cta: "Apply now" },
+  { title: "Suggestions & complaints", body: "Tell us what we can do better at any NRS hotel or restaurant.", href: "#feedback", cta: "Write to us" },
   { title: "Reservations", body: "Book a stay or a table at an NRS brand.", href: "#brands", cta: "Brand contacts" },
 ];
 
@@ -88,7 +90,23 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="section section--alt" id="brands">
+      <section className="section section--alt" id="feedback">
+        <div className="container split">
+          <div data-reveal>
+            <p className="eyebrow">Suggestions &amp; complaints</p>
+            <h2>We are listening</h2>
+            <p className="lead">
+              Every suggestion, compliment or complaint about an NRS hotel, restaurant or this website reaches the management team directly.
+            </p>
+            <p className="muted">We read every message and reply by email, usually within two working days.</p>
+          </div>
+          <div data-reveal>
+            <ContactForm kind="feedback" />
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="brands">
         <div className="container">
           <SectionHead eyebrow="Our brands" title="Reservations & brand enquiries" />
           <div className="brand-contacts">
@@ -114,7 +132,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--alt">
         <div className="container center-block">
           <p className="eyebrow">Follow NRS Group</p>
           <p className="socials socials--lg">

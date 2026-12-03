@@ -18,7 +18,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const project = detailProjects().find((p) => p.slug === slug);
-  return project ? { title: project.name, description: project.summary } : {};
+  return project ? { title: project.name, description: project.summary, openGraph: { title: project.name, description: project.summary, images: [{ url: `/images/projects/${project.slug}/cover.jpg` }] } } : {};
 }
 
 export default async function ProjectPage({ params }: { params: Params }) {
@@ -147,6 +147,19 @@ export default async function ProjectPage({ params }: { params: Params }) {
           />
         </div>
       </section>
+
+      {project.factSheet && (
+        <section className="section section--alt">
+          <div className="container">
+            <SectionHead eyebrow="Project sheet" title={`${project.name} at a glance`} intro={project.factSheet.caption} />
+            <a href={project.factSheet.src} target="_blank" rel="noopener noreferrer" className="factsheet" data-reveal>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={project.factSheet.src} alt={`${project.name}: project sheet`} loading="lazy" />
+              <span>Open full size</span>
+            </a>
+          </div>
+        </section>
+      )}
 
       <section className="section section--dark section--pattern">
         <div className="container">

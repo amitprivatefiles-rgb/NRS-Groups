@@ -17,7 +17,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const v = verticals.find((x) => x.slug === slug);
-  return v ? { title: v.title, description: v.body } : {};
+  return v ? { title: v.title, description: v.body, openGraph: { title: `${v.title} | NRS Group`, description: v.body, images: [{ url: v.image }] } } : {};
 }
 
 export default async function VerticalPage({ params }: { params: Params }) {

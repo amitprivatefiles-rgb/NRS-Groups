@@ -6,7 +6,7 @@ import { options } from "@/lib/content";
 
 export type Kind = "investor" | "creator";
 
-function Field({
+export function Field({
   label,
   name,
   error,
@@ -37,7 +37,7 @@ function Field({
   );
 }
 
-function Select({ name, items, required, placeholder = "Select" }: { name: string; items: readonly string[]; required?: boolean; placeholder?: string }) {
+export function Select({ name, items, required, placeholder = "Select" }: { name: string; items: readonly string[]; required?: boolean; placeholder?: string }) {
   return (
     <select id={`f-${name}`} name={name} required={required} defaultValue="">
       <option value="" disabled={required}>

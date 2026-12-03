@@ -2,7 +2,7 @@ import { options } from "./content";
 
 export const LEAD_STATUSES = ["new", "contacted", "meeting", "closed"] as const;
 export type LeadStatus = (typeof LEAD_STATUSES)[number];
-export const LEAD_KINDS = ["investor", "creator", "partner"] as const;
+export const LEAD_KINDS = ["investor", "creator", "partner", "feedback", "job"] as const;
 export type LeadKind = (typeof LEAD_KINDS)[number];
 
 export type Lead = {
@@ -67,8 +67,24 @@ export const partnerFields: Record<string, FieldSpec> = {
   message: { label: "Message", required: true, max: 2000 },
 };
 
+// Suggestions and complaints from the Contact page.
+export const feedbackFields: Record<string, FieldSpec> = {
+  feedbackType: { label: "Feedback type", required: true, oneOf: options.feedbackType },
+  about: { label: "About", required: true, oneOf: options.feedbackAbout },
+  message: { label: "Message", required: true, max: 3000 },
+};
+
+// Job applications from the Careers page (CV attached as a file).
+export const jobFields: Record<string, FieldSpec> = {
+  jobArea: { label: "Area", required: true, oneOf: options.jobArea },
+  role: { label: "Role applied for", required: true, max: 120 },
+  experience: { label: "Experience", required: true, oneOf: options.experience },
+  city: { label: "Current city", required: true, max: 80 },
+  message: { label: "Cover note", max: 2000 },
+};
+
 const fieldsFor = (kind: LeadKind) =>
-  kind === "investor" ? investorFields : kind === "creator" ? creatorFields : partnerFields;
+  ({ investor: investorFields, creator: creatorFields, partner: partnerFields, feedback: feedbackFields, job: jobFields })[kind];
 
 export function fieldLabel(kind: LeadKind, key: string) {
   if (key === "source") return "Source";
@@ -76,7 +92,7 @@ export function fieldLabel(kind: LeadKind, key: string) {
 }
 
 export function kindLabel(kind: LeadKind) {
-  return kind === "investor" ? "Investor" : kind === "creator" ? "Creator (idea)" : "Partner / general";
+  return { investor: "Investor", creator: "Creator (idea)", partner: "Partner / general", feedback: "Suggestion / complaint", job: "Job application" }[kind];
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -102,7 +118,8 @@ export function validateLead(form: FormData): ValidationResult {
   const phone = str(form, "phone");
   const email = str(form, "email");
   if (!name || name.length > 120) errors.name = "Please enter your name.";
-  if (!PHONE_RE.test(phone)) errors.phone = "Please enter a valid phone number.";
+  // Phone is optional for suggestions/complaints (email is enough to reply).
+  if ((kind !== "feedback" || phone) && !PHONE_RE.test(phone)) errors.phone = "Please enter a valid phone number.";
   const emailRequired = kind !== "creator";
   if ((emailRequired || email) && !EMAIL_RE.test(email)) errors.email = "Please enter a valid email.";
 
