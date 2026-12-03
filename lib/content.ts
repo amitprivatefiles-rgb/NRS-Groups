@@ -572,7 +572,6 @@ export const brands: Brand[] = [
     ],
     highlights: ["139 rooms", "Banquet hall", "Multi-cuisine restaurant", "Business travellers & weddings"],
     sections: [],
-    url: "https://nrsroyalgrand.com",
     confirmed: true,
   },
 ];
