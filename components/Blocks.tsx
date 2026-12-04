@@ -251,7 +251,7 @@ export function CtaBand({
       <Link href="/invest#pitch" className="cta-split__panel cta-split__panel--gold" data-reveal>
         <p className="eyebrow">For founders & creators</p>
         <h2>Have an idea worth building?</h2>
-        <p>Pitch a venture in hospitality, food, real estate or leisure to the NRS leadership.</p>
+        <p>Pitch a venture in hospitality, food, real estate or entertainment to the NRS leadership.</p>
         <span className="text-link">
           Pitch your idea <Arrow />
         </span>

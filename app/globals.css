@@ -5027,3 +5027,91 @@ main > section.section[data-kolkata="7"] { --kolkata: url("/images/kolkata/7.jpg
 .brand-index {
   padding: 56px 0;
 }
+
+/* Brands page: brand index grouped by company, each with its logo(s) */
+.brand-groups {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+.brand-group {
+  padding: 28px 22px 8px;
+}
+.brand-group + .brand-group {
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+.brand-group:first-child {
+  padding-left: 0;
+}
+.brand-group__logos {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 72px;
+}
+.brand-group__logos img {
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+.brand-group__co {
+  margin: 12px 0 18px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 600;
+}
+.brand-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.brand-group li a {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  text-decoration: none;
+}
+.brand-group li span {
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.brand-group li strong {
+  font: 600 1.35rem var(--serif);
+  color: var(--white);
+  transition: color 0.2s;
+}
+.brand-group li a:hover strong {
+  color: var(--gold);
+}
+.brand-group li em {
+  font-style: normal;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+@media (max-width: 1100px) {
+  .brand-groups {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .brand-group:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .brand-group:nth-child(n + 3) {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+}
+@media (max-width: 640px) {
+  .brand-groups {
+    grid-template-columns: 1fr;
+  }
+  .brand-group {
+    padding-left: 0;
+    border-left: 0 !important;
+  }
+  .brand-group + .brand-group {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+}

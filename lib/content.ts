@@ -233,20 +233,19 @@ export const verticals: Vertical[] = [
   {
     key: "leisure",
     slug: "leisure",
-    title: "Entertainment & Leisure",
-    company: "NRS Dream Entertainment Private Limited · Eco Amusement Dam Park Private Limited",
-    body: "Sin City, a new night club in Sector V, and leisure experiences for families and travellers.",
-    headline: "Nights to remember, days out for families",
+    title: "Entertainment",
+    company: "NRS Dream Entertainment Private Limited",
+    body: "Sin City, a new night club in Sector V with non-stop music and multi-cuisine food.",
+    headline: "Nights to remember",
     long: [
       "NRS Dream Entertainment brings Sin City to Kolkata: a new night club in Sector V with non-stop music, multi-cuisine food and a waterside setting.",
-      "Eco Amusement Dam Park Private Limited, founded in 2019, is the group's leisure and amusement venture.",
-      "Leisure works alongside hospitality: places where families spend the day add to the reasons to stay the night.",
+      "Entertainment works alongside the group's restaurants and hotels: a night out in Sector V, close to Bistro Y and the NRS head office.",
     ],
     points: [
       { title: "Sin City", body: "A new night club in Sector V. Let the Sin begin." },
-      { title: "Family leisure", body: "Experiences designed for all ages." },
-      { title: "Tourism synergy", body: "Adds to the group's hospitality destinations." },
-      { title: "Since 2019", body: "Part of the group's diversification." },
+      { title: "Non-stop music", body: "DJ nights and live acts in a pulsating waterside setting." },
+      { title: "Multi-cuisine", body: "Food and bar by the team behind Bistro Y." },
+      { title: "Sector V", body: "In the heart of Kolkata's IT and business district." },
     ],
     brandSlugs: ["sin-city"],
     art: "glass",
@@ -284,7 +283,6 @@ export const companies = [
   { name: "Bistro-Y Foods Private Limited", year: "2013", sector: "Food & dining · Bistro Y" },
   { name: "NRS Business Centre Private Limited", year: "2014", sector: "Business services" },
   { name: "Realtiven Construction Private Limited", year: "2019", sector: "Construction" },
-  { name: "Eco Amusement Dam Park Private Limited", year: "2019", sector: "Leisure" },
   { name: "NRS Hospitality Private Limited", year: "2020", sector: "Hotels & hospitality" },
   { name: "Buono Gusto Foods Private Limited", year: "2020", sector: "Food & dining · brand: HakkaLand" },
   { name: "NRS Dream Entertainment Private Limited", year: "2022", sector: "Entertainment · Sin City" },
@@ -455,7 +453,7 @@ export const brands: Brand[] = [
     highlights: ["Breakfast, lunch & dinner buffets", "Odia classics", "Bengali seafood", "Pan-Indian plates"],
     sections: [],
     phone: "+91 70444 70888",
-    gallery: ["The dining hall", "The buffet", "Buffet service", "Family tables"],
+    gallery: ["The dining hall", "The buffet", "Buffet service", "Our chefs"],
     confirmed: true,
   },
   {
@@ -743,7 +741,7 @@ export const founder = {
   bio: [
     "One of the youngest and most energetic entrepreneurs, Mr. Ravinandan Prasad Verma brings immense industry knowledge. After completing his education in Ranchi, Jharkhand, he moved to Kolkata and started as an employee in a boutique organisation. His mission was always to go one step further.",
     "He ventured into business opportunities of his own, and in 2014 formed NRS Business Centre Private Limited. The beginning of NRS Group paved the way for his vision, and since then he has never looked back.",
-    "Construction and leisure followed in 2019, and in 2020 he opened the flagship NRS Royal Palace in Puri. Today NRS Group runs hotels in Puri, New Digha, Darjeeling, Gangtok and Noida, restaurants and a night club in Kolkata, and is building its largest project yet, NRS Royal Heritage, a Rajasthani-style mahal hotel at Tarapith.",
+    "Construction followed in 2019, and in 2020 he opened the flagship NRS Royal Palace in Puri. Today NRS Group runs hotels in Puri, New Digha, Darjeeling, Gangtok and Noida, restaurants and a night club in Kolkata, and is building its largest project yet, NRS Royal Heritage, a Rajasthani-style mahal hotel at Tarapith.",
     "He believes in sharing smiles. His life mantra is \"Zindagi mein khush raho\".",
   ],
   principles: [
@@ -755,7 +753,7 @@ export const founder = {
     { year: "Early years", text: "Educated in Ranchi, Jharkhand; moves to Kolkata and starts as an employee in a boutique organisation" },
     { year: "2013", text: "Bistro-Y Foods, the group's first food venture" },
     { year: "2014", text: "NRS Business Centre Private Limited, Kolkata, the corporate backbone" },
-    { year: "2019", text: "Realtiven Construction and Eco Amusement Dam Park" },
+    { year: "2019", text: "Realtiven Construction Private Limited" },
     { year: "2020", text: "NRS Hospitality, Buono Gusto Foods and the flagship NRS Royal Palace, Puri" },
     { year: "2023", text: "Verma Holiday Hotel & Resorts, a new hospitality brand" },
     { year: "Today", text: "Building NRS Royal Heritage, a 60-room heritage hotel at Tarapith" },
@@ -814,7 +812,7 @@ export const investFaq = [
   },
   {
     q: "I have a business idea, not capital. Can I still reach out?",
-    a: "Yes. Use the \"I have an idea\" form to pitch a venture in hospitality, food, real estate or leisure, especially one that could work alongside our existing businesses.",
+    a: "Yes. Use the \"I have an idea\" form to pitch a venture in hospitality, food, real estate or entertainment, especially one that could work alongside our existing businesses.",
   },
 ];
 
@@ -878,7 +876,7 @@ export const options = {
     "Above ₹5 crore",
   ],
   preferredProject: ["NRS Royal Heritage, Tarapith", "NRS Pavilion, New Town", "Any project"],
-  sector: ["Hospitality", "Food & Dining", "Real Estate", "Manufacturing", "Leisure", "Other"],
+  sector: ["Hospitality", "Food & Dining", "Real Estate", "Manufacturing", "Entertainment", "Other"],
   structure: ["Equity %", "Fixed return / interest", "Partnership", "Open to discuss"],
   timeline: ["Immediately", "Within 3 months", "3 – 6 months", "6 – 12 months", "Just exploring"],
   stage: ["Idea", "Prototype", "Running business"],
