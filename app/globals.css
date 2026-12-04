@@ -4526,3 +4526,135 @@ main > section.section[data-kolkata="7"] { --kolkata: url("/images/kolkata/7.jpg
   box-shadow: var(--shadow);
   border: 1px solid var(--line);
 }
+
+/* TESMY product showcase (Manufacturing page) */
+.tesmy__head {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 56px;
+  align-items: center;
+  margin-bottom: 48px;
+}
+.tesmy__logo {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.tesmy__soon {
+  margin: 18px 0 0;
+  font-weight: 600;
+  color: var(--navy);
+}
+.tesmy__soon span {
+  display: inline-block;
+  background: #e8b923;
+  color: var(--navy);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  margin-right: 10px;
+  border-radius: 4px;
+}
+.tesmy__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+.tesmy__tabs button {
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--navy);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font: 600 0.85rem var(--sans, inherit);
+  cursor: pointer;
+}
+.tesmy__tabs button span {
+  color: var(--gold-dark);
+  margin-left: 4px;
+}
+.tesmy__tabs button.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+.tesmy__tabs button.active span {
+  color: var(--gold);
+}
+.tesmy__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.tesmy__card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 16px 20px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.tesmy__card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+.tesmy__img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.tesmy__cat {
+  margin: 14px 0 4px;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+.tesmy__card h3 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+}
+.tesmy__line {
+  margin: 0 0 6px;
+  font-weight: 600;
+  color: #c4161c;
+  font-size: 0.9rem;
+}
+.tesmy__desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.tesmy__note {
+  margin: 28px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+@media (max-width: 1100px) {
+  .tesmy__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .tesmy__head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .tesmy__logo {
+    max-width: 220px;
+  }
+  .tesmy__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .tesmy__card {
+    padding: 10px 10px 14px;
+  }
+}

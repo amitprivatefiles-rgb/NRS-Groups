@@ -42,7 +42,7 @@ export default function Home() {
           <div className="hero__highlight">
             <span className="pulse" aria-hidden="true" />
             <p>
-              <strong>Now building:</strong> NRS Royal Heritage, a Rajasthani-style mahal on 10 bighas at Tarapith.{" "}
+              <strong>Now building:</strong> NRS Royal Heritage, a 60-room Rajasthani-style heritage hotel at Tarapith.{" "}
               <Link href="/projects/tarapith">See the project</Link>
             </p>
           </div>

@@ -182,16 +182,17 @@ export const verticals: Vertical[] = [
     body: "We hold the land and build on it: residential and commercial spaces, the group's property holdings, and NRS Royal Heritage at Tarapith.",
     headline: "We hold the land, and we build what we run",
     long: [
-      "Shaila Realty Management, founded in 2012, is the oldest business in the group. It manages NRS Group's property and land holdings, the base for every new development. The Tarapith hotel, for example, is being built on 10 bighas the family has held for about ten years.",
+      "Shaila Realty Management, founded in 2012, is the oldest business in the group. It manages NRS Group's property and land holdings, the base for every new development. The Tarapith hotel, for example, is being built on 66 decimal of land: 45.5 decimal the family has long held, plus 20.5 decimal of adjoining land.",
       "NRS Construction (Realtiven Construction Pvt. Ltd.) strives to provide luxurious and wholesome living, with residential and commercial spaces that beautify the city's skyline, and the best of design, aesthetics, technology and architecture.",
       "We create homes that are part of a neighbourhood. Our Classic Homes help buyers find their dream lifestyle, using rich insight into customer preferences. Our aim is to be a leading real estate developer known for quality, technical competence and customer satisfaction.",
       "Because land and construction are in-house, NRS controls quality, cost and timelines from the land itself to the finishing. Realtiven is now building NRS Royal Heritage, the group's Rajasthani-style mahal hotel at Tarapith.",
+      "In New Town, NRS Construction has opened bookings for NRS Pride, premium 2, 3 and 4 BHK apartments near Axis Mall, starting at ₹65 lakh.",
     ],
     points: [
       { title: "Long-term land", body: "Land held for years before it is developed, so projects start without acquisition risk." },
       { title: "Quality control", body: "One team accountable from design to handover." },
       { title: "Cost discipline", body: "No external contractor margin on group projects." },
-      { title: "Now building", body: "NRS Royal Heritage, Tarapith, on 10 bighas." },
+      { title: "Now building", body: "NRS Royal Heritage, Tarapith: 60 rooms, banquet hall and lawn." },
     ],
     brandSlugs: [],
     art: "tower",
@@ -201,19 +202,19 @@ export const verticals: Vertical[] = [
     key: "manufacturing",
     slug: "manufacturing",
     title: "Manufacturing",
-    company: "NRS Manufacturing",
-    body: "NRS Manufacturing, the group's newest company, takes NRS into manufacturing.",
-    headline: "The group's newest venture",
+    company: "NRS Manufacturing and Packaging Pvt. Ltd.",
+    body: "TESMY, Taste the happiness: 20 Indian snacks and TESMY Aqua drinking water, coming soon to towns and villages across India.",
+    headline: "TESMY: Taste the happiness",
     long: [
-      "NRS Manufacturing is the newest company in NRS Group, extending the group from services into manufacturing.",
-      // TODO(client): what NRS Manufacturing makes, where, and since when.
-      "More about the products and facilities will be shared here soon.",
+      "NRS Manufacturing and Packaging Private Limited is the group's newest company, taking NRS from services into consumer products.",
+      "Its first brand is TESMY: familiar Indian snack favourites, playful crunchy bites, roasted snacks and TESMY Aqua packaged drinking water, made to make everyday snack and refreshment moments happier for families.",
+      "The range of 24 products is coming soon to Tier 2 and Tier 3 cities, villages and semi-urban townships, where good, affordable packaged snacks and water are needed most.",
     ],
     points: [
-      { title: "Newest company", body: "The latest addition to the NRS family of companies." },
-      { title: "One group", body: "Backed by the experience of the group's other businesses." },
-      { title: "Same standard", body: "Run to the same quality-first standard as every NRS company." },
-      { title: "More soon", body: "Details of products and facilities will be announced." },
+      { title: "24 products", body: "Chips, fun snacks, namkeen, tea-time and roasted snacks, plus TESMY Aqua in four sizes." },
+      { title: "Made for Bharat", body: "Launching first in Tier 2 & 3 cities, villages and semi-urban townships." },
+      { title: "Desi favourites", body: "Aloo bhujia, Bengali jhal chanachur, mathri, makhana and more." },
+      { title: "Zindagi Mein Khush Raho", body: "The group's life mantra, in every pack." },
     ],
     brandSlugs: [],
     art: "skyline",
@@ -275,8 +276,7 @@ export const companies = [
   { name: "Buono Gusto Foods Pvt. Ltd.", year: "2020", sector: "Food & dining · HakkaLand" },
   { name: "NRS Dream Entertainment Pvt. Ltd.", year: "2022", sector: "Entertainment · Sin City" },
   { name: "Verma Holiday Hotel & Resorts", year: "2023", sector: "Hotels & resorts" },
-  // TODO(client): founding year of NRS Manufacturing.
-  { name: "NRS Manufacturing", year: "New", sector: "Manufacturing" },
+  { name: "NRS Manufacturing and Packaging Pvt. Ltd.", year: "New", sector: "Manufacturing · TESMY" },
 ];
 
 export type BrandSection = { title: string; items: { name: string; detail: string }[] };
@@ -611,22 +611,26 @@ export const projects: Project[] = [
   {
     slug: "tarapith",
     name: "NRS Royal Heritage, Tarapith",
-    renders: ["Reception", "Deluxe room", "Premium room with balcony", "Swimming pool", "Multi-cuisine restaurant"],
+    renders: ["Reception & lobby", "Multi-cuisine restaurant", "Entrance gate", "Grand lawn for up to 500 guests", "Swimming pool with deck & seating", "Banquet hall for events & weddings", "Deluxe room", "Premium room with balcony", "Building A", "Building B"],
+    factSheet: {
+      src: "/images/projects/tarapith/factsheet.jpg",
+      caption: "Project at a glance: site plan, land details, project highlights and the main spaces of NRS Royal Heritage. Conceptual design; final drawings subject to approvals.",
+    },
     art: "tower",
     location: "Tarapith, Birbhum, West Bengal",
     status: "Under construction",
     summary:
-      "The group's largest project yet: a Rajasthani-style mahal hotel on 10 bighas of land, built for the pilgrims and travellers who come to Tarapith all year.",
+      "The group's largest project yet: a Rajasthani-style mahal heritage hotel with 60 rooms, a banquet hall and a grand lawn, built for the pilgrims and travellers who come to Tarapith all year.",
     description: [
       "Tarapith in Birbhum district is one of West Bengal's most visited temple towns, and pilgrims arrive there throughout the year. NRS Group is building NRS Royal Heritage, a landmark Rajasthani-style mahal there, with palace architecture, courtyards and jharokhas, to give them the standard of stay they find in the country's best city hotels.",
-      "It is planned as two towers, one semi-luxury and one luxury, with 70 rooms across several categories, two restaurants, two banquet halls, two swimming pools and a bar-cum-restaurant, all in a Rajasthani heritage look.",
-      "The hotel stands on 10 bighas of land the family has held for about ten years. Construction has started through the group's own construction arm, Realtiven Construction, and the hotel is set to launch in January–February 2028, with full operations from February 2028.",
+      "It is planned as two hotel buildings, A and B, with 30 rooms each (60 Deluxe and Premium rooms with balconies), a banquet hall with direct access to a grand lawn for up to 500 guests, a multi-cuisine restaurant beside the lobby, a swimming pool with deck and seating, and parking for 20 cars, all in Rajasthani mahal heritage architecture.",
+      "The project land totals 66 decimal (about 28,749 sq ft): 45.5 decimal of existing land and 20.5 decimal of adjoining land. Construction has started through the group's own construction arm, Realtiven Construction, and the hotel is set to launch in January–February 2028, with full operations from February 2028.",
       "NRS Group is inviting investors and partners to join this project. Investment terms will be shared with interested investors.",
     ],
     facts: [
-      { value: "70", label: "Rooms" },
-      { value: "2", label: "Towers: luxury & semi-luxury" },
-      { value: "10", label: "Bighas of land" },
+      { value: "60", label: "Guest rooms" },
+      { value: "2", label: "Hotel buildings" },
+      { value: "500", label: "Guests on the lawn" },
       { value: "2028", label: "Launch" },
     ],
     milestones: [
@@ -638,7 +642,7 @@ export const projects: Project[] = [
     ],
     why: [
       { title: "Year-round demand", body: "Tarapith is one of Bengal's most visited temple towns, and pilgrims arrive in every season." },
-      { title: "Land in hand", body: "The hotel stands on 10 bighas the family has held for about a decade, so there is no acquisition risk." },
+      { title: "Land in hand", body: "66 decimal of project land, most of it long held by the family, so there is little acquisition risk." },
       { title: "Built in-house", body: "Realtiven Construction, the group's own construction arm, is building the hotel." },
       { title: "Temple-town experience", body: "NRS already runs NRS Royal Palace in Puri, home of the Jagannath Temple." },
     ],
@@ -693,6 +697,36 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "nrs-pride",
+    name: "NRS Pride, New Town",
+    art: "tower",
+    location: "Action Area 1C, New Town, Kolkata",
+    status: "Booking open",
+    summary: "Premium 2, 3 and 4 BHK apartments by NRS Construction, two minutes from Axis Mall, New Town. Starting at ₹65 lakh.",
+    description: [
+      "NRS Pride is a premium residential building by NRS Construction (Realtiven Construction) in New Town, Kolkata: Street No. 244, CA-72, Action Area 1C, two minutes from Axis Mall.",
+      "It offers 2, 3 and 4 BHK apartments built on the group's promise of better homes, one brick at a time. Bookings are open, with prices starting at ₹65 lakh.",
+      "For details and site visits, call +91 74391 25858.",
+    ],
+    facts: [
+      { value: "2–4", label: "BHK apartments" },
+      { value: "₹65L", label: "Starting price" },
+      { value: "2 min", label: "From Axis Mall" },
+      { value: "Open", label: "Bookings" },
+    ],
+    why: [
+      { title: "Prime New Town", body: "Action Area 1C, two minutes from Axis Mall and close to the IT hub." },
+      { title: "Built in-house", body: "Designed and built by NRS Construction, the group's own construction arm." },
+      { title: "Homes for families", body: "2, 3 and 4 BHK layouts for growing families." },
+      { title: "Booking open", body: "Call +91 74391 25858 to book or visit the site." },
+    ],
+    renders: [],
+    factSheet: {
+      src: "/images/projects/nrs-pride/factsheet.jpg",
+      caption: "NRS Pride, New Town: Street No. 244, CA-72, Action Area 1C, near Axis Mall. Booking open for 2, 3 and 4 BHK. Call +91 74391 25858.",
+    },
+  },
+  {
     slug: "coming-soon-2",
     name: "Coming Soon",
     art: "compass",
@@ -730,7 +764,7 @@ export const founder = {
     { year: "2019", text: "Realtiven Construction and Eco Amusement Dam Park" },
     { year: "2020", text: "NRS Hospitality, Buono Gusto Foods and the flagship NRS Royal Palace, Puri" },
     { year: "2023", text: "Verma Holiday Hotel & Resorts, a new hospitality brand" },
-    { year: "Today", text: "Building NRS Royal Heritage at Tarapith on 10 bighas" },
+    { year: "Today", text: "Building NRS Royal Heritage, a 60-room heritage hotel at Tarapith" },
   ],
 };
 
@@ -752,7 +786,7 @@ export const investReasons = [
   },
   {
     title: "Land already in hand",
-    body: "NRS Royal Heritage at Tarapith stands on 10 bighas the family has held for about ten years, so there is no land-acquisition risk.",
+    body: "NRS Royal Heritage at Tarapith is being built on 66 decimal of land, most of it long held by the family, so there is little land-acquisition risk.",
   },
   {
     title: "Built in-house",
@@ -804,7 +838,7 @@ export const destinations = [
   { name: "Darjeeling", region: "West Bengal", role: "NRS Norling Retreat", status: "Temporarily closed" },
   { name: "Gangtok", region: "Sikkim", role: "NRS Kingston Hotel", status: "Temporarily closed" },
   { name: "Noida", region: "Uttar Pradesh", role: "NRS Royal Grand", status: "Temporarily closed" },
-  { name: "Tarapith", region: "Birbhum, West Bengal", role: "NRS Royal Heritage · Rajasthani-style mahal on 10 bighas", status: "Under construction" },
+  { name: "Tarapith", region: "Birbhum, West Bengal", role: "NRS Royal Heritage · 60-room Rajasthani-style heritage hotel", status: "Under construction" },
   { name: "New Town", region: "Kolkata, West Bengal", role: "NRS Pavilion · business-class hotel", status: "In planning" },
 ];
 
@@ -849,7 +883,7 @@ export const options = {
     "₹1 – 5 crore",
     "Above ₹5 crore",
   ],
-  preferredProject: ["NRS Royal Heritage, Tarapith", "NRS Pavilion, New Town", "Any project"],
+  preferredProject: ["NRS Royal Heritage, Tarapith", "NRS Pavilion, New Town", "NRS Pride, New Town", "Any project"],
   sector: ["Hospitality", "Food & Dining", "Real Estate", "Manufacturing", "Leisure", "Other"],
   structure: ["Equity %", "Fixed return / interest", "Partnership", "Open to discuss"],
   timeline: ["Immediately", "Within 3 months", "3 – 6 months", "6 – 12 months", "Just exploring"],
