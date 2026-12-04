@@ -127,6 +127,8 @@ export type Vertical = {
   brandSlugs: string[];
   art: ArtKind;
   image: string;
+  // Brand logo shown on a white plate in the page banner.
+  logo?: { src: string; alt: string };
 };
 
 export const verticals: Vertical[] = [
@@ -197,6 +199,7 @@ export const verticals: Vertical[] = [
     brandSlugs: [],
     art: "tower",
     image: "/images/verticals/construction.jpg",
+    logo: { src: "/images/brand/realtiven-logo.png", alt: "Realtiven, Apna Ghar: NRS Construction" },
   },
   {
     key: "manufacturing",
@@ -603,6 +606,7 @@ export type Project = {
   comingSoon?: boolean;
   // A one-page project sheet shown whole (not cropped), e.g. a floor-wise plan.
   factSheet?: { src: string; caption: string };
+  logo?: { src: string; alt: string };
   // Design renders shown as a "Design preview" gallery (captions for gallery/1.jpg, 2.jpg, ...).
   renders?: string[];
 };
@@ -699,6 +703,7 @@ export const projects: Project[] = [
   {
     slug: "nrs-pride",
     name: "NRS Pride, New Town",
+    logo: { src: "/images/brand/realtiven-logo.png", alt: "Realtiven, Apna Ghar: NRS Construction" },
     art: "tower",
     location: "Action Area 1C, New Town, Kolkata",
     status: "Booking open",
