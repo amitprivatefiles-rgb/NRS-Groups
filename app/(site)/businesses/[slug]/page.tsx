@@ -66,9 +66,15 @@ export default async function VerticalPage({ params }: { params: Params }) {
               </p>
             ))}
           </div>
-          <div data-reveal>
-            <Photo src={v.image.replace(".jpg", "-2.jpg")} alt={v.title} art={v.art} className="tall-photo" />
-          </div>
+          <figure className="photo-figure" data-reveal>
+            <Photo src={v.image.replace(".jpg", "-2.jpg")} alt={v.photoCaption ? `${v.photoCaption.title}, ${v.photoCaption.text}` : v.title} art={v.art} className="tall-photo" />
+            {v.photoCaption && (
+              <figcaption>
+                <strong>{v.photoCaption.href ? <Link href={v.photoCaption.href}>{v.photoCaption.title}</Link> : v.photoCaption.title}</strong>
+                <span>{v.photoCaption.text}</span>
+              </figcaption>
+            )}
+          </figure>
         </div>
       </section>
 

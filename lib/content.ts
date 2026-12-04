@@ -129,6 +129,8 @@ export type Vertical = {
   image: string;
   // Brand logo shown on a white plate in the page banner.
   logo?: { src: string; alt: string };
+  // Caption under the Overview photo (e.g. which project it shows).
+  photoCaption?: { title: string; text: string; href?: string };
 };
 
 export const verticals: Vertical[] = [
@@ -200,6 +202,11 @@ export const verticals: Vertical[] = [
     art: "tower",
     image: "/images/verticals/construction.jpg",
     logo: { src: "/images/brand/realtiven-logo.png", alt: "Realtiven, Apna Ghar: NRS Construction" },
+    photoCaption: {
+      title: "NRS Pride",
+      text: "Street No. 244, CA-72, Action Area 1C, New Town, Kolkata · 2 minutes from Axis Mall",
+      href: "/projects/nrs-pride",
+    },
   },
   {
     key: "manufacturing",

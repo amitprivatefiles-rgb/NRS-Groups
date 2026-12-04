@@ -4703,3 +4703,31 @@ main > section.section[data-kolkata="7"] { --kolkata: url("/images/kolkata/7.jpg
     gap: 8px;
   }
 }
+
+/* Caption under an Overview photo (project name + address) */
+.photo-figure {
+  margin: 0;
+}
+.photo-figure figcaption {
+  margin-top: 16px;
+  padding-left: 14px;
+  border-left: 3px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.photo-figure figcaption strong {
+  font: 600 1.35rem var(--serif);
+  color: var(--navy);
+}
+.photo-figure figcaption strong a {
+  color: inherit;
+  text-decoration: none;
+}
+.photo-figure figcaption strong a:hover {
+  color: var(--gold-dark);
+}
+.photo-figure figcaption span {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
