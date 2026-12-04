@@ -8,9 +8,7 @@ import Photo, { BrandLogo, hasBrandLogo } from "./Photo";
 
 // Attribution for cover photos used under Creative Commons licences.
 const PHOTO_CREDITS: Record<string, string> = {
-  "/images/about/hero.jpg": "Howrah Bridge · Photo: Avikguru, Wikimedia Commons, CC BY 3.0",
   "/images/brands/nrs-royal-palace/hero.jpg": "Puri beach · Photo: Kritzolina, Wikimedia Commons, CC BY-SA 4.0",
-  "/images/brands/nrs-royal-grand/hero.jpg": "Noida skyline · Photo: Divyendu Raj Sharma, Wikimedia Commons, CC BY-SA 4.0",
 };
 
 export function PageHero({

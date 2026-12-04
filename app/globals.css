@@ -5131,3 +5131,4 @@ main > section.section[data-kolkata="7"] { --kolkata: url("/images/kolkata/7.jpg
 .opp__media.name-tile{aspect-ratio:auto}
 .founder-teaser__emblem{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
 .page-hero__credit{position:absolute;right:16px;bottom:10px;z-index:2;font-size:.68rem;color:rgba(255,255,255,.6)}
+.tall-photo.name-tile{aspect-ratio:4/5;height:auto}

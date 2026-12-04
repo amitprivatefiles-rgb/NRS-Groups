@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BrandCard, CtaBand, PageHero, ProjectCard, SectionHead } from "@/components/Blocks";
+import { BrandCard, CtaBand, NameTile, PageHero, ProjectCard, SectionHead } from "@/components/Blocks";
 import { Arrow, VerticalIcon } from "@/components/Icons";
-import Photo from "@/components/Photo";
+import Photo, { hasPublicFile } from "@/components/Photo";
 import PosterWall from "@/components/PosterWall";
 import TesmyShowcase from "@/components/TesmyShowcase";
 import BusinessCentreShowcase from "@/components/BusinessCentreShowcase";
@@ -77,7 +77,7 @@ export default async function VerticalPage({ params }: { params: Params }) {
             ))}
           </div>
           <figure className="photo-figure" data-reveal>
-            <Photo src={v.image.replace(".jpg", "-2.jpg")} alt={v.photoCaption ? `${v.photoCaption.title}, ${v.photoCaption.text}` : v.title} art={v.art} className="tall-photo" />
+            {hasPublicFile(v.image.replace(".jpg", "-2.jpg")) ? <Photo src={v.image.replace(".jpg", "-2.jpg")} alt={v.photoCaption ? `${v.photoCaption.title}, ${v.photoCaption.text}` : v.title} art={v.art} className="tall-photo" /> : <NameTile name={v.title} place={v.company.split(" · ")[0]} className="tall-photo" />}
             {v.photoCaption && (
               <figcaption>
                 <strong>{v.photoCaption.href ? <Link href={v.photoCaption.href}>{v.photoCaption.title}</Link> : v.photoCaption.title}</strong>

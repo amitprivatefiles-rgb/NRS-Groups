@@ -16,7 +16,6 @@ export type ArtKind = "palace" | "glass" | "lantern" | "tower" | "mangrove" | "s
 // photo is missing shows a gold illustration until the JPG is added.
 export const introSlides: { src: string; caption: string; art: ArtKind }[] = [
   // Each slide is a photo used nowhere else on the site.
-  { src: "/images/home/slides/shaila-tower.jpg", caption: "Head office · Shaila Tower, Sector V", art: "skyline" },
   { src: "/images/home/slides/royal-palace.jpg", caption: "NRS Royal Palace, Puri", art: "palace" },
   { src: "/images/home/slides/shradha.jpg", caption: "Shradha, NRS Royal Palace, Puri", art: "glass" },
   { src: "/images/home/slides/hakkaland.jpg", caption: "HakkaLand, Madhyamgram", art: "lantern" },
@@ -594,7 +593,7 @@ export const projects: Project[] = [
   {
     slug: "tarapith",
     name: "NRS Royal Heritage, Tarapith",
-    renders: ["Reception & lobby", "Multi-cuisine restaurant", "Banquet hall for events & weddings", "Deluxe room", "Premium room with balcony", "Building A", "Building B"],
+    renders: ["Reception & lobby", "Multi-cuisine restaurant", "Banquet hall for events & weddings", "Deluxe room", "Premium room with balcony", "Building A"],
     factSheet: {
       src: "/images/projects/tarapith/factsheet.jpg",
       caption: "Project at a glance: site plan, land details, project highlights and the main spaces of NRS Royal Heritage. Conceptual design; final drawings subject to approvals.",
@@ -663,7 +662,6 @@ export const projects: Project[] = [
       { title: "Land in hand", body: "The land is purchased; approvals are in process before construction starts." },
     ],
     renders: [
-      "NRS Pavilion: the building, with The Club, banquet hall and conference floors",
       "Lobby and reception",
       "The Club: 30 ft double-height luxury club",
       "Banquet hall for 80–120 guests",
