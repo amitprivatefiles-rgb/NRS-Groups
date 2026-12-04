@@ -430,7 +430,7 @@ export const brands: Brand[] = [
     phone: "+91 70444 70888",
     hours: "12 noon – 11 PM, daily",
     url: "https://hakkaland.vercel.app",
-    gallery: ["The dining room", "Sizzlers", "Chinese & Thai"],
+    gallery: ["The dining room", "Sizzlers", "The bar", "Chinese & Thai"],
     confirmed: true,
   },
   {
@@ -453,7 +453,7 @@ export const brands: Brand[] = [
     highlights: ["Breakfast, lunch & dinner buffets", "Odia classics", "Bengali seafood", "Pan-Indian plates"],
     sections: [],
     phone: "+91 70444 70888",
-    gallery: ["The buffet", "Buffet service", "Our chefs"],
+    gallery: ["The dining hall", "The buffet", "Buffet service", "Our chefs"],
     confirmed: true,
   },
   {
