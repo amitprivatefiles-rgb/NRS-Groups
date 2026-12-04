@@ -63,7 +63,7 @@ export default function BrandsPage() {
           <SectionHead
             eyebrow="Food & Dining"
             title="Restaurants and bars Kolkata keeps coming back to"
-            intro="Food is where NRS began. Bistro-Y Foods was founded in 2013, a year before the group's first company."
+            intro="Food is where NRS began. Bistro-Y Foods Private Limited was founded in 2013, a year before the group's first company."
           />
           <div className="showcases">
             {food.map((b, i) => (

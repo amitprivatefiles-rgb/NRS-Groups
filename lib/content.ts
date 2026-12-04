@@ -30,7 +30,7 @@ export const introSlides: { src: string; caption: string; art: ArtKind }[] = [
 
 export const group = {
   name: "NRS Group",
-  legalLine: "NRS Hospitality Pvt. Ltd. · GSTIN 21AAHCN2872F1ZQ",
+  legalLine: "NRS Hospitality Private Limited · GSTIN 21AAHCN2872F1ZQ",
   tagline: "Hospitality · Food & Dining · Real Estate · Entertainment · Manufacturing",
   intro:
     "A Kolkata-based group founded by Mr. Ravinandan Prasad Verma, with 500+ people across hotels, restaurants, business centres, construction, real estate and entertainment in six cities.",
@@ -51,7 +51,7 @@ export const group = {
   established: String(FOUNDED_YEAR),
   story: [
     "Gone are the days when one had to belong to a traditional business family to run a business. With passion, dedication and hard work, along with modern strategies, big things can be achieved in a short time.",
-    "With this mindset, NRS Group was founded by Mr. Ravinandan Prasad Verma in 2014 with NRS Business Centre Pvt. Ltd. Within a few years it set its wings into business centres, hospitality, real estate, stock markets and entertainment, a diversified group headquartered in Kolkata.",
+    "With this mindset, NRS Group was founded by Mr. Ravinandan Prasad Verma in 2014 with NRS Business Centre Private Limited. Within a few years it set its wings into business centres, hospitality, real estate, stock markets and entertainment, a diversified group headquartered in Kolkata.",
     "With an extended family of more than 500 people, NRS Group is present in Kolkata, Puri, New Digha, Darjeeling, Gangtok and Noida. Building trust is at the heart of every business, and the whole team strives to build enduring bonds with its people.",
   ],
   // Brochure: future plan.
@@ -138,11 +138,11 @@ export const verticals: Vertical[] = [
     key: "hospitality",
     slug: "hospitality",
     title: "Hospitality",
-    company: "NRS Hospitality Pvt. Ltd. · Verma Holiday Hotel & Resorts",
+    company: "NRS Hospitality Private Limited · Verma Holiday Hotel & Resorts (OPC) Private Limited",
     body: "Hotels in pilgrimage and leisure destinations: NRS Royal Palace in Puri, NRS Hillton in New Digha, NRS Norling Retreat in Darjeeling, NRS Kingston in Gangtok and NRS Royal Grand in Noida.",
     headline: "Hotels where the setting is memorable and the service more so",
     long: [
-      "Hospitality is the heart of NRS Group. NRS Hospitality Pvt. Ltd. was set up in 2020 and opened the group's flagship, NRS Royal Palace, on Puri's New Marine Drive the same year.",
+      "Hospitality is the heart of NRS Group. NRS Hospitality Private Limited was set up in 2020 and opened the group's flagship, NRS Royal Palace, on Puri's New Marine Drive the same year.",
       "Xenia, the ancient Greek idea of hospitality, means guest-friendship rooted in generosity and reciprocity. Taking inspiration from it, NRS Hospitality strives to give guests heartfelt service and build trust that works for both sides.",
       "Today the group runs hotels by the sea in Puri and New Digha, in the hills of Darjeeling and Gangtok, and in Noida near Delhi, places people already travel to, so every property starts with steady demand.",
       "Next comes the group's largest project yet, NRS Royal Heritage, a Rajasthani-style mahal hotel at Tarapith.",
@@ -161,11 +161,11 @@ export const verticals: Vertical[] = [
     key: "food",
     slug: "food-and-dining",
     title: "Food & Dining",
-    company: "Bistro Y Food Pvt. Ltd. · Buono Gusto Foods Pvt. Ltd.",
+    company: "Bistro-Y Foods Private Limited · Buono Gusto Foods Private Limited (HakkaLand)",
     body: "Restaurants, bars and hotel dining: Bistro Y in Salt Lake, HakkaLand in Madhyamgram, and Shradha and Bistro Y at NRS Royal Palace, Puri.",
     headline: "Restaurants and bars Kolkata keeps coming back to",
     long: [
-      "Food was the group's first business. Bistro-Y Foods started in 2013, and Buono Gusto Foods followed in 2020.",
+      "Food was the group's first business. Bistro-Y Foods Private Limited started in 2013, and Buono Gusto Foods Private Limited, the company behind the HakkaLand brand, followed in 2020.",
       "Today the group runs Bistro Y, a live-music restro pub in Salt Lake Sector V, and HakkaLand, a Chinese, Thai and tandoori restaurant and bar in Madhyamgram. In Puri it runs the restaurants of NRS Royal Palace: Shradha, the multi-cuisine family restaurant; a second Bistro Y; and The Terrace, open-air rooftop dining over the sea.",
     ],
     points: [
@@ -182,12 +182,12 @@ export const verticals: Vertical[] = [
     key: "construction",
     slug: "construction-and-real-estate",
     title: "Construction & Real Estate",
-    company: "Realtiven Construction Pvt. Ltd. (NRS Construction)",
+    company: "Realtiven Construction Private Limited (NRS Construction)",
     body: "We hold the land and build on it: residential and commercial spaces, the group's property holdings, and NRS Royal Heritage at Tarapith.",
     headline: "We hold the land, and we build what we run",
     long: [
       "NRS Construction builds and develops for the group and for home buyers, on land held within the group. The Tarapith hotel, for example, is being built on 66 decimal of land: 45.5 decimal the family has long held, plus 20.5 decimal of adjoining land.",
-      "NRS Construction (Realtiven Construction Pvt. Ltd.) strives to provide luxurious and wholesome living, with residential and commercial spaces that beautify the city's skyline, and the best of design, aesthetics, technology and architecture.",
+      "NRS Construction (Realtiven Construction Private Limited) strives to provide luxurious and wholesome living, with residential and commercial spaces that beautify the city's skyline, and the best of design, aesthetics, technology and architecture.",
       "We create homes that are part of a neighbourhood. Our Classic Homes help buyers find their dream lifestyle, using rich insight into customer preferences. Our aim is to be a leading real estate developer known for quality, technical competence and customer satisfaction.",
       "Because land and construction are in-house, NRS controls quality, cost and timelines from the land itself to the finishing. Realtiven is now building NRS Royal Heritage, the group's Rajasthani-style mahal hotel at Tarapith.",
       "In New Town, NRS Construction has opened bookings for NRS Pride, premium 2, 3 and 4 BHK apartments near Axis Mall, starting at ₹65 lakh.",
@@ -212,7 +212,7 @@ export const verticals: Vertical[] = [
     key: "manufacturing",
     slug: "manufacturing",
     title: "Manufacturing",
-    company: "NRS Manufacturing and Packaging Pvt. Ltd.",
+    company: "NRS Manufacturing and Packaging Private Limited",
     body: "TESMY, Taste the happiness: 20 Indian snacks and TESMY Aqua drinking water, coming soon to towns and villages across India.",
     headline: "TESMY: Taste the happiness",
     long: [
@@ -234,12 +234,12 @@ export const verticals: Vertical[] = [
     key: "leisure",
     slug: "leisure",
     title: "Entertainment & Leisure",
-    company: "NRS Dream Entertainment Pvt. Ltd. · Eco Amusement Dam Park Pvt. Ltd.",
+    company: "NRS Dream Entertainment Private Limited · Eco Amusement Dam Park Private Limited",
     body: "Sin City, a new night club in Sector V, and leisure experiences for families and travellers.",
     headline: "Nights to remember, days out for families",
     long: [
       "NRS Dream Entertainment brings Sin City to Kolkata: a new night club in Sector V with non-stop music, multi-cuisine food and a waterside setting.",
-      "Eco Amusement Dam Park Pvt. Ltd., founded in 2019, is the group's leisure and amusement venture.",
+      "Eco Amusement Dam Park Private Limited, founded in 2019, is the group's leisure and amusement venture.",
       "Leisure works alongside hospitality: places where families spend the day add to the reasons to stay the night.",
     ],
     points: [
@@ -256,11 +256,11 @@ export const verticals: Vertical[] = [
     key: "business",
     slug: "business-services",
     title: "Business Services",
-    company: "NRS Business Centre Pvt. Ltd.",
+    company: "NRS Business Centre Private Limited",
     body: "Premium serviced office infrastructure and business support in Salt Lake Sector V, the group's first company.",
     headline: "The corporate backbone of the group",
     long: [
-      "NRS Business Centre Pvt. Ltd. was incorporated in 2014 in Salt Lake Sector V, Kolkata's IT and business district.",
+      "NRS Business Centre Private Limited was incorporated in 2014 in Salt Lake Sector V, Kolkata's IT and business district.",
       "NRS Business Centre is a provider of premium serviced office infrastructure. Seeing a gap in the service, flexibility and transparency on offer in the business-centre market, it set out to give business owners world-class infrastructure, business support services and value-engineered products.",
       "Its workspaces are well equipped with facilities that care for people's physical and mental well-being, fully functional and hassle-free. It is also the corporate home of NRS Group.",
     ],
@@ -277,15 +277,15 @@ export const verticals: Vertical[] = [
 ];
 
 export const companies = [
-  { name: "Bistro Y Food Pvt. Ltd.", year: "2013", sector: "Food & dining · Bistro Y" },
-  { name: "NRS Business Centre Pvt. Ltd.", year: "2014", sector: "Business services" },
-  { name: "Realtiven Construction Pvt. Ltd.", year: "2019", sector: "Construction" },
-  { name: "Eco Amusement Dam Park Pvt. Ltd.", year: "2019", sector: "Leisure" },
-  { name: "NRS Hospitality Pvt. Ltd.", year: "2020", sector: "Hotels & hospitality" },
-  { name: "Buono Gusto Foods Pvt. Ltd.", year: "2020", sector: "Food & dining · HakkaLand" },
-  { name: "NRS Dream Entertainment Pvt. Ltd.", year: "2022", sector: "Entertainment · Sin City" },
-  { name: "Verma Holiday Hotel & Resorts", year: "2023", sector: "Hotels & resorts" },
-  { name: "NRS Manufacturing and Packaging Pvt. Ltd.", year: "New", sector: "Manufacturing · TESMY" },
+  { name: "Bistro-Y Foods Private Limited", year: "2013", sector: "Food & dining · Bistro Y" },
+  { name: "NRS Business Centre Private Limited", year: "2014", sector: "Business services" },
+  { name: "Realtiven Construction Private Limited", year: "2019", sector: "Construction" },
+  { name: "Eco Amusement Dam Park Private Limited", year: "2019", sector: "Leisure" },
+  { name: "NRS Hospitality Private Limited", year: "2020", sector: "Hotels & hospitality" },
+  { name: "Buono Gusto Foods Private Limited", year: "2020", sector: "Food & dining · brand: HakkaLand" },
+  { name: "NRS Dream Entertainment Private Limited", year: "2022", sector: "Entertainment · Sin City" },
+  { name: "Verma Holiday Hotel & Resorts (OPC) Private Limited", year: "2023", sector: "Hotels & resorts" },
+  { name: "NRS Manufacturing and Packaging Private Limited", year: "New", sector: "Manufacturing · TESMY" },
 ];
 
 export type BrandSection = { title: string; items: { name: string; detail: string }[] };
@@ -370,7 +370,7 @@ export const brands: Brand[] = [
     summary:
       "A neon-lit restro pub in Sector V serving cocktails and Mughlai- and Bengali-inspired food, with live jazz, acoustic and DJ nights.",
     description: [
-      "Bistro Y is the group's first food brand. Bistro-Y Foods was founded in 2013, a year before NRS Business Centre.",
+      "Bistro Y is the group's first food brand, run by Bistro-Y Foods Private Limited, founded in 2013, a year before NRS Business Centre.",
       "In the middle of Sector V, its neon-lit room serves the office crowd at lunch and turns into a live-music venue at night, with jazz, acoustic sets and DJs.",
     ],
     facts: [
@@ -405,7 +405,7 @@ export const brands: Brand[] = [
     address: "5th Floor, Star Mall, Jessore Road, Madhyamgram, Kolkata 700129",
     summary: "A restaurant and bar serving Chinese, Thai and tandoori food and sizzlers.",
     description: [
-      "HakkaLand brings Indo-Chinese, Thai and tandoori food to North Kolkata, with sizzlers as the house speciality and a full bar.",
+      "HakkaLand is a brand of Buono Gusto Foods Private Limited, an NRS Group company. It brings Indo-Chinese, Thai and tandoori food to North Kolkata, with sizzlers as the house speciality and a full bar.",
       "It is on the fifth floor of Star Mall on Jessore Road, a regular stop for families, friends and celebrations.",
     ],
     facts: [
@@ -756,7 +756,7 @@ export const founder = {
     "The target is always to provide state-of-the-art services to the clients where quality is the first priority.",
   bio: [
     "One of the youngest and most energetic entrepreneurs, Mr. Ravinandan Prasad Verma brings immense industry knowledge. After completing his education in Ranchi, Jharkhand, he moved to Kolkata and started as an employee in a boutique organisation. His mission was always to go one step further.",
-    "He ventured into business opportunities of his own, and in 2014 formed NRS Business Centre Pvt. Ltd. The beginning of NRS Group paved the way for his vision, and since then he has never looked back.",
+    "He ventured into business opportunities of his own, and in 2014 formed NRS Business Centre Private Limited. The beginning of NRS Group paved the way for his vision, and since then he has never looked back.",
     "Construction and leisure followed in 2019, and in 2020 he opened the flagship NRS Royal Palace in Puri. Today NRS Group runs hotels in Puri, New Digha, Darjeeling, Gangtok and Noida, restaurants and a night club in Kolkata, and is building its largest project yet, NRS Royal Heritage, a Rajasthani-style mahal hotel at Tarapith.",
     "He believes in sharing smiles. His life mantra is \"Zindagi mein khush raho\".",
   ],
@@ -768,7 +768,7 @@ export const founder = {
   timeline: [
     { year: "Early years", text: "Educated in Ranchi, Jharkhand; moves to Kolkata and starts as an employee in a boutique organisation" },
     { year: "2013", text: "Bistro-Y Foods, the group's first food venture" },
-    { year: "2014", text: "NRS Business Centre Pvt. Ltd., Kolkata, the corporate backbone" },
+    { year: "2014", text: "NRS Business Centre Private Limited, Kolkata, the corporate backbone" },
     { year: "2019", text: "Realtiven Construction and Eco Amusement Dam Park" },
     { year: "2020", text: "NRS Hospitality, Buono Gusto Foods and the flagship NRS Royal Palace, Puri" },
     { year: "2023", text: "Verma Holiday Hotel & Resorts, a new hospitality brand" },
