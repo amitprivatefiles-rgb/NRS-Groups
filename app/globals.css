@@ -4859,29 +4859,52 @@ main > section.section[data-kolkata="7"] { --kolkata: url("/images/kolkata/7.jpg
   color: #fff;
 }
 
-/* Large transparent business logo that hangs below the header bar (Realtiven) */
+/* Large transparent business logo that hangs below the header bar */
 .brand--hang {
   position: relative;
   display: block;
-  width: 250px;
+  width: var(--logo-w);
   height: 56px;
 }
 .brand__hang {
   position: absolute;
   left: 0;
   top: -16px;
-  width: 250px;
+  width: var(--logo-w);
   height: auto;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
-  pointer-events: auto;
 }
 @media (max-width: 980px) {
   .brand--hang {
-    width: 160px;
+    width: calc(var(--logo-w) * 0.65);
     height: 40px;
   }
   .brand__hang {
-    width: 160px;
+    width: calc(var(--logo-w) * 0.65);
     top: -8px;
+  }
+}
+/* Brand logos inside a page cover (Food & Dining) */
+.hero-logos {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.hero-logos img {
+  height: 84px;
+  width: auto;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
+}
+.hero-logos img.hero-logos__wide {
+  height: 54px;
+}
+@media (max-width: 760px) {
+  .hero-logos img {
+    height: 60px;
+  }
+  .hero-logos img.hero-logos__wide {
+    height: 38px;
   }
 }
