@@ -20,6 +20,7 @@ export default function ProjectsPage() {
         intro="New hotels and resorts in destinations where travellers already go, built by our own construction arm and run by our own hospitality team."
         crumbs={[{ href: "/projects", label: "Projects" }]}
         image="/images/projects/hero.jpg"
+        fit
         art="tower"
         tall
       />

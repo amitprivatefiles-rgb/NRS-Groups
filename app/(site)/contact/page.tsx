@@ -30,6 +30,7 @@ export default function ContactPage() {
         intro="For investments, partnerships, reservations or general enquiries, our team is here to help."
         crumbs={[{ href: "/contact", label: "Contact" }]}
         image="/images/contact/hero.jpg"
+        fit
         art="skyline"
       />
 
