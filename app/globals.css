@@ -4908,3 +4908,95 @@ main > section.section[data-kolkata="7"] { --kolkata: url("/images/kolkata/7.jpg
     height: 38px;
   }
 }
+
+/* NRS Business Centre */
+.bc-head {
+  max-width: 860px;
+  margin-bottom: 56px;
+}
+.bc-sub {
+  margin-bottom: 20px;
+}
+.bc-title {
+  margin: 0 0 32px;
+}
+.bc-locations {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+.bc-loc {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.bc-loc__img {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.bc-loc__body {
+  padding: 24px 26px 28px;
+}
+.bc-loc__body h3 {
+  margin: 0 0 8px;
+}
+.bc-loc__addr {
+  font-weight: 600;
+  color: var(--navy);
+  font-size: 0.92rem;
+}
+.bc-solutions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.bc-amenities {
+  list-style: none;
+  padding: 0;
+  margin: 36px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.bc-amenities li {
+  background: var(--navy);
+  color: var(--white);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.bc-note {
+  margin: 18px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.bc-posters {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.bc-posters img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+@media (max-width: 1000px) {
+  .bc-solutions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .bc-locations,
+  .bc-posters,
+  .bc-solutions {
+    grid-template-columns: 1fr;
+  }
+}
