@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand, FactRow, Gallery, PageHero, ProjectCard, SectionHead } from "@/components/Blocks";
 import Photo from "@/components/Photo";
+import PosterWall from "@/components/PosterWall";
 import { investFaq, investSteps, projects } from "@/lib/content";
 
 type Params = Promise<{ slug: string }>;
@@ -211,6 +212,8 @@ export default async function ProjectPage({ params }: { params: Params }) {
           </div>
         </div>
       </section>
+
+      {project.posters && <PosterWall />}
 
       <CtaBand />
     </>

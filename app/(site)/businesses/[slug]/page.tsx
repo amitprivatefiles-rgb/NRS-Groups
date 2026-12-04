@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { BrandShowcase, CtaBand, PageHero, ProjectCard, SectionHead } from "@/components/Blocks";
 import { Arrow, VerticalIcon } from "@/components/Icons";
 import Photo from "@/components/Photo";
+import PosterWall from "@/components/PosterWall";
 import TesmyShowcase from "@/components/TesmyShowcase";
 import { companies, liveBrands, projects, verticals } from "@/lib/content";
 
@@ -153,6 +154,8 @@ export default async function VerticalPage({ params }: { params: Params }) {
           </div>
         </div>
       </section>
+
+      {v.key === "construction" && <PosterWall />}
 
       <CtaBand />
     </>

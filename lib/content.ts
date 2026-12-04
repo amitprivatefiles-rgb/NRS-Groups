@@ -607,6 +607,7 @@ export type Project = {
   // A one-page project sheet shown whole (not cropped), e.g. a floor-wise plan.
   factSheet?: { src: string; caption: string };
   logo?: { src: string; alt: string };
+  posters?: boolean;
   // Design renders shown as a "Design preview" gallery (captions for gallery/1.jpg, 2.jpg, ...).
   renders?: string[];
 };
@@ -726,10 +727,7 @@ export const projects: Project[] = [
       { title: "Booking open", body: "Call +91 74391 25858 to book or visit the site." },
     ],
     renders: [],
-    factSheet: {
-      src: "/images/projects/nrs-pride/factsheet.jpg",
-      caption: "NRS Pride, New Town: Street No. 244, CA-72, Action Area 1C, near Axis Mall. Booking open for 2, 3 and 4 BHK. Call +91 74391 25858.",
-    },
+    posters: true,
   },
   {
     slug: "coming-soon-2",
