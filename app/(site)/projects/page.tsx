@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaBand, FactRow, PageHero, ProjectCard, SectionHead } from "@/components/Blocks";
+import { CtaBand, PageHero, ProjectCard, SectionHead } from "@/components/Blocks";
 import { Arrow } from "@/components/Icons";
-import Photo from "@/components/Photo";
 import { approach, destinations, investReasons, projects } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -11,8 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  const featured = projects.find((p) => p.featured)!;
-  const rest = projects.filter((p) => !p.featured && !p.soldOut);
+  const rest = projects.filter((p) => !p.soldOut);
 
   return (
     <>
@@ -25,28 +23,6 @@ export default function ProjectsPage() {
         art="tower"
         tall
       />
-
-      {/* Featured */}
-      <section className="flagship">
-        <Photo src={`/images/projects/${featured.slug}/cover.jpg`} alt={featured.name} art={featured.art} className="flagship__bg" />
-        <div className="container flagship__inner">
-          <div className="flagship__card" data-reveal>
-            <p className="eyebrow">Featured project · {featured.status}</p>
-            <h2>{featured.name}</h2>
-            <p className="feature__loc">{featured.location}</p>
-            <p>{featured.summary}</p>
-            <FactRow facts={featured.facts} dark />
-            <div className="btn-row">
-              <Link href={`/projects/${featured.slug}`} className="btn btn--gold">
-                Explore the project
-              </Link>
-              <Link href="/invest#invest" className="btn btn--outline-light">
-                Invest
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Pipeline table */}
       <section className="section">

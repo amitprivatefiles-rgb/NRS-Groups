@@ -130,7 +130,7 @@ function EnquiryForm({ kind, onAnother }: { kind: Kind; onAnother: () => void })
           <p className="lead-form__intro">
             {kind === "investor"
               ? "Partner with NRS Group on our upcoming hotels and ventures."
-              : "Have a business idea in hospitality, food or leisure? Pitch it to us."}
+              : "Have a business idea in hospitality, food or entertainment? Pitch it to us."}
           </p>
 
           <div className="grid-2">

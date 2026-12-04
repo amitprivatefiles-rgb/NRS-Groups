@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "NRS Group, Kolkata: NRS Royal Palace Puri, Bistro Y, HakkaLand and more hotels and restaurants, plus construction and real estate. Invest in NRS Royal Heritage, Tarapith and NRS Pavilion, New Town.",
   openGraph: {
     title: "NRS Group",
-    description: "Hospitality, food & dining, real estate, manufacturing and leisure. Invest with NRS Group.",
+    description: "Hospitality, food & dining, real estate, manufacturing and entertainment. Invest with NRS Group.",
     type: "website",
     locale: "en_IN",
     siteName: "NRS Group",

@@ -144,7 +144,7 @@ export default function InvestPage() {
             <p className="eyebrow">For founders & creators</p>
             <h2>Have an idea worth building?</h2>
             <p className="lead">
-              NRS Group backs good ideas in hospitality, food, real estate and leisure, especially ones that can grow alongside our hotels and restaurants.
+              NRS Group backs good ideas in hospitality, food, real estate and entertainment, especially ones that can grow alongside our hotels and restaurants.
             </p>
             <ul className="ticks">
               <li>Share your idea, prototype or running business</li>

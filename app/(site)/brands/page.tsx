@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BrandShowcase, CtaBand, PageHero, QuoteBand, SectionHead, StatBand } from "@/components/Blocks";
 import { Arrow } from "@/components/Icons";
-import { BrandLogo } from "@/components/Photo";
-import { group, inDevelopment, listedBrands } from "@/lib/content";
+import { brandPlace, group, inDevelopment, listedBrands, projects } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Our Brands",
@@ -16,6 +15,40 @@ export default function BrandsPage() {
   const food = brands.filter((b) => b.vertical === "Food & Dining");
   const entertainment = brands.filter((b) => b.vertical === "Entertainment");
 
+  const item = (b: (typeof brands)[number]) => ({ href: `/brands/${b.slug}`, kind: b.vertical, name: b.name, place: brandPlace(b) });
+  const groups = [
+    {
+      key: "nrs",
+      logos: [{ src: "/images/brand/nrs-emblem.png", alt: "NRS", h: 56 }],
+      company: "NRS Hospitality Private Limited · Verma Holiday Hotel & Resorts (OPC) Private Limited · NRS Dream Entertainment Private Limited",
+      items: [...hospitality, ...brands.filter((b) => b.slug === "shradha"), ...entertainment].map(item),
+    },
+    {
+      key: "food",
+      logos: [
+        { src: "/images/brands/hakkaland/logo.png", alt: "HakkaLand", h: 40 },
+        { src: "/images/brands/bistro-y/logo.png", alt: "Bistro Y", h: 64 },
+      ],
+      company: "Bistro-Y Foods Private Limited · Buono Gusto Foods Private Limited",
+      items: food.filter((b) => b.slug !== "shradha").map(item),
+    },
+    {
+      key: "realtiven",
+      logos: [{ src: "/images/brand/realtiven-logo-clear.png", alt: "Realtiven, Apna Ghar", h: 64 }],
+      company: "Realtiven Construction Private Limited",
+      items: [
+        { href: "/businesses/construction-and-real-estate", kind: "Construction & Real Estate", name: "NRS Construction", place: "Kolkata" },
+        ...projects.filter((p) => !p.comingSoon).map((p) => ({ href: `/projects/${p.slug}`, kind: "Project", name: p.name, place: p.status })),
+      ],
+    },
+    {
+      key: "tesmy",
+      logos: [{ src: "/images/tesmy/logo.png", alt: "TESMY, Taste the happiness", h: 70 }],
+      company: "NRS Manufacturing and Packaging Private Limited",
+      items: [{ href: "/businesses/manufacturing", kind: "Manufacturing", name: "TESMY snacks", place: "22 snacks · Coming soon" }],
+    },
+  ];
+
   return (
     <>
       <PageHero
@@ -27,21 +60,33 @@ export default function BrandsPage() {
         art="palace"
       />
 
-      {/* Brand index with logos, below the cover image (not on top of it). */}
+      {/* Brand index, grouped by company, below the cover image (not on top of it). */}
       <section className="section section--dark brand-index">
         <div className="container">
-          <ul className="hero-index">
-            {brands.map((b) => (
-              <li key={b.slug}>
-                <Link href={`/brands/${b.slug}`}>
-                  <BrandLogo slug={b.slug} name={b.name} />
-                  <span>{b.vertical}</span>
-                  <strong>{b.name}</strong>
-                  <em>{b.location}</em>
-                </Link>
-              </li>
+          <div className="brand-groups">
+            {groups.map((g) => (
+              <div key={g.key} className="brand-group">
+                <div className="brand-group__logos">
+                  {g.logos.map((l) => (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img key={l.src} src={l.src} alt={l.alt} style={{ height: l.h }} loading="lazy" />
+                  ))}
+                </div>
+                <p className="brand-group__co">{g.company}</p>
+                <ul>
+                  {g.items.map((i) => (
+                    <li key={i.href + i.name}>
+                      <Link href={i.href}>
+                        <span>{i.kind}</span>
+                        <strong>{i.name}</strong>
+                        <em>{i.place}</em>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 

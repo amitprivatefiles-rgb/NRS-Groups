@@ -8,7 +8,7 @@ import { approach, companies, founder, group, listedBrands, verticals } from "@/
 export const metadata: Metadata = {
   title: "About",
   description:
-    "The story, vision, mission and companies of NRS Group, a Kolkata-based group in hospitality, food & dining, construction, real estate, manufacturing and leisure.",
+    "The story, vision, mission and companies of NRS Group, a Kolkata-based group in hospitality, food & dining, construction, real estate, manufacturing and entertainment.",
 };
 
 export default function AboutPage() {
