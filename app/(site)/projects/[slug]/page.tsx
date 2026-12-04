@@ -133,6 +133,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
         </section>
       )}
 
+      {project.renders?.length !== 0 && (
       <section className="section">
         <div className="container">
           <SectionHead
@@ -147,6 +148,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
           />
         </div>
       </section>
+      )}
 
       {project.factSheet && (
         <section className="section section--alt">

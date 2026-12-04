@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { BrandShowcase, CtaBand, PageHero, ProjectCard, SectionHead } from "@/components/Blocks";
 import { Arrow, VerticalIcon } from "@/components/Icons";
 import Photo from "@/components/Photo";
+import TesmyShowcase from "@/components/TesmyShowcase";
 import { companies, liveBrands, projects, verticals } from "@/lib/content";
 
 type Params = Promise<{ slug: string }>;
@@ -26,7 +27,9 @@ export default async function VerticalPage({ params }: { params: Params }) {
   if (!v) notFound();
 
   const brands = liveBrands().filter((b) => v.brandSlugs.includes(b.slug));
-  const relatedProjects = v.key === "hospitality" || v.key === "construction" ? projects.filter((p) => !p.comingSoon) : [];
+  // Hotels for Hospitality; every project (hotels and homes) for Construction.
+  const relatedProjects =
+    v.key === "construction" ? projects.filter((p) => !p.comingSoon) : v.key === "hospitality" ? projects.filter((p) => !p.comingSoon && p.slug !== "nrs-pride") : [];
   const groupCompanies = companies.filter((c) => v.company.includes(c.name.replace(" Pvt. Ltd.", "")));
   const others = verticals.filter((x) => x.slug !== slug);
 
@@ -62,6 +65,14 @@ export default async function VerticalPage({ params }: { params: Params }) {
           </div>
         </div>
       </section>
+
+      {v.key === "manufacturing" && (
+        <section className="section section--alt" id="tesmy">
+          <div className="container">
+            <TesmyShowcase />
+          </div>
+        </section>
+      )}
 
       <section className="section section--alt">
         <div className="container">
