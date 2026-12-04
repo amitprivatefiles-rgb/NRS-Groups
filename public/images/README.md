@@ -50,3 +50,4 @@ Source material: the shared Google Drive folder **NRS ROYAL** (`PHOTOS`, `VIDEO`
 | `contact/hero.jpg` | Contact banner |
 
 **NRS Construction (`construction/facebook/01–20.jpg`, `verticals/construction*.jpg`, `projects/nrs-pride/`):** NRS Pride / NRS Construction posts from facebook.com/NRSConstructionKol (no festival or occasion posts). Facebook serves these logged-out only at 206 px, so they are shown as small tiles and poster-grid banners, never enlarged. Logo: `brand/realtiven-logo.png`.
+The left side of `verticals/construction.jpg` (and `projects/nrs-pride/hero.jpg`, `cover.jpg`) uses "Building construction at Tottenham Hale, Haringey 2" by Acabashi, CC BY-SA 4.0 (Wikimedia Commons), faded into the poster grid; credited in the footer.

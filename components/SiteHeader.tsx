@@ -63,8 +63,31 @@ export function Logo({ footer }: { footer?: boolean }) {
   );
 }
 
+// On a business's own pages, the header shows that business's logo (where one exists)
+// instead of the NRS Group logo. Plate = logo artwork with its own white background.
+const BUSINESS_LOGOS: { paths: string[]; src: string; alt: string; plate?: boolean }[] = [
+  { paths: ["/businesses/construction-and-real-estate", "/projects/nrs-pride"], src: "/images/brand/realtiven-logo.png", alt: "Realtiven, Apna Ghar", plate: true },
+  { paths: ["/businesses/manufacturing"], src: "/images/tesmy/logo.png", alt: "TESMY, Taste the happiness" },
+  { paths: ["/brands/bistro-y"], src: "/images/brands/bistro-y/logo.png", alt: "Bistro Y" },
+  { paths: ["/brands/hakkaland"], src: "/images/brands/hakkaland/logo.png", alt: "HakkaLand" },
+  { paths: ["/brands/nrs-royal-palace"], src: "/images/brands/nrs-royal-palace/logo.png", alt: "NRS Royal Palace" },
+];
+
+function BusinessLogo({ src, alt, plate }: { src: string; alt: string; plate?: boolean }) {
+  return (
+    <span className="brand brand--business">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} className={`brand__biz${plate ? " brand__biz--plate" : ""}`} />
+      <span className="brand__by">
+        An <strong>NRS Group</strong> company
+      </span>
+    </span>
+  );
+}
+
 export default function SiteHeader() {
   const pathname = usePathname();
+  const bizLogo = BUSINESS_LOGOS.find((b) => b.paths.includes(pathname));
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   // Mobile: which sub-menu is expanded (accordion).
@@ -111,7 +134,7 @@ export default function SiteHeader() {
       </div>
       <div className="container site-header__inner">
         <Link href="/" aria-label="NRS Group home">
-          <Logo />
+          {bizLogo ? <BusinessLogo {...bizLogo} /> : <Logo />}
         </Link>
         <button
           type="button"

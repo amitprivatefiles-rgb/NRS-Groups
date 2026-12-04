@@ -43,10 +43,6 @@ export default async function ProjectPage({ params }: { params: Params }) {
         art={project.art}
         tall
       >
-        {project.logo && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={project.logo.src} alt={project.logo.alt} className="hero-logo-plate" width={982} height={541} />
-        )}
         <div className="btn-row">
           <Link href="/invest#invest" className="btn btn--gold">
             Register investor interest

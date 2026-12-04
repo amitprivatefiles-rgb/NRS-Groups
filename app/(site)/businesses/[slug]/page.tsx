@@ -31,7 +31,7 @@ export default async function VerticalPage({ params }: { params: Params }) {
   // Hotels for Hospitality; every project (hotels and homes) for Construction.
   const relatedProjects =
     v.key === "construction" ? projects.filter((p) => !p.comingSoon) : v.key === "hospitality" ? projects.filter((p) => !p.comingSoon && p.slug !== "nrs-pride") : [];
-  const groupCompanies = companies.filter((c) => v.company.includes(c.name.replace(" Pvt. Ltd.", "")));
+  const groupCompanies = companies.filter((c) => v.company.includes(c.name.replace(/ \(OPC\)| Private Limited/g, "")));
   const others = verticals.filter((x) => x.slug !== slug);
 
   return (
@@ -48,10 +48,6 @@ export default async function VerticalPage({ params }: { params: Params }) {
         art={v.art}
         tall
       >
-        {v.logo && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={v.logo.src} alt={v.logo.alt} className="hero-logo-plate" width={982} height={541} />
-        )}
       </PageHero>
 
       <section className="section">

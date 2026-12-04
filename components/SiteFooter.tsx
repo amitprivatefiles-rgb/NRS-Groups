@@ -91,6 +91,14 @@ export default function SiteFooter() {
       <div className="container site-footer__base">
         <span>© {new Date().getFullYear()} NRS Group. All rights reserved.</span>
         <span>{group.legalLine}</span>
+        {/* Required by CC BY-SA 4.0 for the under-construction photo in the Construction banner. */}
+        <span>
+          Construction banner photo:{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:Building_construction_at_Tottenham_Hale,_Haringey_2.jpg" target="_blank" rel="noopener noreferrer">
+            Acabashi
+          </a>
+          , CC BY-SA 4.0
+        </span>
       </div>
     </footer>
   );
