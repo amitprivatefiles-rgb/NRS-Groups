@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BrandShowcase, CtaBand, PageHero, ProjectCard, SectionHead } from "@/components/Blocks";
+import { BrandCard, CtaBand, PageHero, ProjectCard, SectionHead } from "@/components/Blocks";
 import { Arrow, VerticalIcon } from "@/components/Icons";
 import Photo from "@/components/Photo";
 import PosterWall from "@/components/PosterWall";
@@ -139,9 +139,9 @@ export default async function VerticalPage({ params }: { params: Params }) {
         <section className="section">
           <div className="container">
             <SectionHead eyebrow="Brands" title={`Our ${v.title.toLowerCase()} brands`} />
-            <div className="showcases">
-              {brands.map((b, i) => (
-                <BrandShowcase key={b.slug} brand={b} flip={i % 2 === 1} />
+            <div className="brand-grid">
+              {brands.map((b) => (
+                <BrandCard key={b.slug} brand={b} tile />
               ))}
             </div>
           </div>
@@ -154,7 +154,7 @@ export default async function VerticalPage({ params }: { params: Params }) {
             <SectionHead eyebrow="Projects" title="In development" />
             <div className="project-grid">
               {relatedProjects.map((p) => (
-                <ProjectCard key={p.slug} project={p} />
+                <ProjectCard key={p.slug} project={p} tile />
               ))}
             </div>
             {soldOut.length > 0 && (
@@ -164,7 +164,7 @@ export default async function VerticalPage({ params }: { params: Params }) {
                 </div>
                 <div className="project-grid project-grid--sold">
                   {soldOut.map((p) => (
-                    <ProjectCard key={p.slug} project={p} />
+                    <ProjectCard key={p.slug} project={p} tile />
                   ))}
                 </div>
               </>
@@ -190,7 +190,7 @@ export default async function VerticalPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      {v.key === "construction" && <PosterWall />}
+      {v.key === "construction" && <PosterWall from={11} to={19} title="NRS Construction on Facebook" />}
 
       <CtaBand />
     </>

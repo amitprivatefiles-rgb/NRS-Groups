@@ -197,7 +197,7 @@ export default function Home() {
 
       {/* ---------- Flagship project ---------- */}
       <section className="flagship">
-        <Photo src={`/images/projects/${tarapith.slug}/cover.jpg`} alt="NRS Royal Heritage, Tarapith" art="tower" className="flagship__bg" />
+        <Photo src={`/images/projects/${tarapith.slug}/flagship.jpg`} alt="NRS Royal Heritage, Tarapith" art="tower" className="flagship__bg" />
         <div className="container flagship__inner">
           <div className="flagship__card" data-reveal>
             <p className="eyebrow">Flagship project · {tarapith.status}</p>
@@ -228,7 +228,7 @@ export default function Home() {
           </div>
           <div className="project-grid">
             {pipeline.map((p) => (
-              <ProjectCard key={p.slug} project={p} />
+              <ProjectCard key={p.slug} project={p} tile />
             ))}
           </div>
         </div>
@@ -257,7 +257,8 @@ export default function Home() {
       <section className="section">
         <div className="container founder-teaser">
           <div data-reveal>
-            <Photo src="/images/founder.jpg" alt={`${founder.name} beside his life mantra, "Zindagi Mein Khush Raho"`} art="compass" className="founder-photo" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/brand/nrs-emblem.png" alt="NRS Group" className="founder-teaser__emblem" width={600} height={292} loading="lazy" />
           </div>
           <div data-reveal>
             <p className="eyebrow">Message from the founder</p>

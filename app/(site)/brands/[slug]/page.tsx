@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BrandCard, CtaBand, FactRow, Gallery, PageHero, QuoteBand, SectionHead } from "@/components/Blocks";
 import { External } from "@/components/Icons";
-import Photo, { BrandLogo } from "@/components/Photo";
+import Photo, { hasPublicFile } from "@/components/Photo";
 import { brandLd, JsonLd } from "@/lib/site";
 import { brandPlace, founder, listedBrands, liveBrands } from "@/lib/content";
 
@@ -18,7 +18,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const brand = liveBrands().find((b) => b.slug === slug);
-  return brand ? { title: `${brand.name}, ${brand.location}`, description: brand.summary, openGraph: { title: brand.name, description: brand.summary, images: [{ url: `/images/brands/${brand.slug}/cover.jpg` }] } } : {};
+  return brand ? { title: `${brand.name}, ${brand.location}`, description: brand.summary, openGraph: { title: brand.name, description: brand.summary, images: [{ url: `/images/brands/${brand.slug}/hero.jpg` }] } } : {};
 }
 
 export default async function BrandPage({ params }: { params: Params }) {
@@ -44,7 +44,6 @@ export default async function BrandPage({ params }: { params: Params }) {
         art={brand.art}
         tall
       >
-        <BrandLogo slug={brand.slug} name={brand.name} className="brand-logo--hero" />
         <div className="btn-row">
           {brand.url && (
             <a className="btn btn--gold" href={brand.url} target="_blank" rel="noopener noreferrer">
@@ -81,7 +80,7 @@ export default async function BrandPage({ params }: { params: Params }) {
                 <li key={h}>{h}</li>
               ))}
             </ul>
-            <Photo src={`${base}/cover.jpg`} alt={brand.name} art={brand.art} className="art--banner detail__photo" />
+            {hasPublicFile(`${base}/overview.jpg`) && <Photo src={`${base}/overview.jpg`} alt={brand.name} art={brand.art} className="art--banner detail__photo" />}
           </div>
 
           <aside className="detail__aside">
@@ -193,7 +192,7 @@ export default async function BrandPage({ params }: { params: Params }) {
             <SectionHead eyebrow="More from NRS Group" title="Other brands" />
             <div className="brand-grid">
               {others.map((b) => (
-                <BrandCard key={b.slug} brand={b} />
+                <BrandCard key={b.slug} brand={b} tile />
               ))}
             </div>
           </div>
