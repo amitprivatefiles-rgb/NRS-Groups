@@ -180,11 +180,11 @@ export const verticals: Vertical[] = [
     key: "construction",
     slug: "construction-and-real-estate",
     title: "Construction & Real Estate",
-    company: "Realtiven Construction Pvt. Ltd. (NRS Construction) · Shaila Realty Management",
+    company: "Realtiven Construction Pvt. Ltd. (NRS Construction)",
     body: "We hold the land and build on it: residential and commercial spaces, the group's property holdings, and NRS Royal Heritage at Tarapith.",
     headline: "We hold the land, and we build what we run",
     long: [
-      "Shaila Realty Management, founded in 2012, is the oldest business in the group. It manages NRS Group's property and land holdings, the base for every new development. The Tarapith hotel, for example, is being built on 66 decimal of land: 45.5 decimal the family has long held, plus 20.5 decimal of adjoining land.",
+      "NRS Construction builds and develops for the group and for home buyers, on land held within the group. The Tarapith hotel, for example, is being built on 66 decimal of land: 45.5 decimal the family has long held, plus 20.5 decimal of adjoining land.",
       "NRS Construction (Realtiven Construction Pvt. Ltd.) strives to provide luxurious and wholesome living, with residential and commercial spaces that beautify the city's skyline, and the best of design, aesthetics, technology and architecture.",
       "We create homes that are part of a neighbourhood. Our Classic Homes help buyers find their dream lifestyle, using rich insight into customer preferences. Our aim is to be a leading real estate developer known for quality, technical competence and customer satisfaction.",
       "Because land and construction are in-house, NRS controls quality, cost and timelines from the land itself to the finishing. Realtiven is now building NRS Royal Heritage, the group's Rajasthani-style mahal hotel at Tarapith.",
@@ -270,7 +270,6 @@ export const verticals: Vertical[] = [
 ];
 
 export const companies = [
-  { name: "Shaila Realty Management", year: "2012", sector: "Real estate management" },
   { name: "Bistro Y Food Pvt. Ltd.", year: "2013", sector: "Food & dining · Bistro Y" },
   { name: "NRS Business Centre Pvt. Ltd.", year: "2014", sector: "Business services" },
   { name: "Realtiven Construction Pvt. Ltd.", year: "2019", sector: "Construction" },
@@ -761,7 +760,6 @@ export const founder = {
   ],
   timeline: [
     { year: "Early years", text: "Educated in Ranchi, Jharkhand; moves to Kolkata and starts as an employee in a boutique organisation" },
-    { year: "2012", text: "Shaila Realty Management, real estate management" },
     { year: "2013", text: "Bistro-Y Foods, the group's first food venture" },
     { year: "2014", text: "NRS Business Centre Pvt. Ltd., Kolkata, the corporate backbone" },
     { year: "2019", text: "Realtiven Construction and Eco Amusement Dam Park" },
@@ -828,7 +826,7 @@ export const investFaq = [
 ];
 
 export const approach = [
-  { step: "Hold", title: "Land & real estate", body: "Shaila Realty holds and manages land for the long term." },
+  { step: "Hold", title: "Land & real estate", body: "The group holds land for the long term before it builds." },
   { step: "Build", title: "In-house construction", body: "Realtiven Construction builds every new property." },
   { step: "Operate", title: "Hospitality", body: "NRS Hospitality runs the hotels to one standard of service." },
   { step: "Serve", title: "Food & dining", body: "Our restaurants and bars feed guests in the hotels and in the city." },

@@ -45,7 +45,7 @@ export default function FounderPage() {
               </div>
               <div>
                 <dt>First venture</dt>
-                <dd>2012</dd>
+                <dd>2013</dd>
               </div>
             </dl>
           </div>
