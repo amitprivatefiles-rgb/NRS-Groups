@@ -34,7 +34,7 @@ export default async function BrandPage({ params }: { params: Params }) {
       <JsonLd data={brandLd(brand)} />
       <PageHero
         eyebrow={`${brand.vertical} · ${brandPlace(brand)}`}
-        title={brand.name}
+        title={brand.slug === "hakkaland" ? <span className="sr-only">{brand.name}</span> : brand.name}
         intro={brand.summary}
         crumbs={[
           { href: "/brands", label: "Our Brands" },
