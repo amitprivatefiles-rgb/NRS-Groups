@@ -166,7 +166,7 @@ export const verticals: Vertical[] = [
     headline: "Restaurants and bars Kolkata keeps coming back to",
     long: [
       "Food was the group's first business. Bistro-Y Foods Private Limited started in 2013, and Buono Gusto Foods Private Limited, the company behind the HakkaLand brand, followed in 2020.",
-      "Today the group runs Bistro Y, a live-music restro pub in Salt Lake Sector V, and HakkaLand, a Chinese, Thai and tandoori restaurant and bar in Madhyamgram. In Puri it runs the restaurants of NRS Royal Palace: Shradha, the multi-cuisine family restaurant; a second Bistro Y; and The Terrace, open-air rooftop dining over the sea.",
+      "Today the group runs Bistro Y, a live-music restro pub in Salt Lake Sector V, and HakkaLand, a Chinese, Thai and tandoori restaurant and bar in Madhyamgram. In Puri it runs the restaurants of NRS Royal Palace: Shradha, the multi-cuisine family restaurant; and a second Bistro Y.",
     ],
     points: [
       { title: "Restro-bars", body: "Cocktails, live music and food designed for evenings out." },
@@ -174,7 +174,7 @@ export const verticals: Vertical[] = [
       { title: "Hotel F&B", body: "All-day dining, rooftop restaurants and banquet catering." },
       { title: "Loved by guests", body: "Bistro Y is rated 4.6 from over 2,751 reviews." },
     ],
-    brandSlugs: ["bistro-y", "hakkaland", "shradha", "the-terrace"],
+    brandSlugs: ["bistro-y", "hakkaland", "shradha"],
     art: "glass",
     image: "/images/verticals/food.jpg",
   },
@@ -452,30 +452,6 @@ export const brands: Brand[] = [
     sections: [],
     phone: "+91 70444 70888",
     gallery: ["The dining hall", "The buffet", "Buffet service", "Family tables"],
-    confirmed: true,
-  },
-  {
-    slug: "the-terrace",
-    foodPagesOnly: true,
-    name: "The Terrace",
-    vertical: "Food & Dining",
-    art: "palace",
-    location: "NRS Royal Palace, Puri",
-    address: "Rooftop, NRS Royal Palace, New Marine Drive Road, Baliapanda, Puri, Odisha 752001",
-    summary: "Open-air rooftop dining under the palace arches, looking over New Marine Drive and the Bay of Bengal.",
-    description: [
-      "The Terrace is the open-air rooftop of NRS Royal Palace: seating under carved arches and gilded domes, with the Bay of Bengal in front.",
-      "Guests come up for evening sunsets, candle-lit dinners for two, and celebrations from birthdays to haldi ceremonies.",
-    ],
-    facts: [
-      { value: "Rooftop", label: "Open air" },
-      { value: "Sea", label: "View" },
-      { value: "Evening", label: "Hours" },
-    ],
-    highlights: ["Sea-view rooftop", "Sunset dinners", "Private celebrations", "Haldi & birthday events"],
-    sections: [],
-    phone: "+91 70444 70888",
-    gallery: ["Dinner for two", "The rooftop", "A toast at night", "Haldi on the terrace"],
     confirmed: true,
   },
   {

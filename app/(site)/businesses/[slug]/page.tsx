@@ -50,6 +50,14 @@ export default async function VerticalPage({ params }: { params: Params }) {
         art={v.art}
         tall
       >
+        {v.key === "food" && (
+          <div className="hero-logos">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/brands/bistro-y/logo.png" alt="Bistro Y" width={203} height={162} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/brands/hakkaland/logo.png" alt="HakkaLand" className="hero-logos__wide" width={1368} height={312} />
+          </div>
+        )}
       </PageHero>
 
       <section className="section">

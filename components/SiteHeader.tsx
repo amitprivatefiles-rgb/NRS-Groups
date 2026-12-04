@@ -65,21 +65,22 @@ export function Logo({ footer }: { footer?: boolean }) {
 
 // On a business's own pages, the header shows that business's logo (where one exists)
 // instead of the NRS Group logo. Plate = logo artwork with its own white background.
-const BUSINESS_LOGOS: { paths: string[]; src: string; alt: string; plate?: boolean; hang?: boolean }[] = [
-  { paths: ["/businesses/construction-and-real-estate", "/projects/nrs-pride"], src: "/images/brand/realtiven-logo-clear.png", alt: "Realtiven, Apna Ghar", hang: true },
-  { paths: ["/businesses/manufacturing"], src: "/images/tesmy/logo.png", alt: "TESMY, Taste the happiness" },
-  { paths: ["/brands/bistro-y"], src: "/images/brands/bistro-y/logo.png", alt: "Bistro Y" },
-  { paths: ["/brands/hakkaland"], src: "/images/brands/hakkaland/logo.png", alt: "HakkaLand" },
+// Hang = a larger transparent logo whose lower part drops below the header bar.
+// w = width in px on desktop (phone uses about 65%).
+const BUSINESS_LOGOS: { paths: string[]; src: string; alt: string; w?: number; plate?: boolean; hang?: boolean }[] = [
+  { paths: ["/businesses/construction-and-real-estate", "/projects/nrs-pride"], src: "/images/brand/realtiven-logo-clear.png", alt: "Realtiven, Apna Ghar", hang: true, w: 250 },
+  { paths: ["/businesses/manufacturing"], src: "/images/tesmy/logo.png", alt: "TESMY, Taste the happiness", hang: true, w: 175 },
+  { paths: ["/brands/bistro-y"], src: "/images/brands/bistro-y/logo.png", alt: "Bistro Y", hang: true, w: 140 },
+  { paths: ["/brands/hakkaland"], src: "/images/brands/hakkaland/logo.png", alt: "HakkaLand", hang: true, w: 260 },
   { paths: ["/brands/nrs-royal-palace"], src: "/images/brands/nrs-royal-palace/logo.png", alt: "NRS Royal Palace" },
 ];
 
-function BusinessLogo({ src, alt, plate, hang }: { src: string; alt: string; plate?: boolean; hang?: boolean }) {
-  // Hang: a large transparent logo whose lower part (Realtiven's red chevron) drops below the header bar.
+function BusinessLogo({ src, alt, plate, hang, w }: { src: string; alt: string; plate?: boolean; hang?: boolean; w?: number }) {
   if (hang)
     return (
-      <span className="brand brand--hang">
+      <span className="brand brand--hang" style={{ "--logo-w": `${w ?? 200}px` } as React.CSSProperties}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} className="brand__hang" width={958} height={517} />
+        <img src={src} alt={alt} className="brand__hang" />
       </span>
     );
   return (
