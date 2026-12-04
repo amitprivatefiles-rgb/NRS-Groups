@@ -182,7 +182,7 @@ export const verticals: Vertical[] = [
     body: "We hold the land and build on it: residential and commercial spaces, the group's property holdings, and NRS Royal Heritage at Tarapith.",
     headline: "We hold the land, and we build what we run",
     long: [
-      "Shaila Realty Management, founded in 2012, is the oldest business in the group. It manages NRS Group's property and land holdings, the base for every new development. The Tarapith hotel, for example, is being built on 10 bighas the family has held for about ten years.",
+      "Shaila Realty Management, founded in 2012, is the oldest business in the group. It manages NRS Group's property and land holdings, the base for every new development. The Tarapith hotel, for example, is being built on 66 decimal of land: 45.5 decimal the family has long held, plus 20.5 decimal of adjoining land.",
       "NRS Construction (Realtiven Construction Pvt. Ltd.) strives to provide luxurious and wholesome living, with residential and commercial spaces that beautify the city's skyline, and the best of design, aesthetics, technology and architecture.",
       "We create homes that are part of a neighbourhood. Our Classic Homes help buyers find their dream lifestyle, using rich insight into customer preferences. Our aim is to be a leading real estate developer known for quality, technical competence and customer satisfaction.",
       "Because land and construction are in-house, NRS controls quality, cost and timelines from the land itself to the finishing. Realtiven is now building NRS Royal Heritage, the group's Rajasthani-style mahal hotel at Tarapith.",
@@ -192,7 +192,7 @@ export const verticals: Vertical[] = [
       { title: "Long-term land", body: "Land held for years before it is developed, so projects start without acquisition risk." },
       { title: "Quality control", body: "One team accountable from design to handover." },
       { title: "Cost discipline", body: "No external contractor margin on group projects." },
-      { title: "Now building", body: "NRS Royal Heritage, Tarapith, on 10 bighas." },
+      { title: "Now building", body: "NRS Royal Heritage, Tarapith: 60 rooms, banquet hall and lawn." },
     ],
     brandSlugs: [],
     art: "tower",
@@ -620,17 +620,17 @@ export const projects: Project[] = [
     location: "Tarapith, Birbhum, West Bengal",
     status: "Under construction",
     summary:
-      "The group's largest project yet: a Rajasthani-style mahal hotel on 10 bighas of land, built for the pilgrims and travellers who come to Tarapith all year.",
+      "The group's largest project yet: a Rajasthani-style mahal heritage hotel with 60 rooms, a banquet hall and a grand lawn, built for the pilgrims and travellers who come to Tarapith all year.",
     description: [
       "Tarapith in Birbhum district is one of West Bengal's most visited temple towns, and pilgrims arrive there throughout the year. NRS Group is building NRS Royal Heritage, a landmark Rajasthani-style mahal there, with palace architecture, courtyards and jharokhas, to give them the standard of stay they find in the country's best city hotels.",
-      "It is planned as two towers, one semi-luxury and one luxury, with 70 rooms across several categories, two restaurants, two banquet halls, two swimming pools and a bar-cum-restaurant, all in a Rajasthani heritage look.",
-      "The hotel stands on 10 bighas of land the family has held for about ten years. Construction has started through the group's own construction arm, Realtiven Construction, and the hotel is set to launch in January–February 2028, with full operations from February 2028.",
+      "It is planned as two hotel buildings, A and B, with 30 rooms each (60 Deluxe and Premium rooms with balconies), a banquet hall with direct access to a grand lawn for up to 500 guests, a multi-cuisine restaurant beside the lobby, a swimming pool with deck and seating, and parking for 20 cars, all in Rajasthani mahal heritage architecture.",
+      "The project land totals 66 decimal (about 28,749 sq ft): 45.5 decimal of existing land and 20.5 decimal of adjoining land. Construction has started through the group's own construction arm, Realtiven Construction, and the hotel is set to launch in January–February 2028, with full operations from February 2028.",
       "NRS Group is inviting investors and partners to join this project. Investment terms will be shared with interested investors.",
     ],
     facts: [
-      { value: "70", label: "Rooms" },
-      { value: "2", label: "Towers: luxury & semi-luxury" },
-      { value: "10", label: "Bighas of land" },
+      { value: "60", label: "Guest rooms" },
+      { value: "2", label: "Hotel buildings" },
+      { value: "500", label: "Guests on the lawn" },
       { value: "2028", label: "Launch" },
     ],
     milestones: [
@@ -642,7 +642,7 @@ export const projects: Project[] = [
     ],
     why: [
       { title: "Year-round demand", body: "Tarapith is one of Bengal's most visited temple towns, and pilgrims arrive in every season." },
-      { title: "Land in hand", body: "The hotel stands on 10 bighas the family has held for about a decade, so there is no acquisition risk." },
+      { title: "Land in hand", body: "66 decimal of project land, most of it long held by the family, so there is little acquisition risk." },
       { title: "Built in-house", body: "Realtiven Construction, the group's own construction arm, is building the hotel." },
       { title: "Temple-town experience", body: "NRS already runs NRS Royal Palace in Puri, home of the Jagannath Temple." },
     ],
@@ -764,7 +764,7 @@ export const founder = {
     { year: "2019", text: "Realtiven Construction and Eco Amusement Dam Park" },
     { year: "2020", text: "NRS Hospitality, Buono Gusto Foods and the flagship NRS Royal Palace, Puri" },
     { year: "2023", text: "Verma Holiday Hotel & Resorts, a new hospitality brand" },
-    { year: "Today", text: "Building NRS Royal Heritage at Tarapith on 10 bighas" },
+    { year: "Today", text: "Building NRS Royal Heritage, a 60-room heritage hotel at Tarapith" },
   ],
 };
 
@@ -786,7 +786,7 @@ export const investReasons = [
   },
   {
     title: "Land already in hand",
-    body: "NRS Royal Heritage at Tarapith stands on 10 bighas the family has held for about ten years, so there is no land-acquisition risk.",
+    body: "NRS Royal Heritage at Tarapith is being built on 66 decimal of land, most of it long held by the family, so there is little land-acquisition risk.",
   },
   {
     title: "Built in-house",
@@ -838,7 +838,7 @@ export const destinations = [
   { name: "Darjeeling", region: "West Bengal", role: "NRS Norling Retreat", status: "Temporarily closed" },
   { name: "Gangtok", region: "Sikkim", role: "NRS Kingston Hotel", status: "Temporarily closed" },
   { name: "Noida", region: "Uttar Pradesh", role: "NRS Royal Grand", status: "Temporarily closed" },
-  { name: "Tarapith", region: "Birbhum, West Bengal", role: "NRS Royal Heritage · Rajasthani-style mahal on 10 bighas", status: "Under construction" },
+  { name: "Tarapith", region: "Birbhum, West Bengal", role: "NRS Royal Heritage · 60-room Rajasthani-style heritage hotel", status: "Under construction" },
   { name: "New Town", region: "Kolkata, West Bengal", role: "NRS Pavilion · business-class hotel", status: "In planning" },
 ];
 
