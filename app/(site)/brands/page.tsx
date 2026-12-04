@@ -57,6 +57,7 @@ export default function BrandsPage() {
         intro="Every NRS brand is run to one standard: quality first, from the front desk to the kitchen."
         crumbs={[{ href: "/brands", label: "Our Brands" }]}
         image="/images/brands/hero.jpg"
+        stack
         art="palace"
       />
 

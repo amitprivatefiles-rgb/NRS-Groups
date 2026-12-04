@@ -5148,3 +5148,27 @@ main > section.section[data-kolkata="7"] { --kolkata: url("/images/kolkata/7.jpg
     display: none;
   }
 }
+
+/* Cover image shown whole and clean on top, heading below (Brands) */
+.page-hero--stack {
+  padding: 0 0 64px;
+}
+.page-hero--stack .page-hero__bg {
+  position: relative !important;
+  inset: auto;
+  display: block;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  margin-bottom: 40px;
+}
+.page-hero--stack .page-hero__bg::after {
+  display: none;
+}
+@media (max-width: 900px) {
+  .page-hero--stack {
+    padding-bottom: 48px;
+  }
+  .page-hero--stack .page-hero__bg {
+    margin-bottom: 28px;
+  }
+}

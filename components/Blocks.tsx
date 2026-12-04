@@ -15,6 +15,7 @@ export function PageHero({
   art = "skyline",
   tall,
   fit,
+  stack,
   children,
 }: {
   eyebrow: string;
@@ -26,10 +27,12 @@ export function PageHero({
   tall?: boolean;
   // fit: the cover takes the image's own 16:9 shape so the whole image shows, uncropped.
   fit?: boolean;
+  // stack: the whole image on top, heading below it (for covers that carry their own text).
+  stack?: boolean;
   children?: React.ReactNode;
 }) {
   return (
-    <section className={`page-hero${tall ? " page-hero--tall" : ""}${fit ? " page-hero--fit" : ""}`}>
+    <section className={`page-hero${tall ? " page-hero--tall" : ""}${fit ? " page-hero--fit" : ""}${stack ? " page-hero--stack" : ""}`}>
       {image && <Photo src={image} alt="" art={art} className="page-hero__bg" priority />}
       <div className="container page-hero__inner">
         <nav className="crumbs" aria-label="Breadcrumb">
