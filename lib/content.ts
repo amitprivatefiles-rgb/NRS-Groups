@@ -394,7 +394,7 @@ export const brands: Brand[] = [
     ],
     hours: "12 PM – 12 AM, daily",
     url: "https://bistrobars.com",
-    gallery: ["Cocktails at the bar", "The kitchen team", "Seekh kebabs", "Signature plates"],
+    gallery: ["Seekh kebabs", "Signature plates"],
     photoNote: "Photographed at Bistro Y, Sector V.",
     confirmed: true,
   },

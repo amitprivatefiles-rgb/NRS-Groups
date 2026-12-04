@@ -18,6 +18,7 @@ export default function FounderPage() {
         title={founder.name}
         intro={founder.title}
         crumbs={[{ href: "/founder", label: "Founder" }]}
+        image="/images/founder-cover.jpg"
         art="compass"
       />
 

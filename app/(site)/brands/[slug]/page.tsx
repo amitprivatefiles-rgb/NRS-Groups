@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BrandCard, CtaBand, FactRow, Gallery, PageHero, QuoteBand, SectionHead } from "@/components/Blocks";
 import { External } from "@/components/Icons";
-import Photo, { BrandLogo } from "@/components/Photo";
+import Photo, { BrandLogo, hasPublicFile } from "@/components/Photo";
 import { brandLd, JsonLd } from "@/lib/site";
 import { brandPlace, founder, listedBrands, liveBrands } from "@/lib/content";
 
@@ -34,7 +34,7 @@ export default async function BrandPage({ params }: { params: Params }) {
       <JsonLd data={brandLd(brand)} />
       <PageHero
         eyebrow={`${brand.vertical} · ${brandPlace(brand)}`}
-        title={brand.name}
+        title={brand.slug === "hakkaland" ? <span className="sr-only">{brand.name}</span> : brand.name}
         intro={brand.summary}
         crumbs={[
           { href: "/brands", label: "Our Brands" },
@@ -44,7 +44,7 @@ export default async function BrandPage({ params }: { params: Params }) {
         art={brand.art}
         tall
       >
-        <BrandLogo slug={brand.slug} name={brand.name} className="brand-logo--hero" />
+        {brand.slug !== "hakkaland" && <BrandLogo slug={brand.slug} name={brand.name} className="brand-logo--hero" />}
         <div className="btn-row">
           {brand.url && (
             <a className="btn btn--gold" href={brand.url} target="_blank" rel="noopener noreferrer">
@@ -81,7 +81,7 @@ export default async function BrandPage({ params }: { params: Params }) {
                 <li key={h}>{h}</li>
               ))}
             </ul>
-            <Photo src={`${base}/cover.jpg`} alt={brand.name} art={brand.art} className="art--banner detail__photo" />
+            <Photo src={hasPublicFile(`${base}/overview.jpg`) ? `${base}/overview.jpg` : `${base}/cover.jpg`} alt={brand.name} art={brand.art} className="art--banner detail__photo" />
           </div>
 
           <aside className="detail__aside">

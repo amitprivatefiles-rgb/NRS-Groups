@@ -99,6 +99,18 @@ export function StatBand({ dark }: { dark?: boolean }) {
   );
 }
 
+// Company names joined with " · " in content, shown one per line.
+export function CompanyLines({ company, className, as = "p" }: { company: string; className?: string; as?: "p" | "span" }) {
+  const Tag = as;
+  return (
+    <Tag className={`co-lines${className ? ` ${className}` : ""}`}>
+      {company.split(" · ").map((c) => (
+        <span key={c}>{c}</span>
+      ))}
+    </Tag>
+  );
+}
+
 export function Marquee() {
   const names = [...companies.map((c) => c.name), "NRS Royal Palace", "Bistro Y", "HakkaLand"];
   return (
