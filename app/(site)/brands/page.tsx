@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BrandShowcase, CompanyLines, CtaBand, PageHero, QuoteBand, SectionHead, StatBand } from "@/components/Blocks";
+import { BrandShowcase, CtaBand, PageHero, QuoteBand, SectionHead, StatBand } from "@/components/Blocks";
 import { Arrow } from "@/components/Icons";
 import { brandPlace, group, inDevelopment, listedBrands, projects } from "@/lib/content";
 
@@ -26,8 +26,8 @@ export default function BrandsPage() {
     {
       key: "food",
       logos: [
+        { src: "/images/brands/hakkaland/logo.png", alt: "HakkaLand", h: 40 },
         { src: "/images/brands/bistro-y/logo.png", alt: "Bistro Y", h: 64 },
-        { src: "/images/brands/hakkaland/logo.png", alt: "HakkaLand", h: 36 },
       ],
       company: "Bistro-Y Foods Private Limited · Buono Gusto Foods Private Limited",
       items: food.filter((b) => b.slug !== "shradha").map(item),
@@ -53,7 +53,7 @@ export default function BrandsPage() {
     <>
       <PageHero
         eyebrow="Our brands"
-        title="Hotels, Restaurants & Nightlife"
+        title="Hotels, restaurants and nightlife"
         intro="Every NRS brand is run to one standard: quality first, from the front desk to the kitchen."
         crumbs={[{ href: "/brands", label: "Our Brands" }]}
         image="/images/brands/hero.jpg"
@@ -66,13 +66,13 @@ export default function BrandsPage() {
           <div className="brand-groups">
             {groups.map((g) => (
               <div key={g.key} className="brand-group">
-                <div className={`brand-group__logos${g.logos.length > 1 ? " brand-group__logos--stack" : ""}`}>
+                <div className="brand-group__logos">
                   {g.logos.map((l) => (
                     /* eslint-disable-next-line @next/next/no-img-element */
                     <img key={l.src} src={l.src} alt={l.alt} style={{ height: l.h }} loading="lazy" />
                   ))}
                 </div>
-                <CompanyLines company={g.company} className="brand-group__co" />
+                <p className="brand-group__co">{g.company}</p>
                 <ul>
                   {g.items.map((i) => (
                     <li key={i.href + i.name}>

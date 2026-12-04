@@ -34,14 +34,6 @@ export default function Photo({
   );
 }
 
-export function hasBrandLogo(slug: string) {
-  return existsSync(path.join(process.cwd(), "public", `/images/brands/${slug}/logo.png`));
-}
-
-export function hasPublicFile(src: string) {
-  return existsSync(path.join(process.cwd(), "public", src));
-}
-
 // Brand logo (light artwork, for dark backgrounds). Renders nothing if absent.
 export function BrandLogo({
   slug,

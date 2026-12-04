@@ -4,7 +4,7 @@ const FB = "https://www.facebook.com/NRSConstructionKol/";
 const COUNT = 20; // public/images/construction/facebook/01.jpg … 20.jpg
 
 // NRS Pride / NRS Construction posts from the NRS Construction Facebook page (no festival posts).
-export default function PosterWall({ title = "NRS Pride on Facebook", from = 1, to = COUNT }: { title?: string; from?: number; to?: number }) {
+export default function PosterWall({ title = "NRS Pride on Facebook" }: { title?: string }) {
   return (
     <section className="section section--alt">
       <div className="container">
@@ -15,7 +15,7 @@ export default function PosterWall({ title = "NRS Pride on Facebook", from = 1, 
           </a>
         </div>
         <ul className="poster-wall">
-          {Array.from({ length: to - from + 1 }, (_, i) => String(from + i).padStart(2, "0")).map((n) => (
+          {Array.from({ length: COUNT }, (_, i) => String(i + 1).padStart(2, "0")).map((n) => (
             <li key={n}>
               <a href={FB} target="_blank" rel="noopener noreferrer">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

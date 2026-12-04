@@ -46,7 +46,7 @@ export default function CareersPage() {
             </p>
           </div>
           <div className="intro__media" data-reveal>
-            <Photo src="/images/careers/team-1.jpg" alt="Chefs at Shradha, NRS Royal Palace" art="palace" className="intro__img intro__img--a" />
+            <Photo src="/images/careers/team-1.jpg" alt="NRS hospitality team" art="palace" className="intro__img intro__img--a" />
             <Photo src="/images/careers/team-2.jpg" alt="NRS kitchen team" art="glass" className="intro__img intro__img--b" />
           </div>
         </div>

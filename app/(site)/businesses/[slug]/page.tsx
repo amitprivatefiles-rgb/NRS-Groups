@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BrandCard, CtaBand, NameTile, PageHero, ProjectCard, SectionHead } from "@/components/Blocks";
+import { BrandShowcase, CtaBand, PageHero, ProjectCard, SectionHead } from "@/components/Blocks";
 import { Arrow, VerticalIcon } from "@/components/Icons";
-import Photo, { hasPublicFile } from "@/components/Photo";
+import Photo from "@/components/Photo";
 import PosterWall from "@/components/PosterWall";
 import TesmyShowcase from "@/components/TesmyShowcase";
 import BusinessCentreShowcase from "@/components/BusinessCentreShowcase";
@@ -77,7 +77,7 @@ export default async function VerticalPage({ params }: { params: Params }) {
             ))}
           </div>
           <figure className="photo-figure" data-reveal>
-            {hasPublicFile(v.image.replace(".jpg", "-2.jpg")) ? <Photo src={v.image.replace(".jpg", "-2.jpg")} alt={v.photoCaption ? `${v.photoCaption.title}, ${v.photoCaption.text}` : v.title} art={v.art} className="tall-photo" /> : <NameTile name={v.title} place={v.company.split(" · ")[0]} className="tall-photo" />}
+            <Photo src={v.image.replace(".jpg", "-2.jpg")} alt={v.photoCaption ? `${v.photoCaption.title}, ${v.photoCaption.text}` : v.title} art={v.art} className="tall-photo" />
             {v.photoCaption && (
               <figcaption>
                 <strong>{v.photoCaption.href ? <Link href={v.photoCaption.href}>{v.photoCaption.title}</Link> : v.photoCaption.title}</strong>
@@ -139,9 +139,9 @@ export default async function VerticalPage({ params }: { params: Params }) {
         <section className="section">
           <div className="container">
             <SectionHead eyebrow="Brands" title={`Our ${v.title.toLowerCase()} brands`} />
-            <div className="brand-grid">
-              {brands.map((b) => (
-                <BrandCard key={b.slug} brand={b} tile />
+            <div className="showcases">
+              {brands.map((b, i) => (
+                <BrandShowcase key={b.slug} brand={b} flip={i % 2 === 1} />
               ))}
             </div>
           </div>
@@ -154,7 +154,7 @@ export default async function VerticalPage({ params }: { params: Params }) {
             <SectionHead eyebrow="Projects" title="In development" />
             <div className="project-grid">
               {relatedProjects.map((p) => (
-                <ProjectCard key={p.slug} project={p} tile />
+                <ProjectCard key={p.slug} project={p} />
               ))}
             </div>
             {soldOut.length > 0 && (
@@ -164,7 +164,7 @@ export default async function VerticalPage({ params }: { params: Params }) {
                 </div>
                 <div className="project-grid project-grid--sold">
                   {soldOut.map((p) => (
-                    <ProjectCard key={p.slug} project={p} tile />
+                    <ProjectCard key={p.slug} project={p} />
                   ))}
                 </div>
               </>
@@ -190,7 +190,7 @@ export default async function VerticalPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      {v.key === "construction" && <PosterWall from={11} to={19} title="NRS Construction on Facebook" />}
+      {v.key === "construction" && <PosterWall />}
 
       <CtaBand />
     </>

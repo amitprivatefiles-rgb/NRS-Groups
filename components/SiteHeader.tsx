@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { brands, contact, group, inDevelopment, verticals } from "@/lib/content";
+import { brandPlace, brands, contact, group, inDevelopment, verticals } from "@/lib/content";
 
 type MenuItem = { href: string; label: string; note?: string };
 type Menu = { href: string; label: string; items?: MenuItem[]; intro?: string };
@@ -31,7 +31,12 @@ const menus: Menu[] = [
       return { href: `/businesses/${v.slug}`, label: v.title, note: names.length ? names.join(" · ") : v.company.split(" · ")[0] };
     }),
   },
-  { href: "/brands", label: "Our Brands" },
+  {
+    href: "/brands",
+    label: "Our Brands",
+    intro: "Hotels and restaurants guests come back to.",
+    items: brands.filter((b) => b.confirmed && !b.foodPagesOnly).map((b) => ({ href: `/brands/${b.slug}`, label: b.name, note: brandPlace(b) })),
+  },
   {
     href: "/projects",
     label: "Projects",
@@ -66,7 +71,7 @@ const BUSINESS_LOGOS: { paths: string[]; src: string; alt: string; w?: number; p
   { paths: ["/businesses/construction-and-real-estate", "/projects/nrs-pride"], src: "/images/brand/realtiven-logo-clear.png", alt: "Realtiven, Apna Ghar", hang: true, w: 250 },
   { paths: ["/businesses/manufacturing"], src: "/images/tesmy/logo.png", alt: "TESMY, Taste the happiness", hang: true, w: 145 },
   { paths: ["/brands/bistro-y"], src: "/images/brands/bistro-y/logo.png", alt: "Bistro Y", hang: true, w: 140 },
-  { paths: ["/brands/hakkaland"], src: "/images/brands/hakkaland/logo.png", alt: "HakkaLand", hang: true, w: 290 },
+  { paths: ["/brands/hakkaland"], src: "/images/brands/hakkaland/logo.png", alt: "HakkaLand", hang: true, w: 360 },
   { paths: ["/brands/nrs-royal-palace"], src: "/images/brands/nrs-royal-palace/logo.png", alt: "NRS Royal Palace" },
 ];
 

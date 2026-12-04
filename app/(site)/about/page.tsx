@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CompanyLines, CtaBand, PageHero, QuoteBand, SectionHead, StatBand } from "@/components/Blocks";
+import { CtaBand, PageHero, QuoteBand, SectionHead, StatBand } from "@/components/Blocks";
 import { Arrow, VerticalIcon } from "@/components/Icons";
 import Photo from "@/components/Photo";
 import { approach, companies, founder, group, listedBrands, verticals } from "@/lib/content";
@@ -37,7 +37,7 @@ export default function AboutPage() {
             ))}
           </div>
           <div className="intro__media" data-reveal>
-            <Photo src="/images/about/story-1.jpg" alt="Shaila Towers, home of the NRS Group head office, Sector V" art="skyline" className="intro__img intro__img--a" />
+            <Photo src="/images/about/story-1.jpg" alt="Shaila Tower, NRS Group head office, Sector V" art="skyline" className="intro__img intro__img--a" />
             <Photo src="/images/about/story-2.jpg" alt="Bistro Y, the group's first brand, Sector V" art="glass" className="intro__img intro__img--b" />
             <div className="intro__badge">
               <strong>{new Date().getFullYear() - 2014}+</strong>
@@ -83,7 +83,7 @@ export default function AboutPage() {
                 <VerticalIcon kind={v.key} />
                 <div>
                   <h3>{v.title}</h3>
-                  <CompanyLines company={v.company} className="vertical-card__co" />
+                  <p className="vertical-card__co">{v.company}</p>
                 </div>
                 <p>{v.body}</p>
                 <Arrow />
@@ -133,7 +133,7 @@ export default function AboutPage() {
                   <Link key={v.key} href={`/businesses/${v.slug}`} className="org__node">
                     <VerticalIcon kind={v.key} />
                     <strong>{v.title}</strong>
-                    <CompanyLines company={v.company} as="span" />
+                    <span>{v.company}</span>
                     {brandNames.length > 0 && <em>{brandNames.join(" · ")}</em>}
                   </Link>
                 );

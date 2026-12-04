@@ -15,10 +15,17 @@ export type ArtKind = "palace" | "glass" | "lantern" | "tower" | "mangrove" | "s
 // "Who we are" slideshow on the home page, in display order. A slide whose
 // photo is missing shows a gold illustration until the JPG is added.
 export const introSlides: { src: string; caption: string; art: ArtKind }[] = [
-  // Each slide is a photo used nowhere else on the site.
-  { src: "/images/home/slides/royal-palace.jpg", caption: "NRS Royal Palace, Puri", art: "palace" },
-  { src: "/images/home/slides/shradha.jpg", caption: "Shradha, NRS Royal Palace, Puri", art: "glass" },
-  { src: "/images/home/slides/hakkaland.jpg", caption: "HakkaLand, Madhyamgram", art: "lantern" },
+  // One real photo per outlet: head office first, then hotels, restaurants, entertainment.
+  { src: "/images/home/slides/shaila-tower.jpg", caption: "Head office · Shaila Tower, Sector V", art: "skyline" },
+  { src: "/images/brands/nrs-royal-palace/cover.jpg", caption: "NRS Royal Palace, Puri", art: "palace" },
+  { src: "/images/brands/nrs-hillton/cover.jpg", caption: "NRS Hillton, New Digha", art: "palace" },
+  { src: "/images/brands/nrs-norling-retreat/cover.jpg", caption: "NRS Norling Retreat, Darjeeling", art: "skyline" },
+  { src: "/images/brands/nrs-kingston/cover.jpg", caption: "NRS Kingston, Gangtok", art: "skyline" },
+  { src: "/images/brands/nrs-royal-grand/cover.jpg", caption: "NRS Royal Grand, Noida", art: "skyline" },
+  { src: "/images/brands/bistro-y/cover.jpg", caption: "Bistro Y, Sector V", art: "glass" },
+  { src: "/images/brands/hakkaland/cover.jpg", caption: "HakkaLand, Madhyamgram", art: "lantern" },
+  { src: "/images/brands/shradha/cover.jpg", caption: "Shradha, NRS Royal Palace, Puri", art: "glass" },
+  { src: "/images/brands/sin-city/cover.jpg", caption: "Sin City, Sector V · Opening soon", art: "glass" },
 ];
 
 export const group = {
@@ -351,7 +358,7 @@ export const brands: Brand[] = [
     ],
     phone: "+91 70444 70888",
     url: "https://nrsroyalpalace.com",
-    gallery: ["Sea-facing rooms", "The rooftop", "Weddings on the lawn", "The pool"],
+    gallery: ["The palace by night", "Sea-facing rooms", "The rooftop", "Weddings on the lawn", "The pool"],
     confirmed: true,
   },
   {
@@ -387,6 +394,7 @@ export const brands: Brand[] = [
     ],
     hours: "12 PM – 12 AM, daily",
     url: "https://bistrobars.com",
+    gallery: ["Cocktails at the bar", "The kitchen team", "Seekh kebabs", "Signature plates"],
     photoNote: "Photographed at Bistro Y, Sector V.",
     confirmed: true,
   },
@@ -422,7 +430,7 @@ export const brands: Brand[] = [
     phone: "+91 70444 70888",
     hours: "12 noon – 11 PM, daily",
     url: "https://hakkaland.vercel.app",
-    gallery: ["Sizzlers", "Chinese & Thai"],
+    gallery: ["The dining room", "Sizzlers", "The bar", "Chinese & Thai"],
     confirmed: true,
   },
   {
@@ -445,6 +453,7 @@ export const brands: Brand[] = [
     highlights: ["Breakfast, lunch & dinner buffets", "Odia classics", "Bengali seafood", "Pan-Indian plates"],
     sections: [],
     phone: "+91 70444 70888",
+    gallery: ["The dining hall", "The buffet", "Buffet service", "Our chefs"],
     confirmed: true,
   },
   {
@@ -557,7 +566,7 @@ export const brands: Brand[] = [
 ];
 
 // Home-page portfolio style: "cards" (compact, grouped) or "panels" (large, grouped). Client to choose.
-export const portfolioStyle: "cards" | "panels" = "cards";
+export const portfolioStyle: "cards" | "panels" = "panels";
 
 export const liveBrands = () => brands.filter((b) => b.confirmed);
 // Brands shown in menus, footer, home, Brands page and cross-links.
@@ -593,7 +602,7 @@ export const projects: Project[] = [
   {
     slug: "tarapith",
     name: "NRS Royal Heritage, Tarapith",
-    renders: ["Reception & lobby", "Multi-cuisine restaurant", "Banquet hall for events & weddings", "Deluxe room", "Premium room with balcony", "Building A"],
+    renders: ["Reception & lobby", "Multi-cuisine restaurant", "Entrance gate", "Grand lawn for up to 500 guests", "Swimming pool with deck & seating", "Banquet hall for events & weddings", "Deluxe room", "Premium room with balcony", "Building A", "Building B"],
     factSheet: {
       src: "/images/projects/tarapith/factsheet.jpg",
       caption: "Project at a glance: site plan, land details, project highlights and the main spaces of NRS Royal Heritage. Conceptual design; final drawings subject to approvals.",
@@ -662,6 +671,7 @@ export const projects: Project[] = [
       { title: "Land in hand", body: "The land is purchased; approvals are in process before construction starts." },
     ],
     renders: [
+      "NRS Pavilion: the building, with The Club, banquet hall and conference floors",
       "Lobby and reception",
       "The Club: 30 ft double-height luxury club",
       "Banquet hall for 80–120 guests",
@@ -669,6 +679,7 @@ export const projects: Project[] = [
       "Conference room for 12–16 guests",
       "Deluxe room",
       "Executive room with city view",
+      "Rooftop swimming pool & sky lounge",
       "Basement parking",
     ],
     factSheet: {
