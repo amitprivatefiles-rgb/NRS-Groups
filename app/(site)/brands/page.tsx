@@ -25,21 +25,25 @@ export default function BrandsPage() {
         crumbs={[{ href: "/brands", label: "Our Brands" }]}
         image="/images/brands/hero.jpg"
         art="palace"
-        tall
-      >
-        <ul className="hero-index">
-          {brands.map((b) => (
-            <li key={b.slug}>
-              <Link href={`/brands/${b.slug}`}>
-                <BrandLogo slug={b.slug} name={b.name} />
-                <span>{b.vertical}</span>
-                <strong>{b.name}</strong>
-                <em>{b.location}</em>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </PageHero>
+      />
+
+      {/* Brand index with logos, below the cover image (not on top of it). */}
+      <section className="section section--dark brand-index">
+        <div className="container">
+          <ul className="hero-index">
+            {brands.map((b) => (
+              <li key={b.slug}>
+                <Link href={`/brands/${b.slug}`}>
+                  <BrandLogo slug={b.slug} name={b.name} />
+                  <span>{b.vertical}</span>
+                  <strong>{b.name}</strong>
+                  <em>{b.location}</em>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className="section">
         <div className="container">
