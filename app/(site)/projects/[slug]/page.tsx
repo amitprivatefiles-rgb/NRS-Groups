@@ -98,8 +98,8 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 <p className="sold-stamp">Sold out</p>
                 <h2 className="h4">Every apartment is booked</h2>
                 <p>Thank you to all our home buyers. Call us to hear first about upcoming NRS Construction projects.</p>
-                <a href="tel:+917439125858" className="btn btn--gold btn--block">
-                  Call +91 74391 25858
+                <a href="tel:+917044470888" className="btn btn--gold btn--block">
+                  Call +91 70444 70888
                 </a>
               </div>
             ) : (

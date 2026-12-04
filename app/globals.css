@@ -5004,3 +5004,26 @@ main > section.section[data-kolkata="7"] { --kolkata: url("/images/kolkata/7.jpg
 .hero__brands a:empty {
   display: none;
 }
+/* Same NRS micro-lettering on the gold investor/creator panel, in navy */
+.cta-split__panel--gold {
+  position: relative;
+  isolation: isolate;
+}
+.cta-split__panel--gold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='9'%3E%3Ctext x='0' y='7' font-family='Georgia,serif' font-size='6.5' font-weight='700' letter-spacing='0.6' fill='%230e1a2b'%3ENRS%C2%B7NRS%C2%B7%3C/text%3E%3C/svg%3E");
+  background-size: 44px 9px;
+  opacity: 0.1;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.35) 0%, #000 60%);
+  mask-image: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.35) 0%, #000 60%);
+}
+.co-social {
+  margin: 32px 0 0;
+}
+.brand-index {
+  padding: 56px 0;
+}

@@ -8,7 +8,7 @@ import PosterWall from "@/components/PosterWall";
 import TesmyShowcase from "@/components/TesmyShowcase";
 import BusinessCentreShowcase from "@/components/BusinessCentreShowcase";
 import { businessCentre } from "@/lib/businessCentre";
-import { companies, inDevelopment, liveBrands, projects, verticals } from "@/lib/content";
+import { companies, contact, inDevelopment, liveBrands, projects, verticals } from "@/lib/content";
 
 type Params = Promise<{ slug: string }>;
 
@@ -37,6 +37,7 @@ export default async function VerticalPage({ params }: { params: Params }) {
   // Sold-out homes stay on the Construction page under their own heading.
   const soldOut = v.key === "construction" ? projects.filter((p) => p.soldOut) : [];
   const groupCompanies = companies.filter((c) => v.company.includes(c.name.replace(/ \(OPC\)| Private Limited/g, "")));
+  const facebook = contact.social.find((s) => s.label === "Facebook")!.href;
   const others = verticals.filter((x) => x.slug !== slug);
 
   return (
@@ -125,6 +126,11 @@ export default async function VerticalPage({ params }: { params: Params }) {
                 </article>
               ))}
             </div>
+            <p className="co-social">
+              <a href={facebook} target="_blank" rel="noopener noreferrer" className="btn btn--gold">
+                Visit our Facebook page
+              </a>
+            </p>
           </div>
         </section>
       )}

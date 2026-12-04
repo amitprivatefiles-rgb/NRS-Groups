@@ -429,7 +429,7 @@ export const brands: Brand[] = [
         ],
       },
     ],
-    phone: "+91 74399 91345",
+    phone: "+91 70444 70888",
     hours: "12 noon – 11 PM, daily",
     url: "https://hakkaland.vercel.app",
     gallery: ["The dining room", "Sizzlers", "The bar", "Chinese & Thai"],
@@ -701,7 +701,7 @@ export const projects: Project[] = [
     description: [
       "NRS Pride is a premium residential building by NRS Construction (Realtiven Construction) in New Town, Kolkata: Street No. 244, CA-72, Action Area 1C, two minutes from Axis Mall.",
       "It offers 2, 3 and 4 BHK apartments built on the group's promise of better homes, one brick at a time. Every apartment has been booked: NRS Pride is sold out. Thank you to all our home buyers.",
-      "For upcoming NRS Construction projects, call +91 74391 25858.",
+      "For upcoming NRS Construction projects, call +91 70444 70888.",
     ],
     facts: [
       { value: "2–4", label: "BHK apartments" },
@@ -713,7 +713,7 @@ export const projects: Project[] = [
       { title: "Prime New Town", body: "Action Area 1C, two minutes from Axis Mall and close to the IT hub." },
       { title: "Built in-house", body: "Designed and built by NRS Construction, the group's own construction arm." },
       { title: "Homes for families", body: "2, 3 and 4 BHK layouts for growing families." },
-      { title: "Sold out", body: "Every apartment is booked. Call +91 74391 25858 about upcoming NRS Construction projects." },
+      { title: "Sold out", body: "Every apartment is booked. Call +91 70444 70888 about upcoming NRS Construction projects." },
     ],
     renders: [],
     posters: true,
