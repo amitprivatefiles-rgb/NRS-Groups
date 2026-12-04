@@ -38,7 +38,7 @@ export default function AboutPage() {
           </div>
           <div className="intro__media" data-reveal>
             <Photo src="/images/about/story-1.jpg" alt="Shaila Towers, home of the NRS Group head office, Sector V" art="skyline" className="intro__img intro__img--a" />
-            <Photo src="/images/about/story-2.jpg" alt="Bistro Y, the group's first brand, Sector V" art="glass" className="intro__img intro__img--b" />
+            <Photo src="/images/about/story-2.jpg" alt="Dinner at NRS Royal Palace, Puri" art="palace" className="intro__img intro__img--b" />
             <div className="intro__badge">
               <strong>{new Date().getFullYear() - 2014}+</strong>
               <span>Years of growth</span>
