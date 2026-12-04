@@ -190,7 +190,7 @@ export const verticals: Vertical[] = [
       "NRS Construction (Realtiven Construction Private Limited) strives to provide luxurious and wholesome living, with residential and commercial spaces that beautify the city's skyline, and the best of design, aesthetics, technology and architecture.",
       "We create homes that are part of a neighbourhood. Our Classic Homes help buyers find their dream lifestyle, using rich insight into customer preferences. Our aim is to be a leading real estate developer known for quality, technical competence and customer satisfaction.",
       "Because land and construction are in-house, NRS controls quality, cost and timelines from the land itself to the finishing. Realtiven is now building NRS Royal Heritage, the group's Rajasthani-style mahal hotel at Tarapith.",
-      "In New Town, NRS Construction has opened bookings for NRS Pride, premium 2, 3 and 4 BHK apartments near Axis Mall, starting at ₹65 lakh.",
+      "In New Town, NRS Pride, NRS Construction's premium 2, 3 and 4 BHK apartments near Axis Mall, is sold out.",
     ],
     points: [
       { title: "Long-term land", body: "Land held for years before it is developed, so projects start without acquisition risk." },
@@ -203,7 +203,7 @@ export const verticals: Vertical[] = [
     image: "/images/verticals/construction.jpg",
     logo: { src: "/images/brand/realtiven-logo.png", alt: "Realtiven, Apna Ghar: NRS Construction" },
     photoCaption: {
-      title: "NRS Pride",
+      title: "NRS Pride · Sold out",
       text: "Street No. 244, CA-72, Action Area 1C, New Town, Kolkata · 2 minutes from Axis Mall",
       href: "/projects/nrs-pride",
     },
@@ -213,17 +213,17 @@ export const verticals: Vertical[] = [
     slug: "manufacturing",
     title: "Manufacturing",
     company: "NRS Manufacturing and Packaging Private Limited",
-    body: "TESMY, Taste the happiness: 20 Indian snacks and TESMY Aqua drinking water, coming soon to towns and villages across India.",
+    body: "TESMY, Taste the happiness: 22 Indian snacks, coming soon to towns and villages across India.",
     headline: "TESMY: Taste the happiness",
     long: [
       "NRS Manufacturing and Packaging Private Limited is the group's newest company, taking NRS from services into consumer products.",
-      "Its first brand is TESMY: familiar Indian snack favourites, playful crunchy bites, roasted snacks and TESMY Aqua packaged drinking water, made to make everyday snack and refreshment moments happier for families.",
-      "The range of 24 products is coming soon to Tier 2 and Tier 3 cities, villages and semi-urban townships, where good, affordable packaged snacks and water are needed most.",
+      "Its first brand is TESMY: familiar Indian snack favourites, playful crunchy bites, traditional namkeen and roasted tea-time snacks, made to make everyday snack moments happier for families.",
+      "The range of 22 snacks is coming soon to Tier 2 and Tier 3 cities, villages and semi-urban townships, where good, affordable packaged snacks are needed most.",
     ],
     points: [
-      { title: "24 products", body: "Chips, fun snacks, namkeen, tea-time and roasted snacks, plus TESMY Aqua in four sizes." },
+      { title: "22 snacks", body: "Chips, puffs, rings and popcorn; namkeen, dal and peanuts; namak para, makhana and roasted poha." },
       { title: "Made for Bharat", body: "Launching first in Tier 2 & 3 cities, villages and semi-urban townships." },
-      { title: "Desi favourites", body: "Aloo bhujia, Bengali jhal chanachur, mathri, makhana and more." },
+      { title: "Desi favourites", body: "Aloo bhujia, Bengali jhal chanachur, masala peanuts, mathri, makhana and more." },
       { title: "Zindagi Mein Khush Raho", body: "The group's life mantra, in every pack." },
     ],
     brandSlugs: [],
@@ -610,6 +610,8 @@ export type Project = {
   why?: { title: string; body: string }[];
   featured?: boolean;
   comingSoon?: boolean;
+  // Sold out: the page stays, but it is no longer listed as in development.
+  soldOut?: boolean;
   // A one-page project sheet shown whole (not cropped), e.g. a floor-wise plan.
   factSheet?: { src: string; caption: string };
   logo?: { src: string; alt: string };
@@ -713,24 +715,25 @@ export const projects: Project[] = [
     logo: { src: "/images/brand/realtiven-logo.png", alt: "Realtiven, Apna Ghar: NRS Construction" },
     art: "tower",
     location: "Action Area 1C, New Town, Kolkata",
-    status: "Booking open",
-    summary: "Premium 2, 3 and 4 BHK apartments by NRS Construction, two minutes from Axis Mall, New Town. Starting at ₹65 lakh.",
+    status: "Sold out",
+    soldOut: true,
+    summary: "Premium 2, 3 and 4 BHK apartments by NRS Construction, two minutes from Axis Mall, New Town. All apartments are sold out.",
     description: [
       "NRS Pride is a premium residential building by NRS Construction (Realtiven Construction) in New Town, Kolkata: Street No. 244, CA-72, Action Area 1C, two minutes from Axis Mall.",
-      "It offers 2, 3 and 4 BHK apartments built on the group's promise of better homes, one brick at a time. Bookings are open, with prices starting at ₹65 lakh.",
-      "For details and site visits, call +91 74391 25858.",
+      "It offers 2, 3 and 4 BHK apartments built on the group's promise of better homes, one brick at a time. Every apartment has been booked: NRS Pride is sold out. Thank you to all our home buyers.",
+      "For upcoming NRS Construction projects, call +91 74391 25858.",
     ],
     facts: [
       { value: "2–4", label: "BHK apartments" },
-      { value: "₹65L", label: "Starting price" },
+      { value: "100%", label: "Sold" },
       { value: "2 min", label: "From Axis Mall" },
-      { value: "Open", label: "Bookings" },
+      { value: "Sold out", label: "Status" },
     ],
     why: [
       { title: "Prime New Town", body: "Action Area 1C, two minutes from Axis Mall and close to the IT hub." },
       { title: "Built in-house", body: "Designed and built by NRS Construction, the group's own construction arm." },
       { title: "Homes for families", body: "2, 3 and 4 BHK layouts for growing families." },
-      { title: "Booking open", body: "Call +91 74391 25858 to book or visit the site." },
+      { title: "Sold out", body: "Every apartment is booked. Call +91 74391 25858 about upcoming NRS Construction projects." },
     ],
     renders: [],
     posters: true,
@@ -747,6 +750,9 @@ export const projects: Project[] = [
     comingSoon: true,
   },
 ];
+
+// Real projects still in development (not placeholders, not sold out).
+export const inDevelopment = () => projects.filter((p) => !p.comingSoon && !p.soldOut);
 
 export const founder = {
   name: "Mr. Ravinandan Prasad Verma",
@@ -891,7 +897,7 @@ export const options = {
     "₹1 – 5 crore",
     "Above ₹5 crore",
   ],
-  preferredProject: ["NRS Royal Heritage, Tarapith", "NRS Pavilion, New Town", "NRS Pride, New Town", "Any project"],
+  preferredProject: ["NRS Royal Heritage, Tarapith", "NRS Pavilion, New Town", "Any project"],
   sector: ["Hospitality", "Food & Dining", "Real Estate", "Manufacturing", "Leisure", "Other"],
   structure: ["Equity %", "Fixed return / interest", "Partnership", "Open to discuss"],
   timeline: ["Immediately", "Within 3 months", "3 – 6 months", "6 – 12 months", "Just exploring"],
@@ -913,4 +919,5 @@ export const options = {
   ],
   jobArea: ["Hotel operations", "Food & beverage", "Construction & projects", "Corporate", "Other"],
   experience: ["Fresher", "1 – 3 years", "3 – 5 years", "5 – 10 years", "10+ years"],
+  partnerBusinessType: ["Distributor", "Wholesaler", "Retailer", "Local business partner", "Other"],
 } as const;

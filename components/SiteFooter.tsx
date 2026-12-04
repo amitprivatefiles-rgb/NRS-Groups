@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { brands, contact, group, listedBrands, projects } from "@/lib/content";
+import { brands, contact, group, inDevelopment, listedBrands } from "@/lib/content";
 import { Logo } from "./SiteHeader";
 
 export default function SiteFooter() {
@@ -43,9 +43,7 @@ export default function SiteFooter() {
           </ul>
           <h3 className="site-footer__sub">Projects</h3>
           <ul>
-            {projects
-              .filter((p) => !p.comingSoon)
-              .map((p) => (
+            {inDevelopment().map((p) => (
                 <li key={p.slug}>
                   <Link href={`/projects/${p.slug}`}>{p.name}</Link>
                 </li>

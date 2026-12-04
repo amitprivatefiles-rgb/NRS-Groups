@@ -4,13 +4,13 @@ import { Arrow, VerticalIcon } from "@/components/Icons";
 import Photo, { BrandLogo } from "@/components/Photo";
 import Slideshow from "@/components/Slideshow";
 import { JsonLd, organizationLd } from "@/lib/site";
-import { approach, destinations, founder, group, introSlides, listedBrands, numberWord, portfolioStyle, projects, verticals } from "@/lib/content";
+import { approach, destinations, founder, group, introSlides, listedBrands, numberWord, portfolioStyle, inDevelopment, projects, verticals } from "@/lib/content";
 
 export default function Home() {
   const brands = listedBrands();
   const tarapith = projects.find((p) => p.featured)!;
   // Every real project (Tarapith, Pavilion, ...): the pipeline, not placeholder cards.
-  const pipeline = projects.filter((p) => !p.comingSoon);
+  const pipeline = inDevelopment();
 
   return (
     <>

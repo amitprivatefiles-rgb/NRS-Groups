@@ -176,7 +176,7 @@ export function ProjectCard({ project }: { project: Project }) {
     <>
       <div className="project-card__media">
         <Photo src={`/images/projects/${project.slug}/cover.jpg`} alt={project.name} art={project.art} />
-        <span className="badge">{project.status}</span>
+        <span className={project.soldOut ? "badge badge--sold" : "badge"}>{project.status}</span>
       </div>
       <div className="project-card__body">
         <p className="brand-card__loc">{project.location}</p>

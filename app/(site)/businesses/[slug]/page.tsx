@@ -6,7 +6,7 @@ import { Arrow, VerticalIcon } from "@/components/Icons";
 import Photo from "@/components/Photo";
 import PosterWall from "@/components/PosterWall";
 import TesmyShowcase from "@/components/TesmyShowcase";
-import { companies, liveBrands, projects, verticals } from "@/lib/content";
+import { companies, inDevelopment, liveBrands, projects, verticals } from "@/lib/content";
 
 type Params = Promise<{ slug: string }>;
 
@@ -30,7 +30,9 @@ export default async function VerticalPage({ params }: { params: Params }) {
   const brands = liveBrands().filter((b) => v.brandSlugs.includes(b.slug));
   // Hotels for Hospitality; every project (hotels and homes) for Construction.
   const relatedProjects =
-    v.key === "construction" ? projects.filter((p) => !p.comingSoon) : v.key === "hospitality" ? projects.filter((p) => !p.comingSoon && p.slug !== "nrs-pride") : [];
+    v.key === "construction" || v.key === "hospitality" ? inDevelopment() : [];
+  // Sold-out homes stay on the Construction page under their own heading.
+  const soldOut = v.key === "construction" ? projects.filter((p) => p.soldOut) : [];
   const groupCompanies = companies.filter((c) => v.company.includes(c.name.replace(/ \(OPC\)| Private Limited/g, "")));
   const others = verticals.filter((x) => x.slug !== slug);
 
@@ -136,6 +138,18 @@ export default async function VerticalPage({ params }: { params: Params }) {
                 <ProjectCard key={p.slug} project={p} />
               ))}
             </div>
+            {soldOut.length > 0 && (
+              <>
+                <div className="sold-head">
+                  <SectionHead eyebrow="Delivered to buyers" title="Sold out" />
+                </div>
+                <div className="project-grid project-grid--sold">
+                  {soldOut.map((p) => (
+                    <ProjectCard key={p.slug} project={p} />
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         </section>
       )}
