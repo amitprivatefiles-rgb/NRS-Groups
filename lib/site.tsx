@@ -57,7 +57,7 @@ export function brandLd(b: Brand) {
     "@type": type,
     name: b.name,
     url: abs(`/brands/${b.slug}`),
-    image: abs(`/images/brands/${b.slug}/cover.jpg`),
+    image: abs(`/images/brands/${b.slug}/hero.jpg`),
     description: b.summary,
     ...(b.address ? { address: { "@type": "PostalAddress", streetAddress: b.address, addressCountry: "IN" } } : { address: { "@type": "PostalAddress", addressLocality: b.location, addressCountry: "IN" } }),
     ...(b.phone ? { telephone: b.phone } : {}),

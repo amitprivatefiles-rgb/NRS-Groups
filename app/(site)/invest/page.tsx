@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FactRow, PageHero, SectionHead, StatBand } from "@/components/Blocks";
+import { FactRow, PageHero, SectionHead, StatBand, NameTile } from "@/components/Blocks";
 import { Arrow } from "@/components/Icons";
 import LeadForm from "@/components/LeadForm";
 import Photo from "@/components/Photo";
@@ -47,7 +47,7 @@ export default function InvestPage() {
           <div className="opps">
             {live.map((p) => (
               <article key={p.slug} className="opp" data-reveal>
-                <Photo src={`/images/projects/${p.slug}/cover.jpg`} alt={p.name} art={p.art} className="opp__media" />
+                <NameTile name={p.name} place={p.location} className="opp__media" />
                 <div className="opp__body">
                   <span className="badge badge--inline">{p.status}</span>
                   <h3>{p.name}</h3>
