@@ -53,6 +53,16 @@ export default function Home() {
                 <BrandLogo slug={b.slug} name={b.name} balanced />
               </Link>
             ))}
+            {/* Business logos that are not outlet brands: Realtiven (construction) and TESMY (manufacturing). */}
+            {[
+              { href: "/businesses/construction-and-real-estate", src: "/images/brand/realtiven-logo-clear.png", name: "Realtiven", h: 0.735 },
+              { href: "/businesses/manufacturing", src: "/images/tesmy/logo.png", name: "TESMY", h: 0.847 },
+            ].map((l) => (
+              <Link key={l.href} href={l.href} aria-label={l.name}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={l.src} alt={`${l.name} logo`} className="brand-logo brand-logo--balanced" style={{ "--logo-h": l.h } as React.CSSProperties} loading="lazy" />
+              </Link>
+            ))}
           </div>
         </div>
       </section>

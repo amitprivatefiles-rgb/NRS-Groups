@@ -4194,8 +4194,8 @@ a.vertical-row .arrow {
 /* "Home of" logos: equal visual size, evenly spaced */
 .hero__brands {
   justify-content: center;
-  gap: 18px 44px;
-  --logo-area: 92px; /* height of a square logo; others scale to the same area */
+  gap: 18px 30px;
+  --logo-area: 84px; /* height of a square logo; others scale to the same area */
 }
 .hero__brands .brand-logo--balanced {
   height: calc(var(--logo-h) * var(--logo-area));
@@ -4999,4 +4999,8 @@ main > section.section[data-kolkata="7"] { --kolkata: url("/images/kolkata/7.jpg
   .bc-solutions {
     grid-template-columns: 1fr;
   }
+}
+/* Brands without a logo file render an empty link: don't let it take up a gap */
+.hero__brands a:empty {
+  display: none;
 }
