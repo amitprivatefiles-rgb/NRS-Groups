@@ -37,9 +37,9 @@ export function Field({
   );
 }
 
-export function Select({ name, items, required, placeholder = "Select" }: { name: string; items: readonly string[]; required?: boolean; placeholder?: string }) {
+export function Select({ name, items, required, placeholder = "Select", defaultValue = "" }: { name: string; items: readonly string[]; required?: boolean; placeholder?: string; defaultValue?: string }) {
   return (
-    <select id={`f-${name}`} name={name} required={required} defaultValue="">
+    <select id={`f-${name}`} name={name} required={required} defaultValue={defaultValue}>
       <option value="" disabled={required}>
         {placeholder}
       </option>

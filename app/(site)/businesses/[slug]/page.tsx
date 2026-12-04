@@ -6,6 +6,8 @@ import { Arrow, VerticalIcon } from "@/components/Icons";
 import Photo from "@/components/Photo";
 import PosterWall from "@/components/PosterWall";
 import TesmyShowcase from "@/components/TesmyShowcase";
+import BusinessCentreShowcase from "@/components/BusinessCentreShowcase";
+import { businessCentre } from "@/lib/businessCentre";
 import { companies, inDevelopment, liveBrands, projects, verticals } from "@/lib/content";
 
 type Params = Promise<{ slug: string }>;
@@ -19,6 +21,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const v = verticals.find((x) => x.slug === slug);
+  if (v?.key === "business") return { title: { absolute: businessCentre.seoTitle }, description: businessCentre.seoDescription, openGraph: { title: businessCentre.seoTitle, description: businessCentre.seoDescription, images: [{ url: v.image }] } };
   return v ? { title: v.title, description: v.body, openGraph: { title: `${v.title} | NRS Group`, description: v.body, images: [{ url: v.image }] } } : {};
 }
 
@@ -83,6 +86,8 @@ export default async function VerticalPage({ params }: { params: Params }) {
           </figure>
         </div>
       </section>
+
+      {v.key === "business" && <BusinessCentreShowcase />}
 
       {v.key === "manufacturing" && (
         <section className="section section--alt" id="tesmy">
