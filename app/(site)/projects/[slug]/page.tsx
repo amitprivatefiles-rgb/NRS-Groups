@@ -230,7 +230,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      {project.posters && <PosterWall />}
+      {project.posters && <PosterWall from={1} to={10} />}
 
       <CtaBand />
     </>

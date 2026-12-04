@@ -5115,3 +5115,7 @@ main > section.section[data-kolkata="7"] { --kolkata: url("/images/kolkata/7.jpg
     border-top: 1px solid rgba(255, 255, 255, 0.15);
   }
 }
+
+/* Company names, one per line */
+.co-lines > span{display:block}
+.brand-group__logos--stack{flex-direction:column;align-items:flex-start;gap:14px}

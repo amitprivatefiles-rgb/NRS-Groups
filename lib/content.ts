@@ -394,7 +394,7 @@ export const brands: Brand[] = [
     ],
     hours: "12 PM – 12 AM, daily",
     url: "https://bistrobars.com",
-    gallery: ["Cocktails at the bar", "The kitchen team", "Seekh kebabs", "Signature plates"],
+    gallery: ["Seekh kebabs", "Signature plates"],
     photoNote: "Photographed at Bistro Y, Sector V.",
     confirmed: true,
   },
@@ -430,7 +430,7 @@ export const brands: Brand[] = [
     phone: "+91 70444 70888",
     hours: "12 noon – 11 PM, daily",
     url: "https://hakkaland.vercel.app",
-    gallery: ["The dining room", "Sizzlers", "The bar", "Chinese & Thai"],
+    gallery: ["The dining room", "Sizzlers", "Chinese & Thai"],
     confirmed: true,
   },
   {
@@ -453,7 +453,7 @@ export const brands: Brand[] = [
     highlights: ["Breakfast, lunch & dinner buffets", "Odia classics", "Bengali seafood", "Pan-Indian plates"],
     sections: [],
     phone: "+91 70444 70888",
-    gallery: ["The dining hall", "The buffet", "Buffet service", "Our chefs"],
+    gallery: ["The buffet", "Buffet service", "Our chefs"],
     confirmed: true,
   },
   {

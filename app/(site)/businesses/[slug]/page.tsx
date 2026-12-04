@@ -190,7 +190,7 @@ export default async function VerticalPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      {v.key === "construction" && <PosterWall />}
+      {v.key === "construction" && <PosterWall from={11} to={19} title="NRS Construction on Facebook" />}
 
       <CtaBand />
     </>
