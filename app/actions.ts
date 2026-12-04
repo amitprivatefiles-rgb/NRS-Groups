@@ -53,6 +53,7 @@ export async function submitLead(_prev: SubmitState, form: FormData): Promise<Su
       partner: "Thank you! We will get back to you shortly.",
       feedback: "Thank you for writing to us. The team has received your message and will look into it.",
       job: "Thank you for applying! Our HR team will review your CV and contact you if there is a suitable role.",
+      distributor: "Thank you for your interest in TESMY! Our team will contact you about distribution in your area.",
     }[result.lead.kind],
   };
 }

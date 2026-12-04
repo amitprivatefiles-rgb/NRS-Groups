@@ -80,6 +80,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Search
         <a href={filterHref({ kind: "job" })} className={kind === "job" ? "active" : ""}>
           Job applications
         </a>
+        <a href={filterHref({ kind: "distributor" })} className={kind === "distributor" ? "active" : ""}>
+          TESMY distributors
+        </a>
       </nav>
 
       {leads.length === 0 ? (

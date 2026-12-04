@@ -9,7 +9,7 @@ export default function PosterWall({ title = "NRS Pride on Facebook" }: { title?
     <section className="section section--alt">
       <div className="container">
         <div className="section-head-row">
-          <SectionHead eyebrow="From our Facebook page" title={title} intro="Latest NRS Pride and NRS Construction updates: flats, prices and booking news." />
+          <SectionHead eyebrow="From our Facebook page" title={title} intro="NRS Pride and NRS Construction updates from our Facebook page. NRS Pride is now sold out." />
           <a href={FB} target="_blank" rel="noopener noreferrer" className="btn btn--outline">
             Follow NRS Construction
           </a>

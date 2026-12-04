@@ -26,7 +26,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const { slug } = await params;
   const project = detailProjects().find((p) => p.slug === slug);
   if (!project) notFound();
-  const others = projects.filter((p) => p.slug !== slug);
+  const others = projects.filter((p) => p.slug !== slug && !p.soldOut);
   const base = `/images/projects/${project.slug}`;
 
   return (
@@ -44,9 +44,15 @@ export default async function ProjectPage({ params }: { params: Params }) {
         tall
       >
         <div className="btn-row">
-          <Link href="/invest#invest" className="btn btn--gold">
-            Register investor interest
-          </Link>
+          {project.soldOut ? (
+            <Link href="/businesses/construction-and-real-estate" className="btn btn--gold">
+              See NRS Construction
+            </Link>
+          ) : (
+            <Link href="/invest#invest" className="btn btn--gold">
+              Register investor interest
+            </Link>
+          )}
         </div>
       </PageHero>
 
@@ -87,15 +93,26 @@ export default async function ProjectPage({ params }: { params: Params }) {
           </div>
 
           <aside className="detail__aside">
-            <div className="info-card info-card--dark">
-              <h2 className="h4">Invest in {project.name}</h2>
-              <p>
-                We are inviting individual and corporate investors to partner on this project. Our team shares the full project details and terms in person.
-              </p>
-              <Link href="/invest#invest" className="btn btn--gold btn--block">
-                Register your interest
-              </Link>
-            </div>
+            {project.soldOut ? (
+              <div className="info-card info-card--dark">
+                <p className="sold-stamp">Sold out</p>
+                <h2 className="h4">Every apartment is booked</h2>
+                <p>Thank you to all our home buyers. Call us to hear first about upcoming NRS Construction projects.</p>
+                <a href="tel:+917439125858" className="btn btn--gold btn--block">
+                  Call +91 74391 25858
+                </a>
+              </div>
+            ) : (
+              <div className="info-card info-card--dark">
+                <h2 className="h4">Invest in {project.name}</h2>
+                <p>
+                  We are inviting individual and corporate investors to partner on this project. Our team shares the full project details and terms in person.
+                </p>
+                <Link href="/invest#invest" className="btn btn--gold btn--block">
+                  Register your interest
+                </Link>
+              </div>
+            )}
             <div className="info-card">
               <h2 className="h4">At a glance</h2>
               <dl>
@@ -120,7 +137,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       {project.why && (
         <section className="section section--alt">
           <div className="container">
-            <SectionHead eyebrow="Investment rationale" title={`Why ${project.location.split(",")[0]}`} center />
+            <SectionHead eyebrow={project.soldOut ? "Why buyers chose it" : "Investment rationale"} title={`Why ${project.location.split(",")[0]}`} center />
             <div className="values-grid">
               {project.why.map((w, i) => (
                 <article key={w.title} className="value-card" data-reveal>
@@ -164,6 +181,8 @@ export default async function ProjectPage({ params }: { params: Params }) {
         </section>
       )}
 
+      {!project.soldOut && (
+      <>
       <section className="section section--dark section--pattern">
         <div className="container">
           <SectionHead eyebrow="Investing" title="How to take part" light center />
@@ -197,6 +216,8 @@ export default async function ProjectPage({ params }: { params: Params }) {
           </div>
         </div>
       </section>
+      </>
+      )}
 
       <section className="section section--alt">
         <div className="container">

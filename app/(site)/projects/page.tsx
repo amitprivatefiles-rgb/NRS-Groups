@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   const featured = projects.find((p) => p.featured)!;
-  const rest = projects.filter((p) => !p.featured);
+  const rest = projects.filter((p) => !p.featured && !p.soldOut);
 
   return (
     <>

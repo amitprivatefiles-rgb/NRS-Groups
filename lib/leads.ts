@@ -2,7 +2,7 @@ import { options } from "./content";
 
 export const LEAD_STATUSES = ["new", "contacted", "meeting", "closed"] as const;
 export type LeadStatus = (typeof LEAD_STATUSES)[number];
-export const LEAD_KINDS = ["investor", "creator", "partner", "feedback", "job"] as const;
+export const LEAD_KINDS = ["investor", "creator", "partner", "feedback", "job", "distributor"] as const;
 export type LeadKind = (typeof LEAD_KINDS)[number];
 
 export type Lead = {
@@ -83,8 +83,18 @@ export const jobFields: Record<string, FieldSpec> = {
   message: { label: "Cover note", max: 2000 },
 };
 
+// TESMY distribution-partner enquiries (Manufacturing page).
+export const distributorFields: Record<string, FieldSpec> = {
+  businessName: { label: "Business name", required: true, max: 140 },
+  state: { label: "State", required: true, max: 60 },
+  district: { label: "District", required: true, max: 60 },
+  pin: { label: "PIN code", required: true, max: 6 },
+  businessType: { label: "Business type", required: true, oneOf: options.partnerBusinessType },
+  message: { label: "Message", max: 2000 },
+};
+
 const fieldsFor = (kind: LeadKind) =>
-  ({ investor: investorFields, creator: creatorFields, partner: partnerFields, feedback: feedbackFields, job: jobFields })[kind];
+  ({ investor: investorFields, creator: creatorFields, partner: partnerFields, feedback: feedbackFields, job: jobFields, distributor: distributorFields })[kind];
 
 export function fieldLabel(kind: LeadKind, key: string) {
   if (key === "source") return "Source";
@@ -92,7 +102,7 @@ export function fieldLabel(kind: LeadKind, key: string) {
 }
 
 export function kindLabel(kind: LeadKind) {
-  return { investor: "Investor", creator: "Creator (idea)", partner: "Partner / general", feedback: "Suggestion / complaint", job: "Job application" }[kind];
+  return { investor: "Investor", creator: "Creator (idea)", partner: "Partner / general", feedback: "Suggestion / complaint", job: "Job application", distributor: "TESMY distribution enquiry" }[kind];
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -145,6 +155,7 @@ export function validateLead(form: FormData): ValidationResult {
     if (values.length) details[key] = values.join(", ");
   }
 
+  if (details.pin && !/^\d{6}$/.test(details.pin)) errors.pin = "Please enter a 6-digit PIN code.";
   if (details.deckLink && !/^https?:\/\//i.test(details.deckLink)) {
     errors.deckLink = "Deck link must start with http:// or https://";
   }

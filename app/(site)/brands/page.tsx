@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BrandShowcase, CtaBand, PageHero, QuoteBand, SectionHead, StatBand } from "@/components/Blocks";
 import { Arrow } from "@/components/Icons";
 import { BrandLogo } from "@/components/Photo";
-import { group, listedBrands, projects } from "@/lib/content";
+import { group, inDevelopment, listedBrands } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Our Brands",
@@ -102,9 +102,7 @@ export default function BrandsPage() {
             </p>
           </div>
           <ul className="coming__list">
-            {projects
-              .filter((p) => !p.comingSoon)
-              .map((p) => (
+            {inDevelopment().map((p) => (
                 <li key={p.slug}>
                   <Link href={`/projects/${p.slug}`}>
                     <strong>{p.name}</strong>

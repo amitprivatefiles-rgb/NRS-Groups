@@ -5,13 +5,18 @@ import { submitLead, type SubmitState } from "@/app/actions";
 import { options } from "@/lib/content";
 import { Field, Select } from "./LeadForm";
 
-type Kind = "feedback" | "job";
+type Kind = "feedback" | "job" | "distributor";
 
 const copy: Record<Kind, { intro: string; button: string; again: string }> = {
   feedback: {
     intro: "Tell us what we did well, what we can do better, or anything that went wrong. It goes straight to the NRS management team.",
     button: "Send message",
     again: "Send another message",
+  },
+  distributor: {
+    intro: "Become a TESMY distribution partner. Tell us about your business and area, and our team will get in touch.",
+    button: "Become a distribution partner",
+    again: "Send another enquiry",
   },
   job: {
     intro: "Apply for a role in our hotels, restaurants, construction projects or corporate office. Attach your CV (PDF or Word, up to 5 MB).",
@@ -71,11 +76,32 @@ function Inner({ kind, onAgain }: { kind: Kind; onAgain: () => void }) {
         <Field label="Email" name="email" required error={e.email}>
           <input id="f-email" name="email" type="email" required autoComplete="email" />
         </Field>
-        <Field label="Phone" name="phone" required={kind === "job"} error={e.phone}>
-          <input id="f-phone" name="phone" type="tel" required={kind === "job"} autoComplete="tel" placeholder="+91" />
+        <Field label={kind === "distributor" ? "Mobile" : "Phone"} name="phone" required={kind !== "feedback"} error={e.phone}>
+          <input id="f-phone" name="phone" type="tel" required={kind !== "feedback"} autoComplete="tel" placeholder="+91" />
         </Field>
 
-        {kind === "feedback" ? (
+        {kind === "distributor" ? (
+          <>
+            <Field label="Business name" name="businessName" required error={e.businessName}>
+              <input id="f-businessName" name="businessName" required maxLength={140} autoComplete="organization" />
+            </Field>
+            <Field label="Business type" name="businessType" required error={e.businessType}>
+              <Select name="businessType" items={options.partnerBusinessType} required />
+            </Field>
+            <Field label="State" name="state" required error={e.state}>
+              <input id="f-state" name="state" required maxLength={60} autoComplete="address-level1" />
+            </Field>
+            <Field label="District" name="district" required error={e.district}>
+              <input id="f-district" name="district" required maxLength={60} />
+            </Field>
+            <Field label="PIN code" name="pin" required error={e.pin}>
+              <input id="f-pin" name="pin" required inputMode="numeric" pattern="[0-9]{6}" maxLength={6} autoComplete="postal-code" />
+            </Field>
+            <Field label="Message" name="message" wide error={e.message}>
+              <textarea id="f-message" name="message" rows={3} maxLength={2000} />
+            </Field>
+          </>
+        ) : kind === "feedback" ? (
           <>
             <Field label="Type" name="feedbackType" required error={e.feedbackType}>
               <Select name="feedbackType" items={options.feedbackType} required />

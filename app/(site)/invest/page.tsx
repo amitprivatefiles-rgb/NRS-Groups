@@ -4,7 +4,7 @@ import { FactRow, PageHero, SectionHead, StatBand } from "@/components/Blocks";
 import { Arrow } from "@/components/Icons";
 import LeadForm from "@/components/LeadForm";
 import Photo from "@/components/Photo";
-import { contact, investFaq, investReasons, investSteps, projects, structures } from "@/lib/content";
+import { contact, investFaq, investReasons, investSteps, inDevelopment, structures } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Invest with Us",
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function InvestPage() {
-  const live = projects.filter((p) => !p.comingSoon);
+  const live = inDevelopment();
   return (
     <>
       <PageHero

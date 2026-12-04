@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { brandPlace, brands, contact, group, projects, verticals } from "@/lib/content";
+import { brandPlace, brands, contact, group, inDevelopment, verticals } from "@/lib/content";
 
 type MenuItem = { href: string; label: string; note?: string };
 type Menu = { href: string; label: string; items?: MenuItem[]; intro?: string };
@@ -42,7 +42,7 @@ const menus: Menu[] = [
     label: "Projects",
     intro: "What we are building next.",
     items: [
-      ...projects.filter((p) => !p.comingSoon).map((p) => ({ href: `/projects/${p.slug}`, label: p.name, note: p.status })),
+      ...inDevelopment().map((p) => ({ href: `/projects/${p.slug}`, label: p.name, note: p.status })),
       { href: "/upcoming-plan", label: "Upcoming Plan", note: "The road ahead" },
     ],
   },
