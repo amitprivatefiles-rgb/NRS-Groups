@@ -71,7 +71,7 @@ const BUSINESS_LOGOS: { paths: string[]; src: string; alt: string; w?: number; p
   { paths: ["/businesses/construction-and-real-estate", "/projects/nrs-pride"], src: "/images/brand/realtiven-logo-clear.png", alt: "Realtiven, Apna Ghar", hang: true, w: 250 },
   { paths: ["/businesses/manufacturing"], src: "/images/tesmy/logo.png", alt: "TESMY, Taste the happiness", hang: true, w: 175 },
   { paths: ["/brands/bistro-y"], src: "/images/brands/bistro-y/logo.png", alt: "Bistro Y", hang: true, w: 140 },
-  { paths: ["/brands/hakkaland"], src: "/images/brands/hakkaland/logo.png", alt: "HakkaLand", hang: true, w: 260 },
+  { paths: ["/brands/hakkaland"], src: "/images/brands/hakkaland/logo.png", alt: "HakkaLand", hang: true, w: 360 },
   { paths: ["/brands/nrs-royal-palace"], src: "/images/brands/nrs-royal-palace/logo.png", alt: "NRS Royal Palace" },
 ];
 
