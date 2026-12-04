@@ -5119,3 +5119,32 @@ main > section.section[data-kolkata="7"] { --kolkata: url("/images/kolkata/7.jpg
 /* Company names, one per line */
 .co-lines > span{display:block}
 .brand-group__logos--stack{flex-direction:column;align-items:flex-start;gap:14px}
+
+/* Cover that shows the whole 16:9 image, uncropped (Projects, Contact, Founder) */
+.page-hero--fit {
+  padding: 0;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+}
+.page-hero--fit .page-hero__inner {
+  width: 100%;
+  padding-block: 40px;
+}
+@media (max-width: 900px) {
+  .page-hero--fit {
+    aspect-ratio: auto;
+    display: block;
+    padding: 0 0 48px;
+  }
+  .page-hero--fit .page-hero__bg {
+    position: relative !important;
+    inset: auto;
+    display: block;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 28px;
+  }
+  .page-hero--fit .page-hero__bg::after {
+    display: none;
+  }
+}
