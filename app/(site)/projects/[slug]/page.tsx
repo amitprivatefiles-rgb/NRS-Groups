@@ -19,7 +19,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const project = detailProjects().find((p) => p.slug === slug);
-  return project ? { title: project.name, description: project.summary, openGraph: { title: project.name, description: project.summary, images: [{ url: `/images/projects/${project.slug}/hero.jpg` }] } } : {};
+  return project ? { title: project.name, description: project.summary, openGraph: { title: project.name, description: project.summary, images: [{ url: `/images/projects/${project.slug}/cover.jpg` }] } } : {};
 }
 
 export default async function ProjectPage({ params }: { params: Params }) {
@@ -72,6 +72,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 {p}
               </p>
             ))}
+            <Photo src={`${base}/cover.jpg`} alt={project.name} art={project.art} className="art--banner detail__photo" />
 
             {project.milestones && (
               <div className="detail__section">
@@ -223,13 +224,13 @@ export default async function ProjectPage({ params }: { params: Params }) {
           <SectionHead eyebrow="Pipeline" title="Other projects" />
           <div className="project-grid">
             {others.map((p) => (
-              <ProjectCard key={p.slug} project={p} tile />
+              <ProjectCard key={p.slug} project={p} />
             ))}
           </div>
         </div>
       </section>
 
-      {project.posters && <PosterWall from={1} to={10} />}
+      {project.posters && <PosterWall />}
 
       <CtaBand />
     </>

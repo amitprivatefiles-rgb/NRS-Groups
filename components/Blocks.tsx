@@ -4,12 +4,7 @@ import type { ArtKind, Brand, Project } from "@/lib/content";
 import { brandPlace, companies, stats } from "@/lib/content";
 import { Arrow, External } from "./Icons";
 import { Counter } from "./Motion";
-import Photo, { BrandLogo, hasBrandLogo } from "./Photo";
-
-// Attribution for cover photos used under Creative Commons licences.
-const PHOTO_CREDITS: Record<string, string> = {
-  "/images/brands/nrs-royal-palace/hero.jpg": "Puri beach · Photo: Kritzolina, Wikimedia Commons, CC BY-SA 4.0",
-};
+import Photo from "./Photo";
 
 export function PageHero({
   eyebrow,
@@ -48,7 +43,6 @@ export function PageHero({
         {intro && <p className="lead">{intro}</p>}
         {children}
       </div>
-      {image && PHOTO_CREDITS[image] && <small className="page-hero__credit">{PHOTO_CREDITS[image]}</small>}
     </section>
   );
 }
@@ -105,18 +99,6 @@ export function StatBand({ dark }: { dark?: boolean }) {
   );
 }
 
-// Company names joined with " · " in content, shown one per line.
-export function CompanyLines({ company, className, as = "p" }: { company: string; className?: string; as?: "p" | "span" }) {
-  const Tag = as;
-  return (
-    <Tag className={`co-lines${className ? ` ${className}` : ""}`}>
-      {company.split(" · ").map((c) => (
-        <span key={c}>{c}</span>
-      ))}
-    </Tag>
-  );
-}
-
 export function Marquee() {
   const names = [...companies.map((c) => c.name), "NRS Royal Palace", "Bistro Y", "HakkaLand"];
   return (
@@ -133,30 +115,11 @@ export function Marquee() {
   );
 }
 
-// Photo-free media panel (logo or name on navy) used wherever the brand's or
-// project's own photo already appears on another page, so no photo repeats.
-export function NameTile({ name, place, slug, className = "" }: { name: string; place?: string; slug?: string; className?: string }) {
-  return (
-    <div className={`name-tile ${className}`}>
-      {slug && hasBrandLogo(slug) ? (
-        <BrandLogo slug={slug} name={name} className="name-tile__logo" />
-      ) : (
-        <>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/brand/nrs-emblem.png" alt="" className="name-tile__emblem" width={600} height={292} />
-          <span className="name-tile__name">{name}</span>
-        </>
-      )}
-      {place && <span className="name-tile__place">{place}</span>}
-    </div>
-  );
-}
-
-export function BrandCard({ brand, tile }: { brand: Brand; tile?: boolean }) {
+export function BrandCard({ brand }: { brand: Brand }) {
   return (
     <article className="brand-card" data-reveal>
       <Link href={`/brands/${brand.slug}`} className="brand-card__media">
-        {tile ? <NameTile name={brand.name} slug={brand.slug} /> : <Photo src={`/images/brands/${brand.slug}/cover.jpg`} alt={brand.name} art={brand.art} />}
+        <Photo src={`/images/brands/${brand.slug}/cover.jpg`} alt={brand.name} art={brand.art} />
         <span className="brand-card__vertical">{brand.vertical}</span>
       </Link>
       <div className="brand-card__body">
@@ -174,11 +137,11 @@ export function BrandCard({ brand, tile }: { brand: Brand; tile?: boolean }) {
 }
 
 // Large alternating image/text panel used to present each brand.
-export function BrandShowcase({ brand, flip, index, tile }: { brand: Brand; flip?: boolean; index?: number; tile?: boolean }) {
+export function BrandShowcase({ brand, flip, index }: { brand: Brand; flip?: boolean; index?: number }) {
   return (
     <article className={`showcase${flip ? " showcase--flip" : ""}`}>
       <div className="showcase__media" data-reveal>
-        {tile ? <NameTile name={brand.name} place={brandPlace(brand)} slug={brand.slug} /> : <Photo src={`/images/brands/${brand.slug}/cover.jpg`} alt={brand.name} art={brand.art} />}
+        <Photo src={`/images/brands/${brand.slug}/cover.jpg`} alt={brand.name} art={brand.art} />
         {index !== undefined && <span className="showcase__index">0{index + 1}</span>}
       </div>
       <div className="showcase__body" data-reveal>
@@ -208,11 +171,11 @@ export function BrandShowcase({ brand, flip, index, tile }: { brand: Brand; flip
   );
 }
 
-export function ProjectCard({ project, tile }: { project: Project; tile?: boolean }) {
+export function ProjectCard({ project }: { project: Project }) {
   const body = (
     <>
       <div className="project-card__media">
-        {tile ? <NameTile name={project.name} /> : <Photo src={`/images/projects/${project.slug}/cover.jpg`} alt={project.name} art={project.art} />}
+        <Photo src={`/images/projects/${project.slug}/cover.jpg`} alt={project.name} art={project.art} />
         <span className={project.soldOut ? "badge badge--sold" : "badge"}>{project.status}</span>
       </div>
       <div className="project-card__body">
@@ -323,14 +286,14 @@ export function Portfolio({ brands, style }: { brands: Brand[]; style: "cards" |
             {style === "cards" ? (
               <div className="brand-grid portfolio__cards" style={{ "--cols": Math.min(list.length, 4) } as React.CSSProperties}>
                 {list.map((b) => (
-                  <BrandCard key={b.slug} brand={b} tile />
+                  <BrandCard key={b.slug} brand={b} />
                 ))}
               </div>
             ) : (
               <div className="showcases">
                 {list.map((b) => {
                   const i = n++;
-                  return <BrandShowcase key={b.slug} brand={b} flip={i % 2 === 1} index={i} tile />;
+                  return <BrandShowcase key={b.slug} brand={b} flip={i % 2 === 1} index={i} />;
                 })}
               </div>
             )}
