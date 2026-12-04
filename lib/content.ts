@@ -127,6 +127,8 @@ export type Vertical = {
   brandSlugs: string[];
   art: ArtKind;
   image: string;
+  // Brand logo shown on a white plate in the page banner.
+  logo?: { src: string; alt: string };
 };
 
 export const verticals: Vertical[] = [
@@ -197,6 +199,7 @@ export const verticals: Vertical[] = [
     brandSlugs: [],
     art: "tower",
     image: "/images/verticals/construction.jpg",
+    logo: { src: "/images/brand/realtiven-logo.png", alt: "Realtiven, Apna Ghar: NRS Construction" },
   },
   {
     key: "manufacturing",
@@ -603,6 +606,8 @@ export type Project = {
   comingSoon?: boolean;
   // A one-page project sheet shown whole (not cropped), e.g. a floor-wise plan.
   factSheet?: { src: string; caption: string };
+  logo?: { src: string; alt: string };
+  posters?: boolean;
   // Design renders shown as a "Design preview" gallery (captions for gallery/1.jpg, 2.jpg, ...).
   renders?: string[];
 };
@@ -699,6 +704,7 @@ export const projects: Project[] = [
   {
     slug: "nrs-pride",
     name: "NRS Pride, New Town",
+    logo: { src: "/images/brand/realtiven-logo.png", alt: "Realtiven, Apna Ghar: NRS Construction" },
     art: "tower",
     location: "Action Area 1C, New Town, Kolkata",
     status: "Booking open",
@@ -721,10 +727,7 @@ export const projects: Project[] = [
       { title: "Booking open", body: "Call +91 74391 25858 to book or visit the site." },
     ],
     renders: [],
-    factSheet: {
-      src: "/images/projects/nrs-pride/factsheet.jpg",
-      caption: "NRS Pride, New Town: Street No. 244, CA-72, Action Area 1C, near Axis Mall. Booking open for 2, 3 and 4 BHK. Call +91 74391 25858.",
-    },
+    posters: true,
   },
   {
     slug: "coming-soon-2",

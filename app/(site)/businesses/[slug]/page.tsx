@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { BrandShowcase, CtaBand, PageHero, ProjectCard, SectionHead } from "@/components/Blocks";
 import { Arrow, VerticalIcon } from "@/components/Icons";
 import Photo from "@/components/Photo";
+import PosterWall from "@/components/PosterWall";
 import TesmyShowcase from "@/components/TesmyShowcase";
 import { companies, liveBrands, projects, verticals } from "@/lib/content";
 
@@ -46,7 +47,12 @@ export default async function VerticalPage({ params }: { params: Params }) {
         image={v.image}
         art={v.art}
         tall
-      />
+      >
+        {v.logo && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={v.logo.src} alt={v.logo.alt} className="hero-logo-plate" width={982} height={541} />
+        )}
+      </PageHero>
 
       <section className="section">
         <div className="container intro">
@@ -148,6 +154,8 @@ export default async function VerticalPage({ params }: { params: Params }) {
           </div>
         </div>
       </section>
+
+      {v.key === "construction" && <PosterWall />}
 
       <CtaBand />
     </>

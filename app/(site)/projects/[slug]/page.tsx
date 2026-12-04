@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand, FactRow, Gallery, PageHero, ProjectCard, SectionHead } from "@/components/Blocks";
 import Photo from "@/components/Photo";
+import PosterWall from "@/components/PosterWall";
 import { investFaq, investSteps, projects } from "@/lib/content";
 
 type Params = Promise<{ slug: string }>;
@@ -42,6 +43,10 @@ export default async function ProjectPage({ params }: { params: Params }) {
         art={project.art}
         tall
       >
+        {project.logo && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={project.logo.src} alt={project.logo.alt} className="hero-logo-plate" width={982} height={541} />
+        )}
         <div className="btn-row">
           <Link href="/invest#invest" className="btn btn--gold">
             Register investor interest
@@ -207,6 +212,8 @@ export default async function ProjectPage({ params }: { params: Params }) {
           </div>
         </div>
       </section>
+
+      {project.posters && <PosterWall />}
 
       <CtaBand />
     </>

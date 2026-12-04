@@ -1,0 +1,30 @@
+import { SectionHead } from "./Blocks";
+
+const FB = "https://www.facebook.com/NRSConstructionKol/";
+const COUNT = 20; // public/images/construction/facebook/01.jpg … 20.jpg
+
+// NRS Pride / NRS Construction posts from the NRS Construction Facebook page (no festival posts).
+export default function PosterWall({ title = "NRS Pride on Facebook" }: { title?: string }) {
+  return (
+    <section className="section section--alt">
+      <div className="container">
+        <div className="section-head-row">
+          <SectionHead eyebrow="From our Facebook page" title={title} intro="Latest NRS Pride and NRS Construction updates: flats, prices and booking news." />
+          <a href={FB} target="_blank" rel="noopener noreferrer" className="btn btn--outline">
+            Follow NRS Construction
+          </a>
+        </div>
+        <ul className="poster-wall">
+          {Array.from({ length: COUNT }, (_, i) => String(i + 1).padStart(2, "0")).map((n) => (
+            <li key={n}>
+              <a href={FB} target="_blank" rel="noopener noreferrer">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/images/construction/facebook/${n}.jpg`} alt="NRS Pride, New Town: post from the NRS Construction Facebook page" loading="lazy" width={206} height={206} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
