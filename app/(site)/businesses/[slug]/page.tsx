@@ -80,7 +80,7 @@ export default async function VerticalPage({ params }: { params: Params }) {
             <Photo src={v.image.replace(".jpg", "-2.jpg")} alt={v.photoCaption ? `${v.photoCaption.title}, ${v.photoCaption.text}` : v.title} art={v.art} className="tall-photo" />
             {v.photoCaption && (
               <figcaption>
-                <strong>{v.photoCaption.href ? <Link href={v.photoCaption.href}>{v.photoCaption.title}</Link> : v.photoCaption.title}</strong>
+                <strong>{v.photoCaption.href ? <Link href={v.photoCaption.href}>{v.photoCaption.title}</Link> : v.photoCaption.title}{v.photoCaption.tag && <> · <mark className="cap-tag">{v.photoCaption.tag}</mark></>}</strong>
                 <span>{v.photoCaption.text}</span>
               </figcaption>
             )}

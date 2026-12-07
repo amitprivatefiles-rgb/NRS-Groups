@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CtaBand, PageHero, ProjectCard, SectionHead } from "@/components/Blocks";
 import { Arrow } from "@/components/Icons";
 import { approach, destinations, investReasons, projects } from "@/lib/content";
+import { statusKind } from "@/lib/status";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -35,7 +36,7 @@ export default function ProjectsPage() {
                 <strong>{d.name}</strong>
                 <span>{d.region}</span>
                 <span>{d.role}</span>
-                <span className={`status status--${d.status === "Operating" ? "live" : "soon"}`}>{d.status}</span>
+                <span className={`status status--${statusKind(d.status)}`}>{d.status}</span>
               </div>
             ))}
           </div>

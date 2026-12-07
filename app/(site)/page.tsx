@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { CtaBand, FactRow, Marquee, Portfolio, ProjectCard, QuoteBand, SectionHead, StatBand } from "@/components/Blocks";
+import { CompanyLines, CtaBand, FactRow, Marquee, Portfolio, ProjectCard, QuoteBand, SectionHead, StatBand } from "@/components/Blocks";
 import { Arrow, VerticalIcon } from "@/components/Icons";
 import Photo, { BrandLogo } from "@/components/Photo";
 import Slideshow from "@/components/Slideshow";
 import { JsonLd, organizationLd } from "@/lib/site";
 import { approach, destinations, founder, group, introSlides, listedBrands, numberWord, portfolioStyle, inDevelopment, projects, verticals } from "@/lib/content";
+import { statusKind } from "@/lib/status";
 
 export default function Home() {
   const brands = listedBrands();
@@ -118,7 +119,7 @@ export default function Home() {
                 <VerticalIcon kind={v.key} />
                 <h3>{v.title}</h3>
                 <p>{v.body}</p>
-                <p className="vertical-card__co">{v.company}</p>
+                <CompanyLines company={v.company} className="vertical-card__co" />
                 <span className="text-link">
                   Learn more <Arrow />
                 </span>
@@ -188,7 +189,7 @@ export default function Home() {
                   <p className="muted">{d.region}</p>
                 </div>
                 <p>{d.role}</p>
-                <span className={`status status--${d.status === "Operating" ? "live" : "soon"}`}>{d.status}</span>
+                <span className={`status status--${statusKind(d.status)}`}>{d.status}</span>
               </li>
             ))}
           </ul>

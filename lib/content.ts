@@ -130,7 +130,7 @@ export type Vertical = {
   // Brand logo shown on a white plate in the page banner.
   logo?: { src: string; alt: string };
   // Caption under the Overview photo (e.g. which project it shows).
-  photoCaption?: { title: string; text: string; href?: string };
+  photoCaption?: { title: string; tag?: string; text: string; href?: string };
 };
 
 export const verticals: Vertical[] = [
@@ -203,7 +203,8 @@ export const verticals: Vertical[] = [
     image: "/images/verticals/construction.jpg",
     logo: { src: "/images/brand/realtiven-logo.png", alt: "Realtiven, Apna Ghar: NRS Construction" },
     photoCaption: {
-      title: "NRS Pride · Sold out",
+      title: "NRS Pride",
+      tag: "Sold out",
       text: "Street No. 244, CA-72, Action Area 1C, New Town, Kolkata · 2 minutes from Axis Mall",
       href: "/projects/nrs-pride",
     },
@@ -279,11 +280,12 @@ export const verticals: Vertical[] = [
   },
 ];
 
-export const companies = [
+// gstin: add each company's GSTIN here and it appears in the footer slider.
+export const companies: { name: string; year: string; sector: string; gstin?: string }[] = [
   { name: "Bistro-Y Foods Private Limited", year: "2013", sector: "Food & dining · Bistro Y" },
   { name: "NRS Business Centre Private Limited", year: "2014", sector: "Business services" },
   { name: "Realtiven Construction Private Limited", year: "2019", sector: "Construction" },
-  { name: "NRS Hospitality Private Limited", year: "2020", sector: "Hotels & hospitality" },
+  { name: "NRS Hospitality Private Limited", year: "2020", sector: "Hotels & hospitality", gstin: "21AAHCN2872F1ZQ" },
   { name: "Buono Gusto Foods Private Limited", year: "2020", sector: "Food & dining · brand: HakkaLand" },
   { name: "NRS Dream Entertainment Private Limited", year: "2022", sector: "Entertainment · Sin City" },
   { name: "Verma Holiday Hotel & Resorts (OPC) Private Limited", year: "2023", sector: "Hotels & resorts" },

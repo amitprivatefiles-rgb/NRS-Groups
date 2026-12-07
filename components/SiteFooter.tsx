@@ -1,6 +1,10 @@
 import Link from "next/link";
-import { brands, contact, group, inDevelopment, listedBrands } from "@/lib/content";
+import { brands, companies, contact, group, inDevelopment, listedBrands } from "@/lib/content";
 import { Logo } from "./SiteHeader";
+
+// Companies with a GSTIN, repeated so the slider always fills the width.
+const withGst = companies.filter((c) => c.gstin);
+const gstLoop = Array.from({ length: Math.max(withGst.length, 4) }, (_, i) => withGst[i % withGst.length]);
 
 export default function SiteFooter() {
   const bistro = brands.find((b) => b.slug === "bistro-y");
@@ -88,7 +92,18 @@ export default function SiteFooter() {
       </div>
       <div className="container site-footer__base">
         <span>© {new Date().getFullYear()} NRS Group. All rights reserved.</span>
-        <span>{group.legalLine}</span>
+      </div>
+      {/* GST numbers of the group's companies, sliding. */}
+      <div className="gst-slider" aria-label="GST registrations">
+        <div className="gst-slider__track">
+          {[0, 1].map((k) =>
+            gstLoop.map((c, r) => (
+              <span key={`${k}-${r}`} aria-hidden={k === 1 ? true : undefined}>
+                {c.name} <b>GSTIN {c.gstin}</b>
+              </span>
+            ))
+          )}
+        </div>
       </div>
     </footer>
   );
