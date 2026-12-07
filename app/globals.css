@@ -4789,14 +4789,15 @@ main > section.section[data-kolkata="7"] { --kolkata: url("/images/kolkata/7.jpg
   border-radius: 0;
 }
 .tesmy__about {
-  background: linear-gradient(135deg, #c4161c, #8e0e12);
-  color: #fff;
+  background: linear-gradient(135deg, #fff6ee, #fde9df);
+  border: 1px solid #f6d3c3;
+  color: #4a2a22;
   border-radius: 16px;
   padding: 36px 40px;
   margin-bottom: 56px;
 }
 .tesmy__about .eyebrow {
-  color: #f5c518;
+  color: #c4161c;
 }
 .tesmy__about p {
   margin: 0 0 10px;
@@ -4806,7 +4807,7 @@ main > section.section[data-kolkata="7"] { --kolkata: url("/images/kolkata/7.jpg
 .tesmy__mantra {
   font-family: var(--serif, Georgia, serif);
   font-size: 1.5rem;
-  color: #f5c518;
+  color: #c4161c;
   margin: 14px 0 0 !important;
 }
 .tesmy__range-title {
@@ -5170,5 +5171,89 @@ main > section.section[data-kolkata="7"] { --kolkata: url("/images/kolkata/7.jpg
   }
   .page-hero--stack .page-hero__bg {
     margin-bottom: 28px;
+  }
+}
+
+/* Status tag colours: under construction (amber), in planning (blue). */
+.status--build {
+  background: #fdebc8;
+  color: #8a4b00;
+}
+.status--plan {
+  background: #dde9fb;
+  color: #1f4d8f;
+}
+
+/* "Sold out" highlighted in captions. */
+.cap-tag {
+  background: #c4161c;
+  color: #fff;
+  padding: 1px 8px;
+  border-radius: 3px;
+}
+
+/* Footer: GST numbers sliding. */
+.gst-slider {
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 0 14px;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+.gst-slider__track {
+  display: inline-flex;
+  animation: marquee 40s linear infinite;
+}
+.gst-slider span {
+  padding: 0 40px;
+}
+.gst-slider b {
+  font-weight: 600;
+  color: var(--gold);
+  margin-left: 6px;
+}
+.gst-slider:hover .gst-slider__track {
+  animation-play-state: paused;
+}
+
+/* Businesses page: TESMY packs sliding inside the Manufacturing frame. */
+.product-slider {
+  background: linear-gradient(135deg, #0f1c36, #1b2d52);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 18px 0;
+}
+.product-slider__row {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.product-slider__row--rev {
+  animation-direction: reverse;
+}
+.product-slider img {
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+  background: #fbf8f3;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+@media (max-width: 900px) {
+  .product-slider img {
+    width: 120px;
+    height: 120px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gst-slider__track,
+  .product-slider__row {
+    animation: none;
   }
 }

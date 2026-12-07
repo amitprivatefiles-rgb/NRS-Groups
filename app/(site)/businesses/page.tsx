@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaBand, PageHero, SectionHead, StatBand } from "@/components/Blocks";
+import { CompanyLines, CtaBand, PageHero, SectionHead, StatBand } from "@/components/Blocks";
+import ProductSlider from "@/components/ProductSlider";
 import { Arrow, VerticalIcon } from "@/components/Icons";
 import Photo from "@/components/Photo";
 import { approach, numberWord, verticals } from "@/lib/content";
@@ -28,12 +29,16 @@ export default function BusinessesPage() {
           <div className="vbig">
             {verticals.map((v, i) => (
               <Link key={v.key} href={`/businesses/${v.slug}`} className={`vbig__item${i % 2 ? " vbig__item--flip" : ""}`} data-reveal>
-                <Photo src={v.key === "hospitality" || v.key === "food" ? v.image.replace(".jpg", "-card.jpg") : v.image} alt={v.title} art={v.art} className="vbig__media" />
+                {v.key === "manufacturing" ? (
+                  <ProductSlider className="vbig__media" />
+                ) : (
+                  <Photo src={v.key === "hospitality" || v.key === "food" || v.key === "construction" ? v.image.replace(".jpg", "-card.jpg") : v.image} alt={v.title} art={v.art} className="vbig__media" />
+                )}
                 <div className="vbig__body">
                   <span className="vbig__num">0{i + 1}</span>
                   <VerticalIcon kind={v.key} />
                   <h2>{v.title}</h2>
-                  <p className="vertical-card__co">{v.company}</p>
+                  <CompanyLines company={v.company} className="vertical-card__co" />
                   <p className="lead">{v.headline}</p>
                   <p className="muted">{v.body}</p>
                   <span className="text-link">

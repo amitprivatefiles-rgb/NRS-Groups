@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaBand, PageHero, QuoteBand, SectionHead } from "@/components/Blocks";
+import { CompanyLines, CtaBand, PageHero, QuoteBand, SectionHead } from "@/components/Blocks";
 import { VerticalIcon } from "@/components/Icons";
 import Photo from "@/components/Photo";
 import { companies, founder, group, verticals } from "@/lib/content";
@@ -106,7 +106,7 @@ export default function FounderPage() {
               <Link key={v.key} href={`/businesses/${v.slug}`} className="vertical-card" data-reveal>
                 <VerticalIcon kind={v.key} />
                 <h3>{v.title}</h3>
-                <p className="vertical-card__co">{v.company}</p>
+                <CompanyLines company={v.company} className="vertical-card__co" />
               </Link>
             ))}
           </div>
