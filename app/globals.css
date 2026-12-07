@@ -5123,7 +5123,7 @@ main > section.section[data-kolkata="7"] { --kolkata: url("/images/kolkata/7.jpg
 /* Cover that shows the whole 16:9 image, uncropped (Projects, Contact, Founder) */
 .page-hero--fit {
   padding: 0;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2.4 / 1;
   display: flex;
   align-items: center;
 }
@@ -5157,7 +5157,7 @@ main > section.section[data-kolkata="7"] { --kolkata: url("/images/kolkata/7.jpg
   position: relative !important;
   inset: auto;
   display: block;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2.4 / 1;
   width: 100%;
   margin-bottom: 40px;
 }
